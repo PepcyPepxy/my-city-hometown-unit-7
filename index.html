@@ -1611,7 +1611,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">4 หัวข้อ · เตรียม 30 วิ · พูด 1–1.5 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">Unit 7 · v3</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">Unit 7 · v4</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
       </div>
       <h1>Unit 7 Speaking Quiz Studio</h1>
@@ -2256,6 +2256,7 @@
       <div class="ev-row">
         <button type="button" class="btn btn-sm" id="btnEvOffline">⬇ เตรียมตัวถอดเสียงไว้ก่อน (ราว 100 MB)</button>
         <button type="button" class="btn btn-sm" id="btnEvTest">🧪 ทดสอบเครื่อง 20 วินาที</button>
+        <button type="button" class="btn btn-sm" id="btnEvRepair">🩹 ตรวจและซ่อมเสียงคลิปที่ทำไว้แล้ว</button>
         <button type="button" class="btn btn-sm" id="btnEvRestore">↺ กู้คืนจากโฟลเดอร์</button>
       </div>
       <div class="b-hint" id="evToolState" role="status"></div>
@@ -3872,6 +3873,23 @@
           dataLen += bytes;
         }
       });
+
+      // After a pause some browsers stamp every sound packet with the same time until the clock has caught up. Players then
+      // skip that stretch and play the rest too early. The sound itself is complete, so the packets are spaced evenly again.
+      let repaired = false;
+      tracks.filter(t => t.type === "soun" && t.samples.length > 20).forEach(t => {
+        const s = t.samples, steps = s.slice(1).map((x, i) => x.dts - s[i].dts);
+        const usual = steps.slice().sort((x, y) => x - y)[Math.floor(steps.length * 0.6)];
+        if (!(usual > 0) || steps.filter(x => x < usual * 0.1).length < 4) return;
+        const normal = steps.filter(x => x > usual * 0.8 && x < usual * 1.2);
+        let step = normal.reduce((x, y) => x + y, 0) / normal.length;
+        const whole = [1024, 960, 2880, 480, 1920].find(n => Math.abs(step - n) < n * 0.004);
+        if (whole) step = whole;
+        const first = s[0].dts;
+        s.forEach((x, i) => { x.dts = first + Math.round(i * step); x.dur = Math.round(step); });
+        repaired = true;
+      });
+      if (cut && cut.repairOnly && !repaired) return blob;
 
       if (cut) {
         const dropFirst = (t, n) => {
@@ -8472,6 +8490,31 @@ ${buildFullText(job)}`;
     } catch (e) { console.error(e); say("⚠️ โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่"); }
     if (w) w.terminate();
     $("btnEvOffline").disabled = false;
+  });
+  // Clips finished by earlier versions may have the pause fault (see toStandardMp4). Only faulty files are rewritten.
+  $("btnEvRepair").addEventListener("click", async () => {
+    const say = (t) => { $("evToolState").textContent = t; };
+    if (ev.running || ev.phase === "speak") { showToast("รอให้งานที่ทำอยู่เสร็จก่อนครับ"); return; }
+    const list = ev.rooms.flatMap(r => r.students.filter(s => (s.doneFile && s.doneFile.startsWith(OK_DIR)) || (s.cap && s.cap.st === "ready")).map(s => [r, s]));
+    if (!list.length) { say("ยังไม่มีคลิปที่ทำเสร็จในเครื่องนี้"); return; }
+    if (list.some(([, s]) => s.doneFile) && !await evFolderReady(true)) { showToast("กรุณาอนุญาตโฟลเดอร์ก่อนครับ"); renderEvRooms(); return; }
+    renderEvRooms();
+    $("btnEvRepair").disabled = true;
+    let fixed = 0, bad = 0, seen = 0;
+    for (const [r, s] of list) {
+      say(`กำลังตรวจ ${++seen} / ${list.length}...`);
+      try {
+        const inFolder = Boolean(s.doneFile), name = inFolder ? s.doneFile.slice(OK_DIR.length + 1) : "";
+        const file = inFolder ? await evRead(r, OK_DIR, name) : await idb.get("final:" + s.id);
+        if (!file) { bad++; continue; }
+        const good = await toStandardMp4(file, { sound: 0, length: Infinity, repairOnly: true });
+        if (good === file) continue;
+        if (inFolder) await evWrite(r, OK_DIR, name, good); else await idb.put("final:" + s.id, good);
+        fixed++;
+      } catch (e) { console.error(e); bad++; }
+    }
+    say(`ตรวจ ${list.length} คลิป · ซ่อมแล้ว ${fixed}${bad ? ` · เปิดไม่ได้ ${bad}` : ""}${fixed || bad ? "" : " · เสียงปกติทุกคลิป"}`);
+    $("btnEvRepair").disabled = false;
   });
   $("btnEvTest").addEventListener("click", async () => {
     if (ev.phase === "speak" || ev.running) { showToast("รอให้งานที่ทำอยู่เสร็จก่อนครับ"); return; }

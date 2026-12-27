@@ -1611,7 +1611,8 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">4 หัวข้อ · เตรียม 30 วิ · พูด 1–1.5 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">Unit 7 · v4</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">Unit 7 · v6</span>
+        <span class="pill-meta" id="offlineState" role="status" hidden style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);"></span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
       </div>
       <h1>Unit 7 Speaking Quiz Studio</h1>
@@ -2044,7 +2045,7 @@
             </div>
           </div>
 
-          <button type="button" class="btn" id="btnResultCsv" disabled style="width:100%;margin-bottom:8px;">⬇ บันทึกผลทั้งหมดนี้เป็น CSV รายบุคคล</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><button type="button" class="btn" id="btnReport" disabled style="flex:1 1 200px;">📄 เปิดใบรายงานผล (บันทึก PDF ได้)</button><button type="button" class="btn" id="btnReportSave" disabled>⬇ บันทึกไฟล์</button></div>
           <button type="button" class="btn btn-primary" id="btnGoFlow" style="display:none;width:100%;margin-bottom:12px;">🔗 ดูโครงสร้าง จุดดี และจุดที่ควรเพิ่ม</button>
 
           <div>
@@ -2250,6 +2251,7 @@
       <div class="ev-checks">
         <label><input type="checkbox" id="evOptVideo" checked> อัดวิดีโอระหว่างสอบ (ฝังชื่อด้านบนทันที)</label>
         <label><input type="checkbox" id="evOptLive" checked> ฟังสดเพื่อแสดงผลทันทีหลังพูด (ใช้เน็ตและบริการของเบราว์เซอร์)</label>
+        <label><input type="checkbox" id="evOptNote"> แสดงโน้ตผู้สอนในใบรายงาน (ปิดไว้ = เห็นเฉพาะอาจารย์)</label>
         <label><input type="checkbox" id="evOptBg"> ทำ captions พร้อมกับสอบ (ปิดไว้ = ทำหลังสอบ แนะนำถ้าต้องย้ายห้อง)</label>
         <label><input type="checkbox" id="evOptChime" checked> เสียงเตือนที่ 1:15 และ 1:30</label>
       </div>
@@ -2259,6 +2261,7 @@
         <button type="button" class="btn btn-sm" id="btnEvRepair">🩹 ตรวจและซ่อมเสียงคลิปที่ทำไว้แล้ว</button>
         <button type="button" class="btn btn-sm" id="btnEvRestore">↺ กู้คืนจากโฟลเดอร์</button>
       </div>
+      <div class="b-hint" id="evOfflineLine"></div>
       <div class="b-hint" id="evToolState" role="status"></div>
     </details>
 
@@ -2344,7 +2347,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-sm btn-primary" id="btnEvRun">✨ ทำ captions ที่ค้างทั้งหมด</button>
             <button type="button" class="btn btn-sm btn-teal" id="btnEvApproveAll">✅ อนุมัติทั้งหมด</button>
-            <button type="button" class="btn btn-sm" id="btnEvCsv">⬇ CSV ทั้งห้อง</button><button type="button" class="btn btn-sm" id="btnEvCsvAll">⬇ CSV รายบุคคลทุกคน</button>
+            <button type="button" class="btn btn-sm" id="btnEvCsv">⬇ คะแนนทั้งห้อง (CSV)</button><button type="button" class="btn btn-sm" id="btnEvReportAll">📄 รายงานทั้งห้อง (PDF ได้)</button><button type="button" class="btn btn-sm" id="btnEvReportFiles">⬇ ใบรายงานทุกคน</button>
           </div>
         </div>
         <div class="b-hint" id="evQueueState" role="status" style="margin-bottom:6px;"></div>
@@ -3998,7 +4001,7 @@
     $("recVideoPlayer").src = videoBlobUrl;
     $("recVideoPlayer").load();
     $("btnDownloadVideo").href = videoBlobUrl;
-    $("btnDownloadVideo").download = /_Topic\d$/.test(baseName) ? `${baseName}.${ext}` : `${baseName}-${Date.now()}.${ext}`;
+    $("btnDownloadVideo").download = /Topic\d [A-Z]/.test(baseName) ? `${baseName}.${ext}` : `${baseName}-${Date.now()}.${ext}`;
     $("btnDownloadVideo").textContent = `⬇ ดาวน์โหลดวิดีโอ (${ext.toUpperCase()})`;
     $("videoPlaybackLabel").textContent = `🎬 ดูวิดีโอของคุณย้อนหลัง (${ext.toUpperCase()}${sizeLabel ? " · " + sizeLabel : ""})`;
     if (ext !== "mp4") $("recStatusMsg").textContent = "เบราว์เซอร์นี้บันทึกเป็น MP4 ไม่ได้ จึงได้ไฟล์ WEBM แทน — หากต้องการ MP4 กรุณาใช้ Chrome หรือ Edge เวอร์ชันล่าสุด";
@@ -4415,11 +4418,18 @@
           if (code === "not-allowed" || code === "service-not-allowed") {
             recognitionFatalError = true;
             $("recStatusMsg").textContent = `กำลังอัด${modeWord} (เบราว์เซอร์ไม่อนุญาตให้ถอดข้อความอัตโนมัติ แต่ยังบันทึก${modeWord}และกดดาวน์โหลดได้ปกติ)`;
+          } else if (code === "network" || code === "audio-capture") {
+            liveDown = true;
+            $("recStatusMsg").textContent = `กำลังอัด${modeWord}ตามปกติ (${navigator.onLine ? "ระบบฟังสดยังไม่ตอบ" : "ไม่มีเน็ต"} ข้อความสดจึงยังไม่ขึ้น)`;
           }
         };
+        let liveDown = false;
         recognition.onend = () => {
           if (finishTake) { finishTake(700); return; }
-          if (isRecording && !recognitionFatalError) {
+          if (isRecording && !recognitionFatalError && liveDown) {
+            liveDown = false;
+            setTimeout(() => { if (isRecording && currentTake === takeId && !finishTake) { try { recognition.start(); } catch (err) {} } }, 2000);
+          } else if (isRecording && !recognitionFatalError) {
             try { recognition.start(); } catch (err) {}
           }
         };
@@ -5430,12 +5440,16 @@
   const safeName = (s) => String(s || "").replace(/[\\/:*?"<>|\u0000-\u001f.]+/g, "-").replace(/\s+/g, "_").replace(/^[-_]+|[-_]+$/g, "").slice(0, 60);
   const clipName = (who, topic) => [who.no && String(who.no).padStart(2, "0"), who.sid || who.name, topic && `Topic${topic.id}`].map(safeName).filter(Boolean).join("_");
 
+  // Finished clips and reports: 01_683020051-5_ชื่อ-นามสกุล Topic1 Food and Drinks
+  const niceName = (s) => String(s || "").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "").trim().replace(/\s+/g, "-").replace(/^[.\s]+|[.\s]+$/g, "").slice(0, 70);
+  const fullClipName = (who, topic) => [[who.no && safeName(String(who.no).padStart(2, "0")), safeName(who.sid), niceName(who.name)].filter(Boolean).join("_"), topic && `Topic${topic.id} ${topic.title.replace("&", "and")}`].filter(Boolean).join(" ");
+
   const PROFILE_KEY = "unit7_speaking_profile_v1";
   const PF = ["no", "sid", "name", "sec"];
   const profile = () => Object.fromEntries(PF.map(k => [k, $("pf-" + k).value.replace(/\s+/g, " ").trim()]));
   const profileFull = () => Object.values(profile()).every(Boolean);
   const practiceBand = () => $("chkBand").checked ? bandInfo((chosenJob().job || {}).topic, profile()) : null;
-  const practiceFileName = (other) => { const p = profile(), n = p.sid || p.name ? clipName(p, (chosenJob().job || {}).topic) : ""; return n || other || "speaking-practice"; };
+  const practiceFileName = (other) => { const p = profile(), n = p.sid || p.name ? fullClipName(p, (chosenJob().job || {}).topic) : ""; return n || other || "speaking-practice"; };
   function bandHtml(info) { return info ? `<div class="band-title">${esc(info.title)}</div>${info.parts.length ? `<div>${info.parts.map(esc).join("&nbsp; · &nbsp;")}</div>` : ""}` : ""; }
   function paintBands() {
     const html = bandHtml(practiceBand());
@@ -6040,7 +6054,7 @@
     $("kpiCovSub").textContent = review ? r.matchNote : "ยังไม่มีข้อความที่พูด";
     $("connectorChecks").innerHTML = r.checks.map(c => `<span class="chk-chip ${c.ok ? "pass" : ""}">${c.ok ? "✓" : "○"} ${esc(c.label)}</span>`).join("");
     $("repeatDetails").innerHTML = [r.repeats.length && `คำที่พูดซ้ำติดกัน: <strong>${esc(r.repeats.join(", "))}</strong>`, r.fillers.length && `คำติดปากที่พบ: <strong>${esc(r.fillers.join(", "))}</strong>`].filter(Boolean).join(" · ");
-    $("btnResultCsv").disabled = !r.hyp.length;
+    ["btnReport", "btnReportSave"].forEach(id => { $(id).disabled = !r.hyp.length; });
     if (view) return; // the ticks below belong to the self-assessment sheet
     const tick = (k, on) => { const b = document.querySelector(`[data-qc="${k}"]`); if (b) b.checked = Boolean(on); };
     if (o.sec > 0) { tick("time_short", o.sec < MIN_SEC); tick("time_target", o.sec >= MIN_SEC && o.sec <= MAX_SEC); tick("time_long", o.sec > MAX_SEC); }
@@ -6061,7 +6075,7 @@
     $("kpiPauses").textContent = "0 / 0"; $("kpiFillers").textContent = "คำติดปากที่จับได้: 0";
     $("kpiCoverage").textContent = "—"; $("kpiCovSub").textContent = note || "กดเริ่มอัดหรือกดวิเคราะห์";
     $("connectorChecks").innerHTML = ""; $("repeatDetails").innerHTML = "";
-    $("btnResultCsv").disabled = true;
+    ["btnReport", "btnReportSave"].forEach(id => { $(id).disabled = true; });
     hideFlow();
   }
   // Suggested wording accepted somewhere in the results: goes to whoever is on the screen
@@ -6090,42 +6104,6 @@
     }
   }
 
-  // ===== CSV OF ONE PERSON: everything the result cards show =====
-  const DIFF_MARK = { ok: (w) => w, miss: (w) => `[-${w}-]`, extra: (w) => `{+${w}+}` };
-  function personCsv({ who, by, mode, topic, sec, date, status, form, result: r, heard }) {
-    const rows = [["ส่วน", "รายการ", "ผล", "รายละเอียด"]];
-    const add = (a, b, c = "", d = "") => rows.push([a, b, c, d]);
-    add("ข้อมูล", "เลขที่", who.no); add("ข้อมูล", "รหัส นศ.", who.sid); add("ข้อมูล", "ชื่อ-สกุล", who.name); add("ข้อมูล", "Section", who.sec);
-    add("ข้อมูล", "หัวข้อ", topic ? `${topic.id}. ${topic.title}` : ""); add("ข้อมูล", "ประเมินโดย", mode, by); add("ข้อมูล", "วันเวลา", date);
-    if (status) add("ข้อมูล", "สถานะ", status);
-    add("เวลา", "เวลาพูดจริง", formatTime(sec), !sec ? "" : sec < MIN_SEC ? "ไม่ถึง 1 นาที" : sec <= MAX_SEC ? "ตามเกณฑ์ 1–1.5 นาที" : "เกิน 1:30 ขึ้นอยู่กับการพิจารณาของอาจารย์");
-    if (form) {
-      RUBRIC_CRITERIA.forEach(c => { const o = c.opts.find(x => x.pt === form[c.id]); add("คะแนน", `${c.name.replace("&amp;", "&")} (${c.max})`, form[c.id] ?? "ยังไม่ให้", o ? `${o.half ? "กึ่งกลาง: " : ""}${o.desc}` : ""); });
-      add("คะแนน", "รวม (10)", formFull(form) ? formSum(form) : "ยังไม่ครบ");
-      add("Checklist ผู้ประเมิน", "ส่วนที่พูด", form.secs.map(k => FLOW_SECTIONS.find(x => x.key === k).title).join(" "));
-      add("Checklist ผู้ประเมิน", "Grammar Target", form.gram.map(g => GRAMMAR[g].name).join(" / "), useName(form.gramUse));
-      add("Checklist ผู้ประเมิน", "Vocabulary Target", form.voc.join(" / "), useName(form.vocUse));
-      add("Checklist ผู้ประเมิน", "Delivery", form.del.map(d => DELIVERY.find(x => x[0] === d)[1]).join(" / "));
-      [["จุดที่ดี (ผู้ประเมิน)", form.good], ["ควรปรับ (ผู้ประเมิน)", form.fix], ["โน้ต", form.note]].forEach(([n, t]) => { if (t) add("ความเห็น", n, "", t); });
-    }
-    if (!r || !r.hyp.length) { add("ผลตรวจอัตโนมัติ", "สถานะ", "ยังไม่มีข้อความที่พูด", "ผลจะครบหลังถอดเสียง"); return csvText(rows); }
-    const review = reviewTalk(r.ctx);
-    const A = "ผลตรวจเบื้องต้นอัตโนมัติ (ไม่ใช้ AI)";
-    add(A, "จำนวนคำ", r.hyp.length); add(A, "ความเร็ว (คำ/นาที)", r.wpm); add(A, "หยุดเงียบ ≥1.8 วิ", r.ctx.pauses ?? "ไม่ได้วัด");
-    add(A, "พูดซ้ำติดกัน", r.repeats.length, r.repeats.join(", ")); add(A, "คำติดปาก", r.fillers.length, r.fillers.join(", ")); add(A, "ประเด็นที่พูดถึง", `${review.found} / 9`);
-    r.checks.forEach(c => add("เช็กคำเชื่อม / องค์ประกอบสำคัญ", c.label, c.ok ? "พบ" : "ไม่พบ"));
-    FLOW_SECTIONS.forEach((s, i) => add("โครงสร้างที่พูด", `${s.title} ${topic ? topic.secs[s.key] : ""}`, review.parts[s.key] ? "มีแล้ว" : "ควรเพิ่ม", review.doc[i].pieces.map(p => p.text).join("").trim()));
-    SLOTS.map(x => slotInfo(r.ctx.job, x.key)).forEach(s => add("ตาราง 9 ช่อง", `[${s.key}] ${s.desc}`, review.points[s.key] ? "มีแล้ว" : "ควรเพิ่ม", (review.points[s.key] || []).join(" / ")));
-    review.good.forEach((g, i) => add("จุดที่ดี", i + 1, "", g));
-    review.fix.forEach((f, i) => add("จุดที่ควรเพิ่มหรือปรับ", i + 1, f.text, f.say && !f.say.includes(BLANK) ? f.say : ""));
-    add("เทียบคำต่อคำ", r.scripted ? `เทียบกับ ${r.against.name}` : "เทียบกับประโยคที่แนะนำ", r.source, r.shown.map(o => DIFF_MARK[o.type](o.word)).join(" "));
-    add("เทียบคำต่อคำ", "วิธีอ่าน", "", r.scripted ? "[-คำ-] = อยู่ในบทแต่ไม่ได้ยิน, {+คำ+} = พูดเพิ่ม" : "[-คำ-] = ควรแก้, {+คำ+} = คำที่แนะนำ");
-    add("ฉบับคาดการณ์", "สิ่งที่น่าจะตั้งใจพูด", "", r.rows.map(x => tidySentence(x.better)).join(" "));
-    r.rows.forEach((x, i) => add("ตรวจทีละประโยค", i + 1, x.said, x.notes.length ? `${tidySentence(x.better)} (${x.notes.map(n => `${n.from} → ${n.to}: ${n.why}`).join("; ")})` : "ไม่พบจุดที่ระบบรู้จัก"));
-    add("ข้อความที่พูด", heard && !sameWords(heard, r.ctx.transcript) ? "ฉบับที่แก้แล้ว (ใช้คิดผลข้างต้น)" : "ทั้งหมด", "", r.ctx.transcript);
-    if (heard && !sameWords(heard, r.ctx.transcript)) add("ข้อความที่พูด", "ที่ระบบได้ยินเดิม ก่อนแก้", "", heard);
-    return csvText(rows);
-  }
 
   // ===== SPEECH LAID OUT LIKE "LEARN & CONNECT" =====
   const FLOW_SECTIONS = [
@@ -7088,7 +7066,7 @@
     ["#diffTitle", "เทียบคำต่อคำ", "เทียบสิ่งที่พูดกับบท หรือกับประโยคที่น่าจะถูก", ["ดูคำที่ถูกไฮไลต์", "กดฟังประโยคที่แนะนำ แล้วลองพูดตาม", "ถ้าตรงกับที่ตั้งใจพูด กดใช้เป็น captions ได้"], "เป็นคำแนะนำจากกฎในเครื่อง อาจพลาดได้ ไม่ต้องใช้ทุกข้อ"],
     ["#evHeading", "ประเมิน 3 แบบ", "Rubric เดียวกัน ต่างกันที่ผู้ประเมิน", ["ตนเอง: อัดและให้คะแนนในหน้าซ้อมพูด", "เพื่อน: กรอกชื่อ แล้วสุ่ม จับเวลา และให้คะแนน", "ผู้สอน: ใส่รายชื่อทั้งห้อง แล้วสอบต่อเนื่องทีละคน"], "ข้อมูลอยู่เฉพาะเครื่องที่กด ใครก็เลือกโหมดผู้สอนได้ คะแนนทางการจึงควรยึดไฟล์จากเครื่องอาจารย์"],
     ["#evSheetHeading", "ใบให้คะแนน", "ตามใบ Rubric & Checklist ของ Unit 7", ["พิมพ์คะแนนแล้วกด Enter ไปช่องถัดไป หรือกด + − หรือแตะระดับ", "ติ๊ก Grammar และ Vocabulary ที่ได้ยิน", "กด “บันทึก & คนถัดไป”"], "แก้คะแนนได้ตลอด ถ้าแก้หลังอนุมัติ ต้องกดอนุมัติใหม่"],
-    ["#evResultsHeading", "ผลลัพธ์หลังพูด", "ผลตรวจชุดเดียวกับหน้าซ้อมพูด", ["กด “พูดจบ” แล้วผลจะขึ้นในไม่กี่วินาที", "แก้ข้อความที่ฟังผิดได้ ผลจะเปลี่ยนตาม", "เลือกบทที่ใช้เทียบ หรือวางบทของนักศึกษา", "กด “CSV รายบุคคล” เพื่อเก็บผลทั้งหมด"], "ถ้าเน็ตหลุดระหว่างสอบ ผลจะขึ้นเองหลังทำ captions การฟังสดอาจผิดได้ ใช้ประกอบการให้คะแนนเท่านั้น"],
+    ["#evResultsHeading", "ผลลัพธ์หลังพูด", "ผลตรวจชุดเดียวกับหน้าซ้อมพูด", ["กด “พูดจบ” แล้วผลจะขึ้นในไม่กี่วินาที", "แก้ข้อความที่ฟังผิดได้ ผลจะเปลี่ยนตาม", "เลือกบทที่ใช้เทียบ หรือวางบทของนักศึกษา", "กด “เปิดใบรายงานผล” เพื่อบันทึกเป็น PDF"], "ถ้าเน็ตหลุดระหว่างสอบ ผลจะขึ้นเองหลังทำ captions การฟังสดอาจผิดได้ ใช้ประกอบการให้คะแนนเท่านั้น"],
     ["#evQueueHeading", "รายชื่อและคิว captions", "ดูว่าใครสอบแล้ว และวิดีโอถึงขั้นไหน", ["แตะชื่อเพื่อเปิดใบคะแนน", "กด “ทำ captions ที่ค้างทั้งหมด” เมื่อว่าง", "กด ▶ ดู เพื่อตรวจหรือแก้ captions", "กดอนุมัติ วิดีโอจะลงโฟลเดอร์"], "พับจอได้เมื่อแถบบอกว่าพับได้ งานค้างกด “ทำต่อ” ทีหลัง"],
     ["#flowTitle", "โครงสร้างของสิ่งที่พูด", "แยกคำพูดของคุณเป็น INTRO → ① → ② → ③ → CONCLUSION", ["กด “จุดที่ดี” และ “จุดที่ควรเพิ่ม” เพื่อเปิดอ่าน", "ช่องที่ยังไม่ได้พูดคือสิ่งที่ลองเพิ่มรอบหน้า"], "ถ้าหัวข้อที่ใช้เทียบไม่ตรง เปลี่ยนได้ที่มุมขวาบนของการ์ด"]
   ];
@@ -7541,6 +7519,101 @@ ${buildFullText(job)}`;
     renderStudy();
     setTimeout(drawConnectors, 30);
   });
+  // ===== REPORT OF ONE PERSON, LAID OUT LIKE THE PAGE =====
+  // A plain HTML file with everything inside: opens with a double click, prints to PDF. No scripts besides the print button.
+  const REPORT_CSS = `
+:root{--ink:#0F172A;--soft:#475569;--muted:#64748B;--line:#E2E8F0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F1F5F9;color:var(--ink);font:15px/1.65 "IBM Plex Sans Thai","Leelawadee UI","Sukhumvit Set","Noto Sans Thai",Sarabun,Tahoma,sans-serif}
+.en{font-family:"Plus Jakarta Sans","IBM Plex Sans Thai","Segoe UI","Leelawadee UI",sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:#0F172A;color:#fff;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;background:#2563EB;color:#fff;cursor:pointer}
+.person{max-width:860px;margin:18px auto;background:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 8px 30px -12px rgba(15,23,42,.2)}
+h1{font-size:23px;margin:0;line-height:1.35}h2{font-size:17.5px;margin:26px 0 9px;padding-bottom:5px;border-bottom:2px solid var(--line);break-after:avoid}h3{font-size:15px;margin:0 0 5px}
+.top{display:flex;gap:18px;justify-content:space-between;align-items:stretch;background:linear-gradient(135deg,#EFF6FF,#F0FDFA);border:1px solid #BFDBFE;border-radius:16px;padding:17px 20px}
+.top p{margin:3px 0 0;color:var(--soft)}.kick{font-size:12.5px;font-weight:700;color:#1D4ED8}
+.score{flex:none;min-width:128px;text-align:center;background:#0F172A;color:#fff;border-radius:14px;padding:13px 14px;align-self:center}.score b{display:block;font-size:40px;line-height:1.05}.score small{color:#CBD5E1}
+.crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.crit>div,.box{border:1px solid var(--line);border-radius:12px;padding:10px 13px;break-inside:avoid}
+.crit .h{display:flex;justify-content:space-between;gap:8px;font-weight:700}.crit .h span:last-child{color:#1D4ED8;white-space:nowrap}
+.meter{height:7px;background:#E2E8F0;border-radius:9px;margin:5px 0;overflow:hidden}.meter i{display:block;height:100%;background:#2563EB}
+.crit p,.note{margin:0;font-size:13.5px;color:var(--soft);line-height:1.55}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.good{background:#ECFDF5;border-color:#A7F3D0}.fix{background:#FFFBEB;border-color:#FDE68A}
+ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .en{display:block;color:var(--soft);font-size:13.5px}
+.chip{display:inline-block;border:1px solid #CBD5E1;border-radius:99px;padding:2px 10px;margin:2px 3px 2px 0;font-size:13px}.chip.on{background:#ECFDF5;border-color:#6EE7B7;color:#065F46;font-weight:700}.chip.off{color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.kpi div{border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12.5px;color:var(--muted)}.kpi b{display:block;font-size:19px;color:var(--ink);line-height:1.3}
+.sec{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;margin-bottom:9px;break-inside:avoid}
+.sec .t{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft);margin-bottom:3px}.sec .t b{color:var(--c);font-size:14px}.sec .en{line-height:2}
+.intro{--c:#4338CA}.b1{--c:#0F766E}.b2{--c:#B45309}.b3{--c:#0369A1}.end{--c:#9D174D}
+.pill{background:var(--g);border:1px solid var(--d);color:var(--f);border-radius:99px;padding:1px 10px 1px 3px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pill i,.slot i{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--f);color:#fff;font-style:normal;font-size:12px;font-weight:700;margin-right:5px}
+.sA{--f:#1D4ED8;--g:#DBEAFE;--d:#93C5FD}.s1{--f:#4338CA;--g:#E0E7FF;--d:#A5B4FC}.s2{--f:#6D28D9;--g:#EDE9FE;--d:#C4B5FD}.s3{--f:#0F766E;--g:#CCFBF1;--d:#5EEAD4}.s4{--f:#0E7490;--g:#CFFAFE;--d:#67E8F9}.s5{--f:#047857;--g:#D1FAE5;--d:#6EE7B7}.s6{--f:#7E22CE;--g:#F3E8FF;--d:#D8B4FE}.s7{--f:#B45309;--g:#FEF3C7;--d:#FCD34D}.s8{--f:#C2410C;--g:#FFEDD5;--d:#FDBA74}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.slot{border:1px solid var(--line);border-radius:11px;padding:7px 11px;font-size:13.5px;break-inside:avoid}.slot .en{color:var(--f);font-weight:700;overflow-wrap:anywhere}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;background:#ECFDF5;color:#047857;white-space:nowrap}.tag.no{background:#FFF1F2;color:#BE123C}
+.w{line-height:2.05}.w span{border-radius:5px;padding:1px 5px}.w .ok{background:#ECFDF5;color:#065F46}.w .miss{background:#FFE4E6;color:#BE123C;text-decoration:line-through}.w .extra{background:#FEF3C7;color:#92400E;font-weight:700}
+.tok-ok{background:#D1FAE5;border-radius:5px;padding:1px 4px;font-weight:700;color:#065F46}.tok-miss{background:#FFE4E6;border-radius:5px;padding:1px 4px;color:#BE123C;text-decoration:line-through}
+.para{margin:0 0 8px}.para b{color:var(--c);margin-right:5px}
+.sent{border:1px solid var(--line);border-radius:11px;padding:8px 13px;margin-bottom:7px;break-inside:avoid}.sent small{color:var(--soft);display:block}
+.lab{display:inline-block;min-width:92px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.toc{columns:2;column-gap:28px;padding:0;list-style:none}.toc li{border-bottom:1px dotted #CBD5E1;padding:3px 0}.toc a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:640px){.person{border-radius:0;margin:0 0 14px;padding:18px 15px}.top{flex-direction:column}.score{align-self:stretch}.crit,.two,.slots{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{columns:1}}
+@page{size:A4;margin:12mm 11mm}
+@media print{body{background:#fff;font-size:12.5px}.bar{display:none}.person{max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0}.person+.person{break-before:page}.detail{break-before:page}.detail h2:first-child{margin-top:0}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.sec{padding:7px 12px;margin-bottom:7px}.sec .en{line-height:1.85}.w{line-height:1.85}h1{font-size:20px}h2{margin-top:17px}.en{line-height:1.75}}
+`;
+  const DIFF_CLASS = { ok: "ok", miss: "miss", extra: "extra" };
+
+  // One person's pages. showNote: whether the evaluator's private notes are printed.
+  function personReport({ who, by, mode, topic, sec, date, status, form, heard, showNote, result: r, anchor }) {
+    const li = (list) => list.length ? `<ul>${list.join("")}</ul>` : `<p class="note">–</p>`;
+    const over = sec > MAX_SEC, when = !sec ? "" : sec < MIN_SEC ? "ไม่ถึง 1 นาที" : over ? "เกิน 1:30 · ขึ้นอยู่กับการพิจารณาของอาจารย์" : "ตามเกณฑ์ 1–1.5 นาที";
+    const has = Boolean(r && r.hyp.length), review = has ? reviewTalk(r.ctx) : null;
+    const line = [who.no && `เลขที่ ${who.no}`, who.sid, who.sec && `Sec. ${who.sec}`].filter(Boolean).map(esc).join(" · ");
+    const targets = (title, list, use) => `<div class="box"><h3>★ ${title} ${use ? `<span class="tag ${use === "right" ? "" : "no"}">${useName(use)}</span>` : ""}</h3>${list.length ? list.map(x => `<span class="chip on en">${esc(x)}</span>`).join("") : `<span class="note">ไม่ได้บันทึก</span>`}</div>`;
+    let html = `<article class="person" id="${anchor || "p"}">
+      <div class="top"><div><div class="kick en">Unit 7 Speaking Quiz · My Hometown</div><h1>${esc(who.name || "ไม่ระบุชื่อ")}</h1><p>${line}</p>
+        <p>${topic ? `${topic.icon} <b class="en">Topic ${topic.id}: ${esc(topic.title)}</b>` : ""}${sec ? ` · ⏱ <b>${formatTime(sec)}</b> ${when}` : ""}</p>
+        <p>ประเมินโดย${mode}${by ? `: ${esc(by)}` : ""}${date ? ` · ${esc(date)}` : ""}${status ? ` · ${esc(status)}` : ""}</p></div>
+        <div class="score"><small>คะแนนรวม</small><b>${formFull(form) ? formSum(form) : "–"}</b><small>${formFull(form) ? "จาก 10" : "ให้คะแนนยังไม่ครบ"}</small></div></div>
+      <div class="crit">${RUBRIC_CRITERIA.map(c => { const v = form[c.id], none = v === null || v === undefined, o = c.opts.find(x => x.pt === v); return `<div><div class="h"><span>${c.name}</span><span>${none ? "–" : v} / ${c.max}</span></div><div class="meter"><i style="width:${none ? 0 : v / c.max * 100}%"></i></div><p>${o ? esc(o.desc) : "ยังไม่ให้คะแนน"}</p></div>`; }).join("")}</div>
+      <div class="two">${targets("Grammar Target", form.gram.map(g => GRAMMAR[g].name), form.gramUse)}${targets("Vocabulary Target", form.voc, form.vocUse)}</div>`;
+    const words = [["👍 จุดที่ดี (ผู้ประเมิน)", form.good], ["🔧 ควรปรับ (ผู้ประเมิน)", form.fix], ["📝 โน้ตผู้ประเมิน", showNote ? form.note : ""]].filter(x => x[1]);
+    if (form.del.length) words.push(["Delivery & Pronunciation ที่ควรระวัง", form.del.map(d => DELIVERY.find(x => x[0] === d)[1]).join(" · ")]);
+    if (words.length) html += `<div class="two">${words.map(([h, t]) => `<div class="box"><h3>${h}</h3><p class="note">${esc(t).replace(/\n/g, "<br>")}</p></div>`).join("")}</div>`;
+    if (!has) return `${html}<h2>ผลตรวจอัตโนมัติ</h2><p class="note">ยังไม่มีข้อความที่พูด ส่วนนี้จะครบหลังถอดเสียงหรือพิมพ์ข้อความ</p></article>`;
+    html += `<div class="two"><div class="box good"><h3>👍 จุดที่ดี</h3>${li(review.good.map(g => `<li>${esc(g)}</li>`))}</div>
+      <div class="box fix"><h3>🔧 จุดที่ควรเพิ่มหรือปรับ</h3>${li(review.fix.map(f => `<li>${esc(f.text.replace(/ ใต้ประวัติการซ้อม/, " ท้ายรายงาน"))}${f.say && !f.say.includes(BLANK) ? `<span class="en">เช่น ${esc(f.say)}</span>` : ""}</li>`))}</div></div>
+      <div class="detail"><h2>โครงสร้างที่พูด</h2>
+      ${FLOW_SECTIONS.map((s, i) => `<div class="sec ${s.key}"><div class="t"><span><b>${s.title}</b> ${esc(topic ? topic.secs[s.key] : "")}</span><span class="tag ${review.parts[s.key] ? "" : "no"}">${review.parts[s.key] ? "✓ มีแล้ว" : "✕ ควรเพิ่ม"}</span></div><div class="en">${review.doc[i].pieces.map(p => p.slot ? `<span class="pill s${p.slot}"><i>${p.slot}</i>${esc(p.text.trim())}</span>${/\s$/.test(p.text) ? " " : ""}` : esc(p.text)).join("") || `<span class="note">ยังไม่พบส่วนนี้ในสิ่งที่พูด</span>`}</div></div>`).join("")}
+      <h2>พูดครบทุกช่องไหม (${review.found} / 9)</h2>
+      <div class="slots">${SLOTS.map(x => slotInfo(r.ctx.job, x.key)).map(s => { const p = review.points[s.key]; return `<div class="slot s${s.key}"><i>${s.key}</i>${esc(s.desc)} <span class="tag ${p ? "" : "no"}">${p ? "✓" : "ควรเพิ่ม"}</span>${p ? `<div class="en">${esc([...new Set(p.map(x => x.toLowerCase()))].join(" / "))}</div>` : ""}</div>`; }).join("")}</div>
+      <h2>ผลตรวจเบื้องต้นอัตโนมัติ (ไม่ใช้ AI)</h2>
+      <div class="kpi"><div>เวลาพูดจริง<b>${formatTime(sec)}</b></div><div>จำนวนคำ / ความเร็ว<b>${r.hyp.length}</b>${r.wpm} คำ/นาที</div><div>หยุดเงียบ / พูดซ้ำ<b>${r.ctx.pauses ?? "–"} / ${r.repeats.length}</b></div><div>คำติดปาก<b>${r.fillers.length}</b>${esc([...new Set(r.fillers)].join(", "))}</div></div>
+      <p style="margin:9px 0 0"><b>เช็กคำเชื่อม / องค์ประกอบสำคัญ</b><br>${r.checks.map(c => `<span class="chip ${c.ok ? "on" : "off"}">${c.ok ? "✓" : "○"} ${esc(c.label)}</span>`).join("")}</p>
+      <h2>${r.scripted ? "เทียบคำต่อคำกับบท" : "เทียบที่ระบบได้ยินกับประโยคที่แนะนำ"}</h2>
+      <p class="note">${r.scripted ? `เทียบกับ ${esc(r.against.name)} · ` : ""}${esc(r.source)} · <span class="w"><span class="ok">${r.scripted ? "ตรงบท" : "ใช้ได้แล้ว"}</span> <span class="miss">${r.scripted ? "ตกหล่น" : "ควรแก้"}</span> <span class="extra">${r.scripted ? "พูดเพิ่ม" : "คำที่แนะนำ"}</span></span></p>
+      <div class="w en">${r.shown.map(o => `<span class="${DIFF_CLASS[o.type]}">${esc(o.word)}</span>`).join(" ")}</div>`;
+    // most likely meant, in paragraphs
+    const lines = r.rows.map(x => tidySentence(x.better)), full = lines.join(" "), parts = splitTalk(full, r.ctx.job), groups = Object.fromEntries(SEC_KEYS.map(k => [k, []]));
+    let at = 0;
+    r.rows.forEach((x, i) => {
+      const mid = at + lines[i].length / 2, part = parts.find(p => mid >= p.from && mid < p.to) || parts[0];
+      groups[part.key].push(x.notes.length ? markDiff(x.said, lines[i], "tok-ok") : esc(lines[i]));
+      at += lines[i].length + 1;
+    });
+    const bad = r.rows.filter(x => x.notes.length);
+    html += `<h2>ฉบับคาดการณ์: สิ่งที่น่าจะตั้งใจพูด</h2><div class="en">${FLOW_SECTIONS.filter(s => groups[s.key].length).map(s => `<p class="para ${s.key}"><b>${s.title}</b>${groups[s.key].join(" ")}</p>`).join("")}</div>
+      <h2>ตรวจทีละประโยค ${bad.length ? `(${bad.length} จาก ${r.rows.length} ประโยคควรดู)` : ""}</h2>
+      ${bad.length ? bad.map(x => `<div class="sent"><div><span class="lab">ที่ระบบได้ยิน</span><span class="en">${markDiff(x.said, x.better, "tok-miss")}</span></div><div><span class="lab">น่าจะเป็น</span><span class="en">${markDiff(x.said, tidySentence(x.better), "tok-ok")}</span></div>${x.notes.map(n => `<small>• <span class="en">${esc(n.from)} → <b>${esc(n.to)}</b></span> · ${esc(n.why)}</small>`).join("")}</div>`).join("") : `<p class="note">ไม่พบจุดที่ระบบรู้จักใน ${r.rows.length} ประโยค</p>`}
+      ${heard && !sameWords(heard, r.ctx.transcript) ? `<h2>ข้อความที่ระบบได้ยินเดิม ก่อนแก้</h2><p class="en note">${esc(heard)}</p>` : ""}
+      <p class="note" style="margin-top:16px">ผลตรวจอัตโนมัติมาจากการถอดเสียงและกฎในเครื่อง อาจฟังผิดได้ ใช้ประกอบเท่านั้น คะแนนมาจากผู้ประเมิน</p></div></article>`;
+    return html;
+  }
+  function reportPage(title, body) {
+    return `<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet"><style>${REPORT_CSS}</style></head><body>
+<div class="bar"><button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึกเป็น PDF</button><span>ในหน้าพิมพ์ เลือกปลายทาง “บันทึกเป็น PDF” แล้วเปิด “กราฟิกพื้นหลัง”</span></div>${body}</body></html>`;
+  }
   // ===== TAB 5: EVALUATION BY SELF, PEER OR TEACHER =====
   // Everything stays on this device: names and scores in localStorage, clips in the folder the teacher picked
   // (or in this browser's own storage when folders are not supported).
@@ -7557,7 +7630,7 @@ ${buildFullText(job)}`;
   };
   Object.assign(ev, (({ mode, roomId }) => ({ mode: mode || "teacher", roomId: roomId || "" }))(readJson(EV_SET, {})));
   ev.rooms.forEach(r => r.students.forEach(s => { if (s.cap && s.cap.st === "working") s.cap.st = "queued"; }));
-  const evSaveSet = () => { try { localStorage.setItem(EV_SET, JSON.stringify({ mode: ev.mode, roomId: ev.roomId, video: $("evOptVideo").checked, live: $("evOptLive").checked, bg: $("evOptBg").checked, chime: $("evOptChime").checked })); } catch (e) {} };
+  const evSaveSet = () => { try { localStorage.setItem(EV_SET, JSON.stringify({ mode: ev.mode, roomId: ev.roomId, video: $("evOptVideo").checked, live: $("evOptLive").checked, note: $("evOptNote").checked, bg: $("evOptBg").checked, chime: $("evOptChime").checked })); } catch (e) {} };
   let evStoreWarned = false;
   function evSaveRooms() {
     try { localStorage.setItem(EV_ROOMS, JSON.stringify(ev.rooms)); }
@@ -7621,7 +7694,7 @@ ${buildFullText(job)}`;
   }
   const evTidy = (s) => { s.form = upgradeForm(s.form); if (!s.asr && s.cap && s.cap.cues) s.asr = s.cap.cues.map(c => c.text).join(" ").trim(); };
   ev.rooms.forEach(r => r.students.forEach(evTidy));
-  const evDirty = new Set(); // people whose own CSV must be written again
+  const evDirty = new Set(); // people whose own report must be written again
   const formScores = (f) => RUBRIC_CRITERIA.map(c => f[c.id]);
   const formFull = (f) => Boolean(f) && formScores(f).every(x => x !== null && x !== undefined);
   const formSum = (f) => formScores(f).reduce((a, x) => a + (x || 0), 0);
@@ -8105,6 +8178,9 @@ ${buildFullText(job)}`;
   }
   function evCsvSoon() { clearTimeout(ev.csvTimer); ev.csvTimer = setTimeout(evWriteCsv, 1500); }
   let csvChain = Promise.resolve();
+  // Nothing heavy runs while somebody is speaking: recording has the computer to itself
+  const evCalm = async () => { do { await new Promise(ok => setTimeout(ok, 0)); if (ev.phase === "speak") await new Promise(ok => setTimeout(ok, 700)); } while (ev.phase === "speak"); };
+  let roomLate = new Set();
   function evWriteCsv() {
     clearTimeout(ev.csvTimer);
     if (!evRoom() || !ev.rootOk) return csvChain;
@@ -8112,28 +8188,42 @@ ${buildFullText(job)}`;
       let late = false;
       for (const room of ev.rooms.filter(r => r === evRoom() || r.students.some(s => evDirty.has(s.id)))) {
         for (const s of room.students.filter(x => evDirty.has(x.id))) {
+          await evCalm();
           evDirty.delete(s.id);
+          roomLate.add(room);
           try {
-            const name = s.time ? personName(s, s.topic, "teacher") : "", dir = await evDir(room, CSV_DIR);
-            if (s.csvName && s.csvName !== name) await dir.removeEntry(s.csvName).catch(() => {}); // our own older file for the same person
-            if (name) await evWrite(room, CSV_DIR, name, personFile(s, s, "teacher", room.teacher || "", evState(s)));
+            const name = s.time ? `${reportName(s, s.topic, "teacher")}.html` : "", dir = await evDir(room, CSV_DIR);
+            if (name) await evWrite(room, CSV_DIR, name, teacherPage(s, room));
+            if (s.csvName && s.csvName !== name && s.csvName.endsWith(".html")) await dir.removeEntry(s.csvName).catch(() => {}); // our own older report of the same person
             s.csvName = name;
           } catch (e) { console.error(e); evDirty.add(s.id); late = true; }
         }
+        await evCalm();
         try { await evWrite(room, "", STATE_FILE, JSON.stringify(room)); } catch (e) { console.error(e); late = true; }
         try { await evWrite(room, "", `คะแนน_${safeName(room.name)}.csv`, evCsv(room)); } catch (e) { late = true; } // usually open in Excel
+        if (roomLate.has(room) && !ev.control) { // the class report waits until no clip is being made
+          try { await evWrite(room, "", `รายงานทั้งห้อง_${safeName(room.name)}.html`, await roomPage(room, evCalm)); roomLate.delete(room); } catch (e) { console.error(e); late = true; }
+        }
       }
       if (late !== ev.csvLate) { ev.csvLate = late; paintEvSafe(); }
-      if (late) { clearTimeout(ev.csvTimer); ev.csvTimer = setTimeout(evWriteCsv, 15000); }
+      if (late || (roomLate.size && ev.control)) { clearTimeout(ev.csvTimer); ev.csvTimer = setTimeout(evWriteCsv, 15000); }
     });
   }
-  $("btnEvCsvAll").addEventListener("click", async () => {
+  $("btnEvReportAll").addEventListener("click", async () => {
+    const room = evRoom();
+    if (!room || !room.students.some(s => s.time)) { showToast("ยังไม่มีคนที่สอบแล้ว"); return; }
+    if (ev.phase === "speak") { showToast("รอให้พูดจบก่อนครับ"); return; }
+    const tab = window.open("", "_blank");
+    openHtml(await roomPage(room, evCalm), tab);
+  });
+  $("btnEvReportFiles").addEventListener("click", async () => {
     const room = evRoom(), list = room ? room.students.filter(s => s.time) : [];
     if (!list.length) { showToast("ยังไม่มีคนที่สอบแล้ว"); return; }
+    if (ev.phase === "speak") { showToast("รอให้พูดจบก่อนครับ"); return; }
     if (ev.root && !ev.rootOk) { await evFolderReady(true); renderEvRooms(); }
-    if (ev.rootOk) { list.forEach(s => evDirty.add(s.id)); await evWriteCsv(); showToast(`บันทึก CSV รายบุคคล ${list.length} คนลงโฟลเดอร์ ${CSV_DIR} แล้ว`); return; }
-    if (!confirm(`ดาวน์โหลด CSV รายบุคคล ${list.length} ไฟล์ใช่ไหมครับ? ถ้าเบราว์เซอร์ถาม ให้กดอนุญาตดาวน์โหลดหลายไฟล์`)) return;
-    for (const s of list) { evPersonCsv(s, room); await new Promise(ok => setTimeout(ok, 350)); }
+    if (ev.rootOk) { list.forEach(s => evDirty.add(s.id)); await evWriteCsv(); showToast(`บันทึกใบรายงาน ${list.length} คนลงโฟลเดอร์ ${CSV_DIR} แล้ว`); return; }
+    if (!confirm(`ดาวน์โหลดใบรายงาน ${list.length} ไฟล์ใช่ไหมครับ? ถ้าเบราว์เซอร์ถาม ให้กดอนุญาตดาวน์โหลดหลายไฟล์`)) return;
+    for (const s of list) { saveHtml(teacherPage(s, room), reportName(s, s.topic, "teacher")); await new Promise(ok => setTimeout(ok, 350)); }
   });
   $("btnEvCsv").addEventListener("click", () => { const r = evRoom(); if (r) downloadBlob(new Blob([evCsv(r)], { type: "text/csv;charset=utf-8;" }), `คะแนน_${safeName(r.name)}.csv`); });
 
@@ -8259,7 +8349,7 @@ ${buildFullText(job)}`;
     if (s.cap && s.cap.st === "ready" && !s.doneFile) {
       const blob = await idb.get("final:" + s.id);
       if (!blob) { s.cap.st = "queued"; evSaveRooms(); showToast("ไม่พบวิดีโอที่ทำไว้ ใส่คิวให้ใหม่แล้ว"); return false; }
-      const name = `${clipName(s, TOPICS[s.topic - 1]) || s.id}.${s.cap.ext || "mp4"}`;
+      const name = `${fullClipName(s, TOPICS[s.topic - 1]) || s.id}.${s.cap.ext || "mp4"}`;
       if (ev.rootOk) {
         try { await evWrite(room, OK_DIR, name, blob); await idb.del("final:" + s.id); } catch (e) { console.error(e); showToast("เขียนลงโฟลเดอร์ไม่สำเร็จ ลองอีกครั้ง"); return false; }
         s.doneFile = `${OK_DIR}/${name}`;
@@ -8305,7 +8395,7 @@ ${buildFullText(job)}`;
         <td>${s.topic && s.time ? s.topic : ""}</td><td>${s.time ? formatTime(s.time) : ""}</td>
         <td>${s.absent ? "ขาดสอบ" : formFull(s.form) ? `<strong>${formSum(s.form)}</strong>` : s.time ? "ไม่ครบ" : ""}</td>
         <td>${evVideoCell(s)}</td>
-        <td class="ev-acts">${s.time ? `<button type="button" class="speed-pill" data-csv="${i}">⬇ CSV</button>` : ""}${s.raw && s.raw.where !== "download" ? `<button type="button" class="speed-pill" data-see="${i}">▶ ดู</button>` : ""}${s.cap && s.cap.st === "error" ? `<button type="button" class="speed-pill" data-again="${i}">↻ ลองใหม่</button>` : ""}${s.raw && s.raw.where === "browser" ? `<button type="button" class="speed-pill" data-raw="${i}">⬇ ต้นฉบับ</button>` : ""}${evCanApprove(s) ? `<button type="button" class="speed-pill ok" data-ok="${i}">✅ อนุมัติ</button>` : s.approved ? "✓ อนุมัติแล้ว" : ""}</td>
+        <td class="ev-acts">${s.time ? `<button type="button" class="speed-pill" data-rep="${i}">📄 รายงาน</button>` : ""}${s.raw && s.raw.where !== "download" ? `<button type="button" class="speed-pill" data-see="${i}">▶ ดู</button>` : ""}${s.cap && s.cap.st === "error" ? `<button type="button" class="speed-pill" data-again="${i}">↻ ลองใหม่</button>` : ""}${s.raw && s.raw.where === "browser" ? `<button type="button" class="speed-pill" data-raw="${i}">⬇ ต้นฉบับ</button>` : ""}${evCanApprove(s) ? `<button type="button" class="speed-pill ok" data-ok="${i}">✅ อนุมัติ</button>` : s.approved ? "✓ อนุมัติแล้ว" : ""}</td>
       </tr>`).join("")}</tbody>`;
   }
   $("evTable").addEventListener("click", async (e) => {
@@ -8316,7 +8406,7 @@ ${buildFullText(job)}`;
     if (d.see !== undefined) evOpenReview(room.students[d.see]);
     if (d.again !== undefined) { room.students[d.again].cap.st = "queued"; evSaveRooms(); renderEvTable(); evContinue(); }
     if (d.raw !== undefined) { const s = room.students[d.raw], f = await evRawFile(room, s).catch(() => null); f ? downloadBlob(f, s.raw.name) : showToast("ไม่พบไฟล์"); }
-    if (d.csv !== undefined) evPersonCsv(room.students[d.csv], room);
+    if (d.rep !== undefined) openHtml(teacherPage(room.students[d.rep], room));
     if (d.ok !== undefined) evApproveMany([room.students[d.ok]]);
   });
 
@@ -8473,7 +8563,7 @@ ${buildFullText(job)}`;
     showToast(n ? `กู้คืนได้ ${n} ห้อง` : "ไม่พบห้องที่ยังไม่มีในเครื่องนี้");
   });
   ["evOptVideo", "evOptLive", "evOptBg", "evOptChime"].forEach(id => $(id).addEventListener("change", () => { evSaveSet(); if (id === "evOptBg" && $(id).checked && evQueued().length) evContinue(); }));
-  (() => { const s = readJson(EV_SET, {}); if ("video" in s) $("evOptVideo").checked = s.video; if ("live" in s) $("evOptLive").checked = s.live; if ("bg" in s) $("evOptBg").checked = s.bg; if ("chime" in s) $("evOptChime").checked = s.chime; })();
+  (() => { const s = readJson(EV_SET, {}); if ("video" in s) $("evOptVideo").checked = s.video; if ("note" in s) $("evOptNote").checked = s.note; if ("live" in s) $("evOptLive").checked = s.live; if ("bg" in s) $("evOptBg").checked = s.bg; if ("chime" in s) $("evOptChime").checked = s.chime; })();
 
   // --- getting ready ---
   $("btnEvOffline").addEventListener("click", async () => {
@@ -8483,10 +8573,14 @@ ${buildFullText(job)}`;
     let w = null;
     try {
       say("กำลังโหลดตัวถอดเสียง...");
+      await offlineControl();
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // asks the browser not to clear it by itself
       w = startAsrWorker(b => say(`กำลังโหลดตัวถอดเสียง ${formatBytes(b)}...`));
       await w.call({ type: "load" });
       await w.call({ type: "run", audio: new Float32Array(16000) });
-      say("✅ พร้อมแล้ว ถอดเสียงได้แม้เน็ตหลุด (เปิดหน้านี้ค้างไว้ และอย่าล้างข้อมูลเบราว์เซอร์)");
+      await new Promise(ok => setTimeout(ok, 500));
+      say((await offlineCheck()).asr ? "✅ พร้อมแล้ว เปิดเว็บและทำ captions ได้แม้ไม่มีเน็ต (อย่าล้างข้อมูลเบราว์เซอร์)" : "✅ พร้อมแล้ว ถอดเสียงได้แม้เน็ตหลุด (เปิดหน้านี้ค้างไว้ และอย่าล้างข้อมูลเบราว์เซอร์)");
+      paintOffline();
     } catch (e) { console.error(e); say("⚠️ โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่"); }
     if (w) w.terminate();
     $("btnEvOffline").disabled = false;
@@ -8554,7 +8648,7 @@ ${buildFullText(job)}`;
     return [...evRecords(), ...ev.rooms.flatMap(r => r.students.filter(s => s.time && formFull(s.form)).map(s => ({ mode: "teacher", no: s.no, sid: s.sid, name: s.name, sec: s.sec, by: r.teacher, topic: s.topic, time: s.time, form: s.form, total: formSum(s.form), date: s.date, src: s })))];
   }
   let evShown = [];
-  $("evCompare").addEventListener("click", (e) => { const b = e.target.closest("[data-rec]"); if (!b) return; const r = evShown[Number(b.dataset.rec)]; saveCsv(personFile(r.src || r, r, r.mode, r.by || ""), personName(r, r.topic, r.mode)); });
+  $("evCompare").addEventListener("click", (e) => { const b = e.target.closest("[data-rec]"); if (!b) return; const r = evShown[Number(b.dataset.rec)]; openHtml(reportPage(reportName(r, r.topic, r.mode), personPart(r.src || r, r, r.mode, r.mode === "self" ? "" : r.by || "", ""))); });
   function renderEvCompare() {
     const groups = new Map();
     evAllRecords().forEach(r => {
@@ -8563,7 +8657,7 @@ ${buildFullText(job)}`;
       g[r.mode] = r; // the latest of each kind
     });
     evShown = [];
-    const cell = (r) => r ? `<strong>${r.total}</strong> ${r.src || saidText(r) ? `<button type="button" class="speed-pill" data-rec="${evShown.push(r) - 1}">⬇ CSV</button>` : ""}<div class="b-hint">${formatTime(r.time)}${r.by && r.mode === "peer" ? ` · ${esc(r.by)}` : ""}</div>` : "–";
+    const cell = (r) => r ? `<strong>${r.total}</strong> ${r.src || saidText(r) ? `<button type="button" class="speed-pill" data-rec="${evShown.push(r) - 1}">📄 รายงาน</button>` : ""}<div class="b-hint">${formatTime(r.time)}${r.by && r.mode === "peer" ? ` · ${esc(r.by)}` : ""}</div>` : "–";
     $("evCompare").innerHTML = groups.size ? `<div class="overview-table-wrap" style="margin-top:0;"><table class="data-table"><thead><tr><th>ชื่อ</th><th>Topic</th><th>🧑 ตนเอง</th><th>👥 เพื่อน</th><th>👩‍🏫 ผู้สอน</th></tr></thead><tbody>${[...groups.values()].slice(-60).reverse().map(g => `<tr><td>${esc(g.name)}</td><td>${g.topic}. ${esc((TOPICS[g.topic - 1] || {}).title || "")}</td><td>${cell(g.self)}</td><td>${cell(g.peer)}</td><td>${cell(g.teacher)}</td></tr>`).join("")}</tbody></table></div>`
       : `<span class="b-hint">ยังไม่มีผลประเมิน เมื่อประเมินคนเดียวกันในหัวข้อเดียวกันหลายแบบ คะแนนจะเรียงให้เทียบที่นี่ (ใช้รหัส นศ. จับคู่)</span>`;
   }
@@ -8615,7 +8709,15 @@ ${buildFullText(job)}`;
     return { job: blankJob(p.topic), against: null };
   }
   const measureInput = (p, own) => ({ transcript: saidText(p), heard: heardOfPerson(p), sec: p.time || 0, pauses: p.pauses ?? null, note: "", ...refFor(p, own) });
-  const evAutoCount = (p) => { if (!p.time || !saidText(p)) return ["", "", ""]; const r = measure(measureInput(p)); return [r.hyp.length, r.wpm, `${reviewTalk(r.ctx).found} / 9`]; };
+  const countMemo = new Map();
+  function evAutoCount(p) {
+    if (!p.time || !saidText(p)) return ["", "", ""];
+    const key = JSON.stringify([p.topic, p.time, saidText(p), p.ref]), old = countMemo.get(p.id);
+    if (old && old.key === key) return old.v;
+    const r = measure(measureInput(p)), v = [r.hyp.length, r.wpm, `${reviewTalk(r.ctx).found} / 9`];
+    countMemo.set(p.id, { key, v });
+    return v;
+  }
 
   function evShowResults() {
     if (state.tab !== "eval" || ev.mode === "self") return;
@@ -8744,25 +8846,53 @@ ${buildFullText(job)}`;
     return { stop: (done) => { on = false; then = done; if (ended || !rec) { finish(); return; } last = setTimeout(finish, 2500); try { rec.stop(); } catch (e) { finish(); } }, now: finish };
   }
 
-  // --- CSV of one person ---
-  function personFile(p, who, mode, by, status) {
-    const own = mode === "peer", text = saidText(p);
-    return personCsv({ who, by, mode: MODE_NAME[mode], topic: TOPICS[p.topic - 1], sec: p.time || 0, date: p.date || "", status, form: p.form, heard: heardOfPerson(p), result: text && p.topic ? measure(measureInput(p, own)) : null });
+  // --- report of one person ---
+  const thaiNow = () => new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
+  function personPart(p, who, mode, by, status, anchor) {
+    const text = saidText(p);
+    return personReport({ who, by, mode: MODE_NAME[mode], topic: TOPICS[p.topic - 1], sec: p.time || 0, date: p.date || "", status, form: p.form, heard: heardOfPerson(p), anchor,
+      showNote: mode !== "teacher" || $("evOptNote").checked, result: text && p.topic ? measure(measureInput(p, mode === "peer")) : null });
   }
-  const personName = (who, topicId, mode) => `${clipName(who, TOPICS[topicId - 1]) || "ผลประเมิน"}${mode === "teacher" ? "" : `_${MODE_NAME[mode]}ประเมิน`}.csv`;
-  const saveCsv = (text, name) => downloadBlob(new Blob([text], { type: "text/csv;charset=utf-8;" }), name);
-  function evPersonCsv(s, room) { saveCsv(personFile(s, s, "teacher", room.teacher || "", evState(s)), personName(s, s.topic, "teacher")); }
-  $("btnResultCsv").addEventListener("click", () => {
-    if (!shownResult) return;
+  const reportName = (who, topicId, mode) => `${fullClipName(who, TOPICS[topicId - 1]) || "ผลประเมิน"}${mode === "teacher" ? "" : ` (${MODE_NAME[mode]}ประเมิน)`}`;
+  // Building a report takes a moment, so an unchanged one is reused
+  const partMemo = new Map();
+  const partKey = (s, room) => JSON.stringify([s.no, s.sid, s.name, s.sec, s.topic, s.time, s.date, s.form, s.live, s.asr, s.edit, s.pauses, s.ref, evState(s), room.teacher, $("evOptNote").checked]);
+  function teacherPart(s, room) {
+    const key = partKey(s, room), old = partMemo.get(s.id);
+    if (old && old.key === key) return old.html;
+    const html = personPart(s, s, "teacher", room.teacher || "", evState(s), s.id);
+    partMemo.set(s.id, { key, html });
+    return html;
+  }
+  const teacherPage = (s, room) => reportPage(reportName(s, s.topic, "teacher"), teacherPart(s, room));
+  async function roomPage(room, wait) {
+    const list = room.students.filter(s => s.time), parts = [];
+    for (const s of list) { if (wait) await wait(); parts.push(teacherPart(s, room)); }
+    const toc = `<article class="person"><div class="kick en">Unit 7 Speaking Quiz · My Hometown</div><h1>รายงานทั้งห้อง ${esc(room.name)}</h1><p class="note">${esc(room.date)}${room.teacher ? ` · ผู้สอน ${esc(room.teacher)}` : ""} · สอบแล้ว ${list.length} / ${room.students.length} คน</p>
+      <h2>รายชื่อ (แตะเพื่อไปที่ผลของคนนั้น)</h2><ul class="toc">${room.students.map(s => `<li>${s.time ? `<a href="#${s.id}">` : "<a>"}<span>${esc(s.no)}. ${esc(s.name)}</span><b>${s.absent ? "ขาดสอบ" : !s.time ? "ยังไม่สอบ" : formFull(s.form) ? formSum(s.form) : "ไม่ครบ"}</b></a></li>`).join("")}</ul></article>`;
+    return reportPage(`รายงานทั้งห้อง ${room.name}`, toc + parts.join(""));
+  }
+  const saveHtml = (html, name) => downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), `${name}.html`);
+  // The tab is opened inside the tap, otherwise the browser blocks it
+  function openHtml(html, tab) {
+    const w = tab || window.open("", "_blank"), url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+    if (w) w.location.replace(url); else showToast("เบราว์เซอร์บล็อกแท็บใหม่ กรุณาอนุญาตป๊อปอัป หรือกดบันทึกไฟล์แทน");
+    setTimeout(() => URL.revokeObjectURL(url), 600000);
+  }
+  function shownReport() {
+    if (!shownResult) return null;
     if (view && state.tab === "eval") {
       const p = evPerson();
-      if (ev.mode === "teacher") evPersonCsv(p, evRoom());
-      else saveCsv(personFile(p, evPeerWho(), "peer", $("evPeerName").value.trim()), personName(evPeerWho(), p.topic, "peer"));
-      return;
+      if (ev.mode === "teacher") return [teacherPage(p, evRoom()), reportName(p, p.topic, "teacher")];
+      const who = evPeerWho(), name = reportName(who, p.topic, "peer");
+      return [reportPage(name, personPart(p, who, "peer", $("evPeerName").value.trim(), "")), name];
     }
-    const topic = shownJob ? shownJob.topic : null, who = profile();
-    saveCsv(personCsv({ who, by: who.name, mode: MODE_NAME.self, topic, sec: shownResult.sec, date: new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }), form: selfForm(), heard: heardText, result: shownResult }), personName(who, topic ? topic.id : 0, "self"));
-  });
+    const topic = shownJob ? shownJob.topic : null, who = profile(), name = reportName(who, topic ? topic.id : 0, "self");
+    return [reportPage(name, personReport({ who, by: "", mode: MODE_NAME.self, topic, sec: shownResult.sec, date: thaiNow(), status: "", form: selfForm(), heard: heardText, showNote: true, result: shownResult })), name];
+  }
+  $("btnReport").addEventListener("click", () => { const r = shownReport(); if (r) openHtml(r[0]); });
+  $("btnReportSave").addEventListener("click", () => { const r = shownReport(); if (r) saveHtml(...r); });
+  $("evOptNote").addEventListener("change", () => { evSaveSet(); ev.rooms.forEach(r => r.students.forEach(s => { if (s.time) evDirty.add(s.id); })); evWriteCsv(); });
   function selfForm() {
     const qc = (k) => document.querySelector(`[data-qc="${k}"]`).checked, said = spokenText(), g = findGrammar(said), v = [...new Set(findVocab(said).map(x => x.name))], ok = g.filter(x => x.ok);
     return Object.assign(emptyForm(), { ...state.rubric, gram: [...new Set(ok.map(x => x.g))], gramUse: ok.length ? "right" : g.length ? "wrong" : "none", voc: v, vocUse: v.length ? "right" : "none",
@@ -8774,6 +8904,50 @@ ${buildFullText(job)}`;
     return { live: heardText || spokenText(), edit: heardText && spokenText() !== heardText ? spokenText() : "", pauses: state.lastPauseCount,
       ref: state.practiceSource === "app" && j ? { k: "job", id: j.id, text: buildFullText(j) } : state.practiceSource === "custom" && own ? { k: "text", text: own } : { k: "none" } };
   };
+  // ===== OPENING WITHOUT INTERNET (sw.js next to this page does the keeping) =====
+  const offline = { page: false, asr: false, why: "" };
+  const offlineCan = "serviceWorker" in navigator && "caches" in window && location.protocol.startsWith("http");
+  async function offlineCheck() {
+    if (!offlineCan) return offline;
+    try {
+      const page = await caches.open("unit7-app").then(c => c.keys()), lib = (await caches.open("unit7-lib-1").then(c => c.keys())).map(r => r.url);
+      const model = await caches.has("transformers-cache") ? (await caches.open("transformers-cache").then(c => c.keys())).map(r => r.url).filter(u => u.includes(ASR_MODEL)) : [];
+      offline.page = page.length > 0 && Boolean((await navigator.serviceWorker.getRegistration() || {}).active);
+      offline.asr = offline.page && lib.includes(ASR_LIB) && [".mjs", ".wasm"].every(x => lib.some(u => u.endsWith(x))) && ["encoder", "decoder"].every(k => model.some(u => u.includes(k)));
+    } catch (e) { console.error(e); }
+    return offline;
+  }
+  async function paintOffline() {
+    const el = $("offlineState");
+    if (!offlineCan) { el.hidden = true; return; }
+    const s = await offlineCheck(), off = !navigator.onLine;
+    el.hidden = false;
+    el.textContent = off ? `📴 ไม่มีเน็ต · ${s.page ? "ใช้งานต่อได้" : "อย่าปิดหรือรีเฟรชหน้านี้"}` : s.page ? `✅ เปิดได้แม้ไม่มีเน็ต${s.asr ? " · ถอดเสียงได้" : ""}` : s.why ? "⚠️ ยังเปิดแบบไม่มีเน็ตไม่ได้" : "⏳ กำลังเก็บไว้ใช้ตอนไม่มีเน็ต";
+    el.title = s.page ? (s.asr ? "หน้าเว็บและตัวถอดเสียงอยู่ในเครื่องนี้แล้ว" : "หน้าเว็บอยู่ในเครื่องนี้แล้ว ถ้าจะทำ captions ตอนไม่มีเน็ต ให้กด “เตรียมตัวถอดเสียงไว้ก่อน” ในหน้าประเมิน") : s.why;
+    $("evOfflineLine").textContent = s.asr ? "✅ เครื่องนี้พร้อมทั้งเปิดเว็บและทำ captions ตอนไม่มีเน็ต" : s.page ? "เครื่องนี้เปิดเว็บตอนไม่มีเน็ตได้แล้ว แต่ยังทำ captions ไม่ได้ กด “เตรียมตัวถอดเสียงไว้ก่อน” ตอนมีเน็ตหนึ่งครั้ง" : s.why;
+  }
+  // After Ctrl+F5 the page runs without its helper until it is asked to come back
+  async function offlineControl() {
+    if (!offlineCan || navigator.serviceWorker.controller) return;
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg || !reg.active) return;
+    const back = new Promise(ok => navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true }));
+    reg.active.postMessage("claim");
+    await Promise.race([back, new Promise(ok => setTimeout(ok, 2000))]);
+  }
+  async function startOffline() {
+    paintOffline();
+    if (!offlineCan) return;
+    ["online", "offline"].forEach(n => window.addEventListener(n, paintOffline));
+    navigator.serviceWorker.addEventListener("controllerchange", paintOffline);
+    try {
+      await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+      await Promise.race([navigator.serviceWorker.ready, new Promise(ok => setTimeout(ok, 20000))]);
+      await offlineControl();
+    } catch (e) { offline.why = navigator.onLine ? "ไม่พบไฟล์ sw.js หรือเบราว์เซอร์ไม่อนุญาต ให้อัปโหลด sw.js ไว้ที่เดียวกับ index.html" : ""; }
+    paintOffline();
+  }
+  startOffline();
   // ===== INIT =====
   function refreshTopicData() {
     const sel = $("practiceJobSelect"), keep = sel.value;

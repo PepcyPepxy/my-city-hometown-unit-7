@@ -1589,6 +1589,8 @@
   .ev-now td { background: var(--primary-soft); }
   .ev-link { border: 0; background: none; padding: 4px 0; font: inherit; color: var(--primary-dark); text-decoration: underline; cursor: pointer; text-align: left; }
   .ev-acts { white-space: nowrap; }
+  .ev-when { white-space: nowrap; font-size: 0.82rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  .ev-okat { display: inline-block; vertical-align: middle; font-size: 0.8rem; line-height: 1.4; color: var(--ok); font-weight: 600; font-variant-numeric: tabular-nums; }
   .ev-acts .speed-pill { margin-right: 4px; }
   .speed-pill.ok { background: var(--ok-soft); border-color: var(--ok); color: #065F46; font-weight: 700; }
   @media (min-width: 981px) { #evWork > .ev-grid > .card:first-child { position: sticky; top: 84px; max-height: calc(100vh - 100px - var(--guide-h, 0px)); overflow: auto; } #panel-eval .ev-grid .total-bar { position: sticky; bottom: calc(var(--guide-h, 0px) + 8px); z-index: 5; } }
@@ -1611,7 +1613,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">4 หัวข้อ · เตรียม 30 วิ · พูด 1–1.5 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">Unit 7 · v6</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">Unit 7 · v7</span>
         <span class="pill-meta" id="offlineState" role="status" hidden style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);"></span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
       </div>
@@ -7573,7 +7575,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     let html = `<article class="person" id="${anchor || "p"}">
       <div class="top"><div><div class="kick en">Unit 7 Speaking Quiz · My Hometown</div><h1>${esc(who.name || "ไม่ระบุชื่อ")}</h1><p>${line}</p>
         <p>${topic ? `${topic.icon} <b class="en">Topic ${topic.id}: ${esc(topic.title)}</b>` : ""}${sec ? ` · ⏱ <b>${formatTime(sec)}</b> ${when}` : ""}</p>
-        <p>ประเมินโดย${mode}${by ? `: ${esc(by)}` : ""}${date ? ` · ${esc(date)}` : ""}${status ? ` · ${esc(status)}` : ""}</p></div>
+        <p>ประเมินโดย${mode}${by ? `: ${esc(by)}` : ""}${date ? ` · 🗓 สอบ ${esc(date)}` : ""}${status ? ` · ${esc(status)}` : ""}</p></div>
         <div class="score"><small>คะแนนรวม</small><b>${formFull(form) ? formSum(form) : "–"}</b><small>${formFull(form) ? "จาก 10" : "ให้คะแนนยังไม่ครบ"}</small></div></div>
       <div class="crit">${RUBRIC_CRITERIA.map(c => { const v = form[c.id], none = v === null || v === undefined, o = c.opts.find(x => x.pt === v); return `<div><div class="h"><span>${c.name}</span><span>${none ? "–" : v} / ${c.max}</span></div><div class="meter"><i style="width:${none ? 0 : v / c.max * 100}%"></i></div><p>${o ? esc(o.desc) : "ยังไม่ให้คะแนน"}</p></div>`; }).join("")}</div>
       <div class="two">${targets("Grammar Target", form.gram.map(g => GRAMMAR[g].name), form.gramUse)}${targets("Vocabulary Target", form.voc, form.vocUse)}</div>`;
@@ -7708,6 +7710,19 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   const evPeerWho = () => Object.fromEntries(PF.map(k => [k, $("evp-" + k).value.replace(/\s+/g, " ").trim()]));
   const evWhoNow = () => ev.mode === "peer" ? evPeerWho() : evPerson() || {};
   const evStatus = (s) => s.absent ? "absent" : formFull(s.form) ? "scored" : s.time ? "partial" : "wait";
+
+  // --- when: exact speaking time and approval time, on this computer's clock ---
+  const two = (n) => String(n).padStart(2, "0");
+  const dayText = (ms) => { const d = new Date(ms); return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear() + 543}`; };
+  const clockText = (ms) => { const d = new Date(ms); return [d.getHours(), d.getMinutes(), d.getSeconds()].map(two).join(":"); };
+  // Exams scored before v7 only kept the minute in which the speaker finished
+  function examWhen(p) {
+    if (p.from) return { day: dayText(p.from), clock: `${clockText(p.from)}-${clockText(p.from + p.time * 1000)}` };
+    const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})\D+(\d{1,2}:\d{2})/.exec(p.date || "");
+    return m ? { day: `${two(m[1])}/${two(m[2])}/${m[3].length === 2 ? "25" + m[3] : m[3]}`, clock: `จบ ${m[4]}` } : { day: p.date || "", clock: "" };
+  }
+  const whenText = (p) => { const w = examWhen(p); return [w.day, w.clock].filter(Boolean).join(" · "); };
+  const okText = (s) => s.approved && s.okAt ? `${dayText(s.okAt)} ${clockText(s.okAt)}` : "";
 
   function evTouched(s) { // something about this student changed
     if (ev.mode === "peer") return;
@@ -8016,7 +8031,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     const p = evPerson();
     ev.sec = Math.max(1, Math.round((Date.now() - ev.from) / 1000));
     ev.phase = "score";
-    p.time = ev.sec;
+    p.time = ev.sec; p.from = ev.from;
     p.date = new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
     const take = ev.recording;
     ev.recording = null;
@@ -8127,7 +8142,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   $("btnEvRedo").addEventListener("click", () => {
     const p = evPerson();
     if (p.time && !confirm(`เริ่ม ${evWhoNow().name || "คนนี้"} ใหม่ คะแนนและหัวข้อเดิมจะถูกล้าง (คลิปต้นฉบับที่บันทึกแล้วยังอยู่ในโฟลเดอร์) ต้องการทำต่อไหมครับ?`)) return;
-    p.topic = 0; p.time = 0; p.form = emptyForm(); p.raw = null; p.cap = null; p.doneFile = ""; p.live = p.asr = p.edit = ""; p.pauses = null; p.ref = null;
+    p.topic = 0; p.time = 0; p.from = 0; p.form = emptyForm(); p.raw = null; p.cap = null; p.doneFile = ""; p.live = p.asr = p.edit = ""; p.pauses = null; p.ref = null;
     ev.topicId = 0; ev.sec = 0; ev.phase = "idle";
     evTouched(p);
     renderEvStage(); renderEvSheet(); renderEvTable(); evShowResults();
@@ -8140,7 +8155,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
       const who = evPeerWho();
       if (!who.name || !$("evPeerName").value.trim()) { showToast("กรอกชื่อคนพูดและชื่อผู้ประเมินก่อนครับ"); return; }
       if (!formFull(p.form)) { showToast("ให้คะแนนยังไม่ครบทุกช่องครับ"); return; }
-      evAddRecord("peer", who, $("evPeerName").value.trim(), p.topic, p.time, p.form, p.date, { live: p.live, asr: p.asr, edit: p.edit, pauses: p.pauses, ref: refSnapshot(p) });
+      evAddRecord("peer", who, $("evPeerName").value.trim(), p.topic, p.time, p.form, p.date, { live: p.live, asr: p.asr, edit: p.edit, pauses: p.pauses, ref: refSnapshot(p), from: p.from });
       ev.peer = newPeer(); ev.topicId = 0; ev.sec = 0; ev.phase = "idle";
       renderEv();
       showToast("บันทึกผลเพื่อนประเมินแล้ว");
@@ -8173,8 +8188,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   const csvText = (rows) => "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\r\n");
   const evState = (s) => s.absent ? "ขาดสอบ" : !s.time ? "ยังไม่สอบ" : !formFull(s.form) ? "คะแนนไม่ครบ" : s.approved ? "อนุมัติแล้ว" : "รออนุมัติ";
   function evCsv(room) {
-    return csvText([["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "Topic", "เวลา", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "รวม (10)", "Grammar ที่ใช้", "การใช้ Grammar", "Vocabulary ที่ใช้", "การใช้ Vocabulary", "Checklist", "Delivery", "โน้ต", "ผู้สอน", "วันเวลา", "สถานะ", "ไฟล์วิดีโอ", "จำนวนคำ (อัตโนมัติ)", "คำ/นาที (อัตโนมัติ)", "ประเด็นที่พบ (อัตโนมัติ)"],
-      ...room.students.map(s => { const f = s.form, t = TOPICS[s.topic - 1]; return [s.no, s.sid, s.name, s.sec, t && s.time ? `${t.id}. ${t.title}` : "", s.time ? formatTime(s.time) : "", f.fluency, f.accuracy, f.pronunciation, f.content, formFull(f) ? formSum(f) : "", f.gram.map(g => GRAMMAR[g].name).join(" / "), useName(f.gramUse), f.voc.join(" / "), useName(f.vocUse), f.secs.map(k => FLOW_SECTIONS.find(x => x.key === k).title).join(" "), f.del.map(d => DELIVERY.find(x => x[0] === d)[1]).join(" / "), f.note, room.teacher, s.date || "", evState(s), s.doneFile || (s.raw ? s.raw.where === "folder" ? `${RAW_DIR}/${s.raw.name}` : `${s.raw.name} (${s.raw.where === "browser" ? "ยังอยู่ในเบราว์เซอร์" : "ดาวน์โหลดแล้ว"})` : ""), ...evAutoCount(s)]; })]);
+    return csvText([["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "Topic", "เวลา", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "รวม (10)", "Grammar ที่ใช้", "การใช้ Grammar", "Vocabulary ที่ใช้", "การใช้ Vocabulary", "Checklist", "Delivery", "โน้ต", "ผู้สอน", "วันเวลา", "สถานะ", "ไฟล์วิดีโอ", "จำนวนคำ (อัตโนมัติ)", "คำ/นาที (อัตโนมัติ)", "ประเด็นที่พบ (อัตโนมัติ)", "วันที่สอบ", "เวลาสอบ (เริ่ม-จบ)", "อนุมัติเมื่อ"],
+      ...room.students.map(s => { const f = s.form, t = TOPICS[s.topic - 1]; return [s.no, s.sid, s.name, s.sec, t && s.time ? `${t.id}. ${t.title}` : "", s.time ? formatTime(s.time) : "", f.fluency, f.accuracy, f.pronunciation, f.content, formFull(f) ? formSum(f) : "", f.gram.map(g => GRAMMAR[g].name).join(" / "), useName(f.gramUse), f.voc.join(" / "), useName(f.vocUse), f.secs.map(k => FLOW_SECTIONS.find(x => x.key === k).title).join(" "), f.del.map(d => DELIVERY.find(x => x[0] === d)[1]).join(" / "), f.note, room.teacher, s.date || "", evState(s), s.doneFile || (s.raw ? s.raw.where === "folder" ? `${RAW_DIR}/${s.raw.name}` : `${s.raw.name} (${s.raw.where === "browser" ? "ยังอยู่ในเบราว์เซอร์" : "ดาวน์โหลดแล้ว"})` : ""), ...evAutoCount(s), ...(s.time ? [examWhen(s).day, examWhen(s).clock] : ["", ""]), okText(s)]; })]);
   }
   function evCsvSoon() { clearTimeout(ev.csvTimer); ev.csvTimer = setTimeout(evWriteCsv, 1500); }
   let csvChain = Promise.resolve();
@@ -8356,7 +8371,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
       } else if (canFolder && ev.root) { showToast("กรุณากด “อนุญาตโฟลเดอร์เดิม” ก่อนครับ"); return false; }
       else { downloadBlob(blob, name); s.doneFile = name; }
     }
-    s.approved = true;
+    s.approved = true; s.okAt = Date.now();
     return true;
   }
   async function evApproveMany(list) {
@@ -8389,13 +8404,13 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     if (!room) { $("evTable").innerHTML = ""; $("evQueueState").textContent = "ยังไม่มีรายชื่อ"; return; }
     const count = (k) => room.students.filter(s => evStatus(s) === k).length;
     $("evQueueState").textContent = `สอบแล้ว ${count("scored") + count("partial")} / ${room.students.length} คน${count("partial") ? ` · คะแนนไม่ครบ ${count("partial")}` : ""}${count("absent") ? ` · ขาด ${count("absent")}` : ""} · อนุมัติแล้ว ${room.students.filter(s => s.approved).length}${evQueued().length ? ` · captions ค้าง ${evQueued().length} (ทุกห้อง)` : ""}`;
-    $("evTable").innerHTML = `<thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>Topic</th><th>เวลา</th><th>คะแนน</th><th>วิดีโอ</th><th>ทำอะไรได้</th></tr></thead><tbody>${room.students.map((s, i) => `
+    $("evTable").innerHTML = `<thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>Topic</th><th>เวลาพูด</th><th>วันและเวลาสอบ</th><th>คะแนน</th><th>วิดีโอ</th><th>ทำอะไรได้ / เวลาอนุมัติ</th></tr></thead><tbody>${room.students.map((s, i) => `
       <tr class="${i === ev.at ? "ev-now" : ""}">
         <td>${esc(s.no)}</td><td><button type="button" class="ev-link" data-go="${i}">${esc(s.name)}</button></td>
-        <td>${s.topic && s.time ? s.topic : ""}</td><td>${s.time ? formatTime(s.time) : ""}</td>
+        <td>${s.topic && s.time ? s.topic : ""}</td><td>${s.time ? formatTime(s.time) : ""}</td><td class="ev-when">${s.time ? `${esc(examWhen(s).day)}<br>${esc(examWhen(s).clock)}` : ""}</td>
         <td>${s.absent ? "ขาดสอบ" : formFull(s.form) ? `<strong>${formSum(s.form)}</strong>` : s.time ? "ไม่ครบ" : ""}</td>
         <td>${evVideoCell(s)}</td>
-        <td class="ev-acts">${s.time ? `<button type="button" class="speed-pill" data-rep="${i}">📄 รายงาน</button>` : ""}${s.raw && s.raw.where !== "download" ? `<button type="button" class="speed-pill" data-see="${i}">▶ ดู</button>` : ""}${s.cap && s.cap.st === "error" ? `<button type="button" class="speed-pill" data-again="${i}">↻ ลองใหม่</button>` : ""}${s.raw && s.raw.where === "browser" ? `<button type="button" class="speed-pill" data-raw="${i}">⬇ ต้นฉบับ</button>` : ""}${evCanApprove(s) ? `<button type="button" class="speed-pill ok" data-ok="${i}">✅ อนุมัติ</button>` : s.approved ? "✓ อนุมัติแล้ว" : ""}</td>
+        <td class="ev-acts">${s.time ? `<button type="button" class="speed-pill" data-rep="${i}">📄 รายงาน</button>` : ""}${s.raw && s.raw.where !== "download" ? `<button type="button" class="speed-pill" data-see="${i}">▶ ดู</button>` : ""}${s.cap && s.cap.st === "error" ? `<button type="button" class="speed-pill" data-again="${i}">↻ ลองใหม่</button>` : ""}${s.raw && s.raw.where === "browser" ? `<button type="button" class="speed-pill" data-raw="${i}">⬇ ต้นฉบับ</button>` : ""}${evCanApprove(s) ? `<button type="button" class="speed-pill ok" data-ok="${i}">✅ อนุมัติ</button>` : s.approved ? `<span class="ev-okat">✓ อนุมัติแล้ว${okText(s) ? `<br>${okText(s)}` : ""}</span>` : ""}</td>
       </tr>`).join("")}</tbody>`;
   }
   $("evTable").addEventListener("click", async (e) => {
@@ -8645,7 +8660,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   }
   const MODE_NAME = { self: "ตนเอง", peer: "เพื่อน", teacher: "ผู้สอน" };
   function evAllRecords() {
-    return [...evRecords(), ...ev.rooms.flatMap(r => r.students.filter(s => s.time && formFull(s.form)).map(s => ({ mode: "teacher", no: s.no, sid: s.sid, name: s.name, sec: s.sec, by: r.teacher, topic: s.topic, time: s.time, form: s.form, total: formSum(s.form), date: s.date, src: s })))];
+    return [...evRecords(), ...ev.rooms.flatMap(r => r.students.filter(s => s.time && formFull(s.form)).map(s => ({ mode: "teacher", no: s.no, sid: s.sid, name: s.name, sec: s.sec, by: r.teacher, topic: s.topic, time: s.time, form: s.form, total: formSum(s.form), date: s.date, from: s.from, src: s })))];
   }
   let evShown = [];
   $("evCompare").addEventListener("click", (e) => { const b = e.target.closest("[data-rec]"); if (!b) return; const r = evShown[Number(b.dataset.rec)]; openHtml(reportPage(reportName(r, r.topic, r.mode), personPart(r.src || r, r, r.mode, r.mode === "self" ? "" : r.by || "", ""))); });
@@ -8664,8 +8679,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   $("btnEvRecCsv").addEventListener("click", () => {
     const list = evAllRecords();
     if (!list.length) { showToast("ยังไม่มีข้อมูลให้ส่งออกครับ"); return; }
-    downloadBlob(new Blob([csvText([["ผู้ประเมินคือ", "ชื่อผู้ประเมิน", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "Topic", "เวลา", "Fluency", "Accuracy", "Pronunciation", "Content", "รวม", "จุดที่ดี", "ควรปรับ", "โน้ต", "วันเวลา"],
-      ...list.map(r => [MODE_NAME[r.mode], r.by, r.no, r.sid, r.name, r.sec, `${r.topic}. ${(TOPICS[r.topic - 1] || {}).title || ""}`, formatTime(r.time), r.form.fluency, r.form.accuracy, r.form.pronunciation, r.form.content, r.total, r.form.good, r.form.fix, r.form.note, r.date])])], { type: "text/csv;charset=utf-8;" }), "unit7-evaluation-3-types.csv");
+    downloadBlob(new Blob([csvText([["ผู้ประเมินคือ", "ชื่อผู้ประเมิน", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "Topic", "เวลา", "Fluency", "Accuracy", "Pronunciation", "Content", "รวม", "จุดที่ดี", "ควรปรับ", "โน้ต", "วันที่สอบ", "เวลาสอบ (เริ่ม-จบ)"],
+      ...list.map(r => [MODE_NAME[r.mode], r.by, r.no, r.sid, r.name, r.sec, `${r.topic}. ${(TOPICS[r.topic - 1] || {}).title || ""}`, formatTime(r.time), r.form.fluency, r.form.accuracy, r.form.pronunciation, r.form.content, r.total, r.form.good, r.form.fix, r.form.note, examWhen(r).day, examWhen(r).clock])])], { type: "text/csv;charset=utf-8;" }), "unit7-evaluation-3-types.csv");
   });
 
   document.querySelectorAll("[data-ev-mode]").forEach(b => b.addEventListener("click", () => {
@@ -8850,17 +8865,17 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   const thaiNow = () => new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
   function personPart(p, who, mode, by, status, anchor) {
     const text = saidText(p);
-    return personReport({ who, by, mode: MODE_NAME[mode], topic: TOPICS[p.topic - 1], sec: p.time || 0, date: p.date || "", status, form: p.form, heard: heardOfPerson(p), anchor,
+    return personReport({ who, by, mode: MODE_NAME[mode], topic: TOPICS[p.topic - 1], sec: p.time || 0, date: whenText(p), status, form: p.form, heard: heardOfPerson(p), anchor,
       showNote: mode !== "teacher" || $("evOptNote").checked, result: text && p.topic ? measure(measureInput(p, mode === "peer")) : null });
   }
   const reportName = (who, topicId, mode) => `${fullClipName(who, TOPICS[topicId - 1]) || "ผลประเมิน"}${mode === "teacher" ? "" : ` (${MODE_NAME[mode]}ประเมิน)`}`;
   // Building a report takes a moment, so an unchanged one is reused
   const partMemo = new Map();
-  const partKey = (s, room) => JSON.stringify([s.no, s.sid, s.name, s.sec, s.topic, s.time, s.date, s.form, s.live, s.asr, s.edit, s.pauses, s.ref, evState(s), room.teacher, $("evOptNote").checked]);
+  const partKey = (s, room) => JSON.stringify([s.no, s.sid, s.name, s.sec, s.topic, s.time, s.date, s.from, s.okAt, s.form, s.live, s.asr, s.edit, s.pauses, s.ref, evState(s), room.teacher, $("evOptNote").checked]);
   function teacherPart(s, room) {
     const key = partKey(s, room), old = partMemo.get(s.id);
     if (old && old.key === key) return old.html;
-    const html = personPart(s, s, "teacher", room.teacher || "", evState(s), s.id);
+    const html = personPart(s, s, "teacher", room.teacher || "", `${evState(s)}${okText(s) ? ` ${okText(s)}` : ""}`, s.id);
     partMemo.set(s.id, { key, html });
     return html;
   }
@@ -8869,7 +8884,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     const list = room.students.filter(s => s.time), parts = [];
     for (const s of list) { if (wait) await wait(); parts.push(teacherPart(s, room)); }
     const toc = `<article class="person"><div class="kick en">Unit 7 Speaking Quiz · My Hometown</div><h1>รายงานทั้งห้อง ${esc(room.name)}</h1><p class="note">${esc(room.date)}${room.teacher ? ` · ผู้สอน ${esc(room.teacher)}` : ""} · สอบแล้ว ${list.length} / ${room.students.length} คน</p>
-      <h2>รายชื่อ (แตะเพื่อไปที่ผลของคนนั้น)</h2><ul class="toc">${room.students.map(s => `<li>${s.time ? `<a href="#${s.id}">` : "<a>"}<span>${esc(s.no)}. ${esc(s.name)}</span><b>${s.absent ? "ขาดสอบ" : !s.time ? "ยังไม่สอบ" : formFull(s.form) ? formSum(s.form) : "ไม่ครบ"}</b></a></li>`).join("")}</ul></article>`;
+      <h2>รายชื่อ (แตะเพื่อไปที่ผลของคนนั้น)</h2><ul class="toc">${room.students.map(s => `<li>${s.time ? `<a href="#${s.id}">` : "<a>"}<span>${esc(s.no)}. ${esc(s.name)}${s.time ? `<small class="note"> ${esc(whenText(s))}</small>` : ""}</span><b>${s.absent ? "ขาดสอบ" : !s.time ? "ยังไม่สอบ" : formFull(s.form) ? formSum(s.form) : "ไม่ครบ"}</b></a></li>`).join("")}</ul></article>`;
     return reportPage(`รายงานทั้งห้อง ${room.name}`, toc + parts.join(""));
   }
   const saveHtml = (html, name) => downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), `${name}.html`);

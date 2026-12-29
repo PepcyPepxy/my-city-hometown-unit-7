@@ -1560,6 +1560,29 @@
   .ev-chip { border: 1px solid var(--line-strong); background: #fff; border-radius: 999px; padding: 6px 11px; font-size: 0.8rem; cursor: pointer; color: var(--ink); }
   .ev-chip.on { background: var(--ok-soft); border-color: var(--ok); color: #065F46; font-weight: 700; }
   .ev-use .ev-chip { border-style: dashed; border-radius: 8px; }
+  .ev-use .ev-chip.on { border-style: solid; }
+  .ev-chip.no { background: #FFF7ED; border-color: #FB923C; color: #9A3412; }
+  .ev-chip.on.bad { background: #FFE4E6; border-color: #E11D48; color: #9F1239; }
+  .ev-chip.on.none { background: #FFEDD5; border-color: #EA580C; color: #9A3412; }
+  .mk { border: 1px solid var(--line-strong); border-left: 5px solid var(--ok); background: var(--ok-soft); border-radius: 10px; padding: 7px 10px; margin-top: 6px; font-size: 0.84rem; }
+  .mk.bad { border-left-color: #E11D48; background: #FFF1F2; }
+  .mk.near { border-left-color: #65A30D; background: #F7FEE7; }
+  .mk-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mk-b { display: inline-flex; gap: 4px; }
+  .mk-b button, .mk-l { border: 1px solid var(--line-strong); background: #fff; color: var(--ink); border-radius: 8px; padding: 5px 9px; font: inherit; font-size: 0.76rem; cursor: pointer; min-height: 30px; }
+  .mk-b button[aria-pressed="true"] { font-weight: 700; color: #fff; background: #047857; border-color: #047857; }
+  .mk-b button[data-s="wrong"][aria-pressed="true"] { background: #BE123C; border-color: #BE123C; }
+  .mk-e { margin-top: 3px; line-height: 1.6; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .mk-e mark { background: #A7F3D0; color: #064E3B; font-weight: 700; border-radius: 4px; padding: 1px 4px; }
+  .mk.bad .mk-e mark { background: #FECDD3; color: #881337; }
+  .mk.near .mk-e mark { background: #D9F99D; color: #365314; }
+  .mk-e mark.w { margin-right: 4px; font-weight: 600; }
+  .mk-n { font-size: 0.78rem; color: var(--ink-soft); margin-top: 3px; }
+  .mk input { width: 100%; margin-top: 5px; border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 9px; font: inherit; font-size: 0.82rem; background: #fff; color: var(--ink); }
+  .ev-after { border: 1px solid var(--line-strong); border-radius: 12px; padding: 8px 12px 10px; margin: 8px 0; min-width: 0; }
+  .ev-after legend { font-weight: 700; font-size: 0.88rem; padding: 0 5px; }
+  .ev-after label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; font-size: 0.86rem; cursor: pointer; }
+  .ev-after label small { display: block; color: var(--ink-muted); font-size: 0.78rem; }
   .half-note { font-size: 0.82rem; line-height: 1.65; background: #FFFBEB; border: 1px solid var(--warn-border); border-radius: 11px; padding: 8px 12px; margin-bottom: 9px; color: #713F12; }
   .half-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; background: #FEF3C7; color: #92400E; border-radius: 999px; padding: 0 7px; }
   .rubric-all { margin: 0 0 8px; }
@@ -1610,6 +1633,64 @@
   @media (pointer: coarse) { .vs-line button { min-height: 38px; } }
   .upload-caption .tk-w { border-radius: 5px; padding: 0 0.08em; } .upload-caption .tk-w.now { outline: 2px solid #fff; outline-offset: 2px; } .upload-caption .tk-w.later { visibility: hidden; } .upload-caption.air { word-spacing: 0.14em; }
   .upload-caption.tk-paper { background: rgba(255,255,255,.95); color: #1E293B; text-shadow: none; } .upload-caption.tk-paper .tk-w.now { outline-color: #0F172A; }
+  /* scoring page: stage and score sheet in one window. Everything here is limited to #panel-eval */
+  .ev-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-bottom: 10px; }
+  .ev-top .ev-modes { display: flex; align-items: center; gap: 8px; padding: 6px 12px; }
+  .ev-top .ev-modes h3 { margin: 0; font-size: 0.88rem; }
+  .ev-top .seg-bar { margin: 0; } .ev-top .seg-bar button { padding: 7px 11px; font-size: 0.86rem; white-space: nowrap; }
+  .ev-top .ev-setup { flex: 1 1 420px; padding: 0 16px; min-width: 0; } .ev-top .ev-setup[open] { flex-basis: 100%; padding-bottom: 14px; }
+  .ev-top .ev-setup > summary { display: flex; align-items: center; gap: 10px; min-height: 58px; margin: 0; font-size: 0.88rem; list-style: none; } .ev-top .ev-setup > summary::-webkit-details-marker { display: none; }
+  .ev-sum { display: flex; flex-wrap: wrap; gap: 2px 14px; flex: 1; min-width: 0; font-weight: 500; color: var(--ink-soft); } .ev-sum b { color: var(--ink); } #evSumFolder { overflow-wrap: anywhere; }
+  .ev-sum-more { font-weight: 700; color: var(--primary); white-space: nowrap; } .ev-sum-more::after { content: "ตั้งค่าทั้งหมด ▾"; } .ev-setup[open] .ev-sum-more::after { content: "ปิดการตั้งค่า ▴"; }
+  .ev-top #btnEvTestTop { align-self: center; } .ev-setup[open] ~ #btnEvTestTop { display: none; }
+  #panel-eval .ev-safe { padding: 6px 14px; margin-bottom: 10px; font-size: 0.86rem; }
+  .ev-stage { padding: 12px 15px; }
+  .st-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; position: relative; margin-bottom: 9px; }
+  .st-who { flex: 1 1 150px; min-width: 0; line-height: 1.25; } .st-who .b-hint { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .st-hd .ev-no { font-size: 1.08rem; } .st-hd .btn { min-height: 36px; padding: 5px 10px; }
+  .st-tag { border: 1px solid var(--ok-border); background: var(--ok-soft); color: #065F46; border-radius: 99px; padding: 4px 11px; font: 700 0.78rem 'IBM Plex Sans Thai', sans-serif; cursor: pointer; } .st-tag:disabled { cursor: default; }
+  .st-pop { position: absolute; z-index: 30; top: calc(100% + 4px); right: 0; width: min(340px, 100%); background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 18px 44px -12px rgba(15,23,42,.45); padding: 10px; }
+  .st-pop input { width: 100%; min-height: 42px; border: 1.5px solid var(--primary); border-radius: 10px; padding: 6px 12px; font: inherit; font-size: 0.95rem; }
+  .st-pop .ev-list { position: static; margin-top: 8px; max-height: 300px; overflow: auto; border: 0; box-shadow: none; padding: 0; }
+  .st-menu { width: 220px; padding: 6px; } .st-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; border-radius: 9px; padding: 10px 12px; font: 600 0.9rem 'IBM Plex Sans Thai', sans-serif; color: var(--ink); cursor: pointer; } .st-menu button:hover, .st-menu button:focus-visible { background: var(--primary-soft); } .st-menu button:disabled { opacity: .45; }
+  .ev-stage .ev-topic { margin: 0 0 9px; min-height: 0; } .ev-stage .ev-topic.bare { padding: 0; border: 0; background: none; }
+  .ev-stage .ev-topic-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .ev-stage .ev-topic-pick button { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 3px 5px; border-radius: 10px; text-align: center; } .ev-stage .ev-topic-pick b { font-size: 0.74rem; line-height: 1.25; }
+  .ev-stage .st-view { margin: 0 auto; width: 100%; } .st-view .vid-band { padding-right: 128px; min-height: 46px; }
+  .st-view .ev-clock { position: absolute; right: 9px; top: 7px; margin: 0; flex-direction: column; align-items: flex-end; gap: 3px; z-index: 2; }
+  .st-view #evClock, .st-view #evClock.prep, .st-view #evClock.live, .st-view #evClock.late { font-size: 1.62rem; line-height: 1.25; color: #fff; background: #334155; border-radius: 10px; padding: 0 12px; }
+  .st-view #evClock.prep { background: #1D4ED8; } .st-view #evClock.live { background: #BE123C; } .st-view #evClock.late { background: #B45309; }
+  .st-view #evPhase { font-size: 0.76rem; font-weight: 700; color: #fff; background: rgba(15,23,42,.8); border-radius: 7px; padding: 1px 8px; }
+  .st-view .ev-live { position: absolute; left: 12px; right: 12px; bottom: 10px; margin: 0; min-height: 0; text-align: center; color: #fff; font-style: normal; font-weight: 600; font-size: 1rem; line-height: 1.5; background: rgba(15,23,42,.88); border-radius: 8px; padding: 5px 12px; } .st-view .ev-live:empty { display: none; }
+  .st-nocam { display: none; } .st-view.nocam video, .st-view.nocam .cam-badge { display: none; } .st-view.nocam .cam-top { position: static; } .st-view.nocam { min-height: 168px; }
+  .st-view.nocam .st-nocam { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 120px; padding: 14px; color: #CBD5E1; font-size: 0.86rem; } .st-view.nocam[data-phase="speak"] .st-nocam { padding-bottom: 60px; }
+  .ev-stage .st-bar { position: relative; display: grid; grid-template-columns: 60fr 30fr 20fr; gap: 0; margin: 9px 0; border-radius: 8px; overflow: hidden; background: #E2E8F0; }
+  .ev-stage .st-bar .bracket-step { border: 0; border-right: 2px solid #fff; border-radius: 0; padding: 3px 2px; font-size: 0.7rem; line-height: 1.4; white-space: nowrap; overflow: hidden; color: #334155; background: none; } .ev-stage .st-bar [data-br="target"] { background: #A7F3D0; } .ev-stage .st-bar [data-br="long"] { background: #FDE68A; border: 0; }
+  .st-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(30,64,175,.3); border-right: 3px solid #1E3A8A; } .st-bar i[style*="width: 0%"] { border: 0; }
+  .ev-stage .ev-btns { margin: 0; flex-wrap: nowrap; align-items: stretch; } .ev-stage .ev-btns .btn { justify-content: center; }
+  .ev-stage .st-main { flex: 1 1 auto; min-height: 56px; font-size: 1.12rem; font-weight: 800; color: #fff; border: 0; border-radius: 13px; flex-wrap: wrap; column-gap: 9px; row-gap: 0; }
+  .ev-stage .st-main small { font-size: 0.8rem; font-weight: 600; } .ev-stage .st-main.go { background: #0F766E; } .ev-stage .st-main.stop { background: #BE123C; } .ev-stage .st-main.save { background: #1D4ED8; } .ev-stage .st-main:hover:not(:disabled) { filter: brightness(1.08); color: #fff; }
+  .ev-stage .ev-upnext { margin-top: 8px; } .ev-stage .ev-upnext:empty { display: none; }
+  #evSheet .rubric-all { float: right; margin-top: -36px; } #evSheet .ev-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 0; border: 0; background: none; margin-bottom: 8px; clear: both; }
+  #evSheet .ev-scores .rubric-group { margin: 0; padding: 6px 9px; } #evSheet .ev-scores .rubric-group:has(.rubric-levels) { grid-column: 1 / -1; } #evSheet .ev-scores:not(.reading) .half-note { display: none; } #evSheet .ev-scores .half-note { grid-column: 1 / -1; margin: 0; }
+  #evSheet .ev-scores .rubric-group:not(:has(.rubric-levels)) .rubric-now, #evSheet .ev-scores .rubric-name small { display: none; } #evSheet .ev-scores .rubric-name { font-size: 0.86rem; line-height: 1.3; }
+  #evSheet .ev-scores .rubric-row { flex-wrap: nowrap; gap: 5px; } #evSheet .ev-scores .rubric-toggle { flex-basis: 0; } #evSheet .ev-scores .rubric-pm { width: 34px; height: 38px; } #evSheet .ev-scores .rubric-input { width: 46px; height: 38px; } #evSheet .ev-scores .rubric-step { gap: 4px; }
+  #panel-eval .total-bar { padding: 8px 15px; margin-top: 10px; gap: 8px; border-radius: 13px; } #panel-eval .total-bar .total-score-big { font-size: 1.5rem; line-height: 1.3; }
+  .mk { padding: 0; } .mk-h { width: 100%; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; padding: 6px 10px; flex-wrap: nowrap; justify-content: flex-start; align-items: baseline; gap: 9px; } .mk-h b { flex: none; max-width: 60%; } .mk-h .mk-e { flex: 1; min-width: 0; margin: 0; } .mk-h i { font-style: normal; color: var(--ink-muted); }
+  .mk > .mk-e, .mk > .mk-n, .mk > .mk-b { margin: 0; padding: 0 10px 7px; } .mk > .mk-b { display: flex; flex-wrap: wrap; } .mk-b button { min-height: 36px; padding: 5px 13px; } .mk > input { margin: 0 10px 9px; width: calc(100% - 20px); }
+  #evResults.idle > .ev-grid, #evResults.idle > #evFlowHost, #evResults.idle > .card > .ev-f, #evResults.idle > .card > .ev-row, #evResults.idle > .card > textarea { display: none !important; } #evResults.idle > .card { padding: 10px 16px; }
+  @media (min-width: 981px) {
+    #evWork > .ev-grid > .ev-stage { max-height: none; overflow: visible; } #panel-eval .ev-grid .total-bar { position: static; }
+    .ev-stage .st-view:not(.nocam) { max-width: max(300px, calc((100vh - 378px - var(--guide-h, 0px)) * 1.7778)); }
+  }
+  @media (min-width: 981px) and (max-height: 540px) { #evWork > .ev-grid > .ev-stage { position: static; } }
+  @media (max-width: 980px) { .st-key { display: none; } }
+  @media (min-width: 981px) and (max-width: 1240px) { #evSheet .ev-scores .rubric-row { flex-wrap: wrap; } #evSheet .ev-scores .rubric-toggle { flex-basis: 100%; } #evSheet .ev-scores .rubric-step { width: 100%; } }
+  @media (max-width: 720px) {
+    .ev-top .ev-modes { flex: 1 1 100%; } .ev-top .ev-modes h3, .ev-top .ev-modes .help-dot { display: none; } .ev-top .seg-bar { flex: 1; } .ev-top .seg-bar button { flex: 1; padding: 8px 4px; }
+    .st-who { flex-basis: 100%; } .ev-stage .ev-topic-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); } #evSheet .ev-scores { grid-template-columns: minmax(0, 1fr); } #evSheet .ev-scores .rubric-pm { width: 44px; height: 44px; }
+    .ev-stage .st-main small { flex-basis: 100%; } .ev-stage .st-main small:empty { display: none; } .st-hd .ev-nav { order: 1; } #btnEvMore { order: 2; } .st-tag { order: 3; } .st-bar .bracket-step span { display: none; } .st-view .vid-band { font-size: 0.72rem; }
+    .mk-h { flex-wrap: wrap; } .mk-h b { max-width: 85%; } .mk-h .mk-e { flex-basis: 100%; order: 3; } .mk-h i { margin-left: auto; }
+  }
 </style>
 </head>
 <body>
@@ -1621,7 +1702,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">4 หัวข้อ · เตรียม 30 วิ · พูด 1–1.5 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">Unit 7 · v8</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">Unit 7 · v10</span>
         <span class="pill-meta" id="offlineState" role="status" hidden style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);"></span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
       </div>
@@ -2218,28 +2299,18 @@
 
   <!-- TAB 5: EVALUATION (self / peer / teacher) -->
   <section class="panel" id="panel-eval">
-    <div class="card" style="margin-bottom:16px;">
-      <h3 id="evHeading" style="margin:0 0 4px;font-size:1.12rem;display:inline-block;">ใครเป็นผู้ประเมิน</h3>
-      <p style="margin:0 0 10px;font-size:0.84rem;color:var(--ink-muted);">ใช้ Rubric 10 คะแนนชุดเดียวกันทั้ง 3 แบบ</p>
-      <div class="seg-bar" id="evModeSeg" style="margin-bottom:0;">
-        <button type="button" data-ev-mode="self">🧑 ประเมินตนเอง</button>
-        <button type="button" data-ev-mode="peer">👥 เพื่อนประเมิน</button>
-        <button type="button" data-ev-mode="teacher">👩‍🏫 ผู้สอนประเมิน</button>
+    <div class="ev-top">
+    <div class="card ev-modes">
+      <h3 id="evHeading">ผู้ประเมิน</h3>
+      <div class="seg-bar" id="evModeSeg">
+        <button type="button" data-ev-mode="self">🧑 ตนเอง</button>
+        <button type="button" data-ev-mode="peer">👥 เพื่อน</button>
+        <button type="button" data-ev-mode="teacher">👩‍🏫 ผู้สอน</button>
       </div>
     </div>
-
-    <div class="card" id="evSelfCard" style="margin-bottom:16px;">
-      <strong>ประเมินตนเอง: ทำที่หอหรือที่บ้านได้เลย</strong>
-      <ol style="margin:6px 0 12px;padding-left:22px;font-size:0.9rem;">
-        <li>อัดเสียงหรือวิดีโอในหน้า “ซ้อมพูด”</li><li>ฟังย้อนหลังและดูผลตรวจอัตโนมัติ</li><li>ให้คะแนนตาม Rubric แล้วกด “บันทึกลงเครื่อง”</li>
-      </ol>
-      <button type="button" class="btn btn-primary" id="btnEvGoSelf">ไปอัดและประเมินตนเอง →</button>
-    </div>
-
     <!-- Teacher: class list and folder -->
-    <details class="card ev-setup" id="evSetup" style="margin-bottom:16px;" open>
-      <summary>⚙️ เตรียมห้องสอบ <span id="evSetupState"></span></summary>
-      <div class="ev-resume" id="evResume" style="display:none;"></div>
+    <details class="card ev-setup" id="evSetup" open>
+      <summary><span class="ev-sum"><b>⚙️ <span id="evSetupState"></span></b><span id="evSumFolder"></span><span id="evSumAfter"></span></span><span class="ev-sum-more"></span></summary>
       <div class="ev-row">
         <label class="ev-f">ห้องสอบ
           <select id="evRoomSelect"></select></label>
@@ -2261,11 +2332,17 @@
         <button type="button" class="btn" id="btnEvFolder">📁 เลือกโฟลเดอร์เก็บงาน</button>
         <span id="evFolderState" class="b-hint"></span>
       </div>
+      <fieldset class="ev-after" id="evAfterBox">
+        <legend>หลังกด “พูดจบ” ให้ระบบ</legend>
+        <label><input type="radio" name="evAfter" value="auto"> <span><b>ทำให้เสร็จเลย ไม่ต้องอนุมัติ</b><small>ถอดเสียง ใส่ captions แล้วเก็บวิดีโอลงโฟลเดอร์ “2_อนุมัติแล้ว” เอง พอคะแนนครบก็อนุมัติให้ด้วย</small></span></label>
+        <label><input type="radio" name="evAfter" value="wait"> <span><b>ทำให้เลย แต่รอฉันกดอนุมัติ</b><small>วิดีโอพร้อมดูใน “2_รออนุมัติ” ตรวจแล้วค่อยกดอนุมัติ</small></span></label>
+        <label><input type="radio" name="evAfter" value="later"> <span><b>เก็บไว้ทำทีหลัง</b><small>ระหว่างสอบอัดอย่างเดียว แล้วกด “ทำ captions ที่ค้างทั้งหมด” หลังสอบ (เหมาะกับเครื่องช้า)</small></span></label>
+        <small class="b-hint">ข้อความและ Checklist ขึ้นทันทีทุกแบบ ส่วนการทำวิดีโอจะหยุดรอทุกครั้งที่มีคนพูด</small>
+      </fieldset>
       <div class="ev-checks">
         <label><input type="checkbox" id="evOptVideo" checked> อัดวิดีโอระหว่างสอบ (ชื่อและ captions ใส่ให้ทีหลัง แก้ได้)</label>
         <label><input type="checkbox" id="evOptLive" checked> ฟังสดเพื่อแสดงผลทันทีหลังพูด (ใช้เน็ตและบริการของเบราว์เซอร์)</label>
         <label><input type="checkbox" id="evOptNote"> แสดงโน้ตผู้สอนในใบรายงาน (ปิดไว้ = เห็นเฉพาะอาจารย์)</label>
-        <label><input type="checkbox" id="evOptBg"> ทำ captions และวิดีโอให้เองระหว่างสอบ (หยุดรอทุกครั้งที่มีคนพูด)</label>
         <label><input type="checkbox" id="evOptChime" checked> เสียงเตือนที่ 1:15 และ 1:30</label>
       </div>
       <div class="ev-row">
@@ -2280,6 +2357,18 @@
       <div class="b-hint" id="evOfflineLine"></div>
       <div class="b-hint" id="evToolState" role="status"></div>
     </details>
+    <button type="button" class="btn btn-sm" id="btnEvTestTop">🧪 ทดสอบเครื่อง</button>
+    </div>
+    <div class="ev-resume" id="evResume" style="display:none;"></div>
+
+    <div class="card" id="evSelfCard" style="margin-bottom:16px;">
+      <strong>ประเมินตนเอง: ทำที่หอหรือที่บ้านได้เลย</strong>
+      <ol style="margin:6px 0 12px;padding-left:22px;font-size:0.9rem;">
+        <li>อัดเสียงหรือวิดีโอในหน้า “ซ้อมพูด”</li><li>ฟังย้อนหลังและดูผลตรวจอัตโนมัติ</li><li>ให้คะแนนตาม Rubric แล้วกด “บันทึกลงเครื่อง”</li>
+      </ol>
+      <button type="button" class="btn btn-primary" id="btnEvGoSelf">ไปอัดและประเมินตนเอง →</button>
+    </div>
+
 
     <!-- Peer: who is speaking, who is listening -->
     <div class="card" id="evPeerCard" style="margin-bottom:16px;">
@@ -2296,43 +2385,53 @@
     <div id="evWork">
       <div class="ev-safe" id="evSafe" role="status"></div>
       <div class="ev-grid">
-        <!-- Stage -->
-        <div class="card">
-          <div class="ev-pick" id="evPick">
-            <input type="search" id="evSearch" role="combobox" aria-controls="evList" aria-expanded="false" placeholder="🔍 พิมพ์เลขที่ รหัส หรือชื่อ แล้วกด Enter" autocomplete="off">
-            <button type="button" class="btn btn-sm" id="btnEvList" aria-expanded="false">▾ รายชื่อ</button>
-            <div class="ev-list" id="evList" role="listbox" aria-label="รายชื่อในห้อง" style="display:none;"></div>
-          </div>
-          <div class="ev-who">
-            <div><div class="ev-no" id="evWho"></div><div class="b-hint" id="evWhoSub"></div></div>
-            <div class="ev-nav" id="evNav"><button type="button" class="btn btn-sm" id="btnEvPrev" aria-label="คนก่อนหน้า">◀</button><button type="button" class="btn btn-sm" id="btnEvNext" aria-label="คนถัดไป">▶</button><button type="button" class="btn btn-sm" id="btnEvAbsent">ขาดสอบ</button></div>
+        <!-- Stage: everything needed while somebody speaks, with one main button that stays in its place -->
+        <div class="card ev-stage" id="evStage">
+          <div class="st-hd">
+            <div class="st-who"><span class="ev-no" id="evWho"></span> <span class="b-hint" id="evWhoSub"></span></div>
+            <button type="button" class="st-tag" id="evTag" title="แตะเพื่อเปลี่ยนหัวข้อ"></button>
+            <div class="ev-nav" id="evNav">
+              <button type="button" class="btn btn-sm" id="btnEvList" aria-expanded="false" aria-controls="evPick">🔍 เลือกคน</button>
+              <button type="button" class="btn btn-sm" id="btnEvPrev" aria-label="คนก่อนหน้า">◀</button><button type="button" class="btn btn-sm" id="btnEvNext" aria-label="คนถัดไป">▶</button>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnEvMore" aria-label="เมนูเพิ่มเติม" aria-expanded="false" aria-controls="evMenu">⋯</button>
+            <div class="st-pop" id="evPick" style="display:none;">
+              <input type="search" id="evSearch" role="combobox" aria-controls="evList" aria-expanded="false" placeholder="พิมพ์เลขที่ รหัส หรือชื่อ แล้วกด Enter" autocomplete="off">
+              <div class="ev-list" id="evList" role="listbox" aria-label="รายชื่อในห้อง"></div>
+            </div>
+            <div class="st-pop st-menu" id="evMenu" style="display:none;">
+              <button type="button" id="btnEvAbsent">ขาดสอบ</button>
+              <button type="button" id="btnEvCam">📷 เปิดกล้อง</button>
+              <button type="button" id="btnEvRestart">↺ เริ่มคนนี้ใหม่</button>
+              <button type="button" id="btnEvHelp">❓ วิธีใช้</button>
+            </div>
           </div>
           <div class="ev-topic" id="evTopic"></div>
-          <div class="ev-clock"><span id="evClock">00:00</span><span id="evPhase">รอเริ่ม</span></div>
-          <div class="ev-live en" id="evLive" aria-live="off"></div>
-          <div class="ev-btns">
-            <button type="button" class="btn btn-primary" id="btnEvDraw">🎲 สุ่มหัวข้อ + เตรียม 30 วิ</button>
-            <button type="button" class="btn btn-teal" id="btnEvSpeak">🎙 เริ่มพูด</button>
-            <button type="button" class="btn btn-soft-rose" id="btnEvStop" disabled>⏹ พูดจบ</button>
-            <button type="button" class="btn btn-sm" id="btnEvCam">📷 เปิดกล้อง</button>
-            <button type="button" class="btn btn-sm" id="btnEvRedo">↺ เริ่มคนนี้ใหม่</button>
-          </div>
-          <div class="ev-upnext" id="evUpNext"></div>
-          <div class="bracket-bar cols-3" id="evBracket"><div class="bracket-step" data-br="short">&lt; 1:00<br>สั้นไป</div><div class="bracket-step" data-br="target">1:00–1:30<br>ตามเกณฑ์</div><div class="bracket-step" data-br="long">&gt; 1:30<br>อาจารย์พิจารณา</div></div>
-          <div class="cam-preview-wrap" id="evCamWrap" style="display:none;">
+          <div class="cam-preview-wrap st-view" id="evCamWrap">
             <video id="evCam" class="mirrored" autoplay playsinline muted></video>
             <div class="cam-top"><div class="vid-band" id="evBand"></div><div class="cam-badge" id="evRecBadge"><span class="cam-dot"></span><span id="evRecText">PREVIEW</span></div></div>
+            <div class="ev-clock"><span id="evClock">00:00</span><span id="evPhase">รอเริ่ม</span></div>
+            <div class="st-nocam" id="evNoCam"></div>
+            <div class="ev-live en" id="evLive" aria-live="off"></div>
           </div>
+          <div class="bracket-bar st-bar" id="evBracket"><i id="evBar"></i><div class="bracket-step" data-br="short">ไม่ถึง 1 นาที</div><div class="bracket-step" data-br="target">1:00–1:30<span> ตามเกณฑ์</span></div><div class="bracket-step" data-br="long">เกิน</div></div>
+          <div class="ev-btns">
+            <button type="button" class="btn st-main go" id="btnEvSpeak">🎙 เริ่มพูด<small id="evSpeakSub"></small></button>
+            <button type="button" class="btn st-main stop" id="btnEvStop" disabled>⏹ พูดจบ<small class="st-key">หรือกด Space</small></button>
+            <button type="button" class="btn st-main save" id="btnEvSave"><span id="evSaveText">💾 บันทึก &amp; คนถัดไป</span><small id="evSaveSub"></small></button>
+            <button type="button" class="btn" id="btnEvDraw">⏱ เตรียม 30 วิ</button>
+            <button type="button" class="btn" id="btnEvRedo">↺ อัดใหม่</button>
+          </div>
+          <div class="ev-upnext" id="evUpNext"></div>
         </div>
 
         <!-- Score sheet -->
         <div class="card">
-          <h3 id="evSheetHeading" style="margin:0 0 8px;font-size:1.05rem;display:inline-block;">ใบให้คะแนน</h3>
+          <h3 id="evSheetHeading" style="margin:0 0 6px;font-size:1.05rem;display:inline-block;">ใบให้คะแนน</h3>
           <div id="evSheet"></div>
           <div class="total-bar">
             <div><div style="font-size:0.78rem;color:#CBD5E1;">คะแนนรวม</div><div class="total-score-big"><span id="evTotal">–</span> <span style="font-size:1.1rem;font-weight:500;color:#94A3B8;">/ 10</span></div><div style="font-size:0.76rem;color:#CBD5E1;margin-top:2px;" id="evMissing"></div></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-teal" id="btnEvSave">💾 บันทึก &amp; คนถัดไป</button>
               <button type="button" class="btn btn-sm" id="btnEvCopy" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.22);">คัดลอกผล</button>
             </div>
           </div>
@@ -2347,7 +2446,7 @@
           <label class="ev-f" style="display:block;">ข้อความที่พูด (แก้ได้ ผลด้านล่างจะเปลี่ยนตาม)<textarea id="evText" class="studio-ta en" rows="4" placeholder="ข้อความภาษาอังกฤษที่ได้ยินจะขึ้นที่นี่"></textarea></label>
           <div class="ev-row">
             <label class="ev-f" style="flex:1 1 300px;">บทที่ใช้เทียบ<select id="evRef"></select></label>
-            <button type="button" class="btn btn-sm" id="btnEvAutoTick">✓ ช่วยติ๊ก Checklist ตามผลตรวจ</button>
+            <button type="button" class="btn btn-sm" id="btnEvAutoTick">↺ ติ๊ก Checklist ใหม่ตามที่ระบบได้ยิน</button>
             <button type="button" class="btn btn-sm" id="btnEvUseCaps" style="display:none;">↥ ใช้เป็น captions</button>
           </div>
           <textarea id="evRefText" class="studio-ta en" rows="3" style="display:none;margin-top:8px;" placeholder="วางบทที่นักศึกษาเตรียมมา"></textarea>
@@ -6908,6 +7007,8 @@ mediabunny/dist/modules/src/index.js:
   const PERSON = "(?:(?:the |their |my |our |some |more |many |young |local |new |other )*(?:people|workers?|residents?|visitors?|tourists?|students?|children|kids|friends?|cooks?|chefs?|drivers?|locals|staff|officers?|neighbou?rs?|family|parents?|brothers?|sisters?|mother|father|mom|dad|sellers?|vendors?|owners?|teenagers?|citizens|volunteers|someone|somebody|everyone|leaders?)|them|him|her|us|me)";
   const NOT_ADJ = "(?:that|this|we|they|it|he|she|you|i|the|a|an|my|our|their|and|but|so|because|to|for|of|in|on|at|as|please|people|visitors|local|thank|finally|next|also|however|then|far|if|when)";
   const COMMON_ADJ = "(?:large|big|small|good|cheap|clean|safe|quiet|wide|close|fast|old|strong|easy|near|nice|warm|cool|fresh|beautiful|convenient|affordable|comfortable|spicy)";
+  const MORE_ADJ = COMMON_ADJ.slice(0, -1) + "|delicious|tasty|sweet|sour|salty|crowded|noisy|hot|cold|peaceful|friendly|kind|famous|popular|busy|expensive|interesting|amazing|wonderful|great|happy|lively|modern|huge|high|heavy|dirty|dangerous|difficult|hard|important|exciting|far|late|simple|slow|loud|polluted|traditional|relaxed|relaxing)";
+  const MANY_THINGS = /^(?:cars|motorbikes|motorcycles|buses|trucks|vehicles|bikes|people|tourists|visitors|students|workers|shops|stores|malls|markets|restaurants|buildings|houses|temples|places|dogs|cats|mosquitoes|holes|bars|trees|roads|factories|problems|children|jobs|things|dishes|foods|activities|festivals)$/i;
 
   // Returns every use of the three target groups. ok:false = tried, but the form is wrong (with a tip).
   function findGrammar(text) {
@@ -6923,19 +7024,21 @@ mediabunny/dist/modules/src/index.js:
     each(/\btoo (?:many|much) ([a-z]+)\b/gi, m => {
       const many = /many/i.test(m[0]), un = /^(?:traffic|pollution|noise|congestion|rubbish|garbage|water|money|time|work|food|rain|smoke|dust)$/i.test(m[1]);
       if (many && un) put("too", m, false, `${m[1]} นับไม่ได้ ใช้ too much ${m[1]}`);
-      else if (!many && PLURALS.has(low(m[1]))) put("too", m, false, `${m[1]} นับได้ ใช้ too many ${m[1]}`);
+      else if (!many && (PLURALS.has(low(m[1])) || MANY_THINGS.test(m[1]))) put("too", m, false, `${m[1]} นับได้ ใช้ too many ${m[1]}`);
     });
     each(/\bso an? [a-z]+ [a-z]+ that\b/gi, m => put("such", m, false, "มีคำนามตามมา ใช้ such a … that"));
-    each(new RegExp(`\\bsuch ${COMMON_ADJ} that\\b`, "gi"), m => put("so", m, false, "ไม่มีคำนามตามมา ใช้ so … that"));
+    each(new RegExp(`\\bsuch ${MORE_ADJ} that\\b`, "gi"), m => put("so", m, false, "ไม่มีคำนามตามมา ใช้ so … that"));
+    each(new RegExp(`\\bsuch an? ${MORE_ADJ}(?=\\s*(?:[.,!?]|$)|\\s+(?:that|and|but|because|so|i|we|you|it|finally|next|also)\\b)`, "gi"), m => put("such", m, false, "such a + คำคุณศัพท์ ต้องมีคำนามตามมา เช่น such a beautiful city"));
     each(new RegExp(`\\b(get|gets|got|getting) (${PERSON}) ([a-z]+)\\b`, "gi"), m => {
       const v = low(m[3]);
       if (v !== "to" && isV1(v) && !isV3(v)) put("getDo", m, false, `get + คน ต้องมี to: ${m[1]} ${m[2]} to ${v}`);
     });
-    each(new RegExp(`\\b(have|has|had) (${PERSON}) to ([a-z]+)\\b`, "gi"), m => { if (/^had|has$/i.test(m[1]) && isV1(low(m[3]))) put("haveDo", m, false, `have + คน ไม่ต้องมี to: ${m[1]} ${m[2]} ${m[3]}`); });
+    each(new RegExp(`\\b(have|has|had) (${PERSON}) to ([a-z]+)\\b`, "gi"), m => { if (/^had|has$/i.test(m[1]) && isV1(low(m[3]))) put("haveDo", m, false, `ถ้าหมายถึง “ให้ทำ” have + คน ไม่ต้องมี to: ${m[1]} ${m[2]} ${m[3]}`); });
     each(/\b(have|has|had|get|gets|got) ((?:my|our|their|the|this|his|her) (?:[a-z]+ )?([a-z]+)) (repair|clean|build|deliver|fix|paint|wash|check)\b/gi, m => {
       if (!new RegExp(`^${PERSON}$`, "i").test(m[2])) put(/^g/i.test(m[1]) ? "getDone" : "haveDone", m, false, `สิ่งของถูกทำ ใช้กริยาช่อง 3: ${m[1]} ${m[2]} ${{ build: "built" }[low(m[4])] || m[4] + "ed"}`);
     });
     // too / enough
+    each(new RegExp(`\\b(?:is|are|was|were|it's|feels?|looks?|gets?) ((?:to|two) (?:${MORE_ADJ}|much|many))\\b`, "gi"), m => { put("too", Object.assign([m[1]], { index: m.index + m[0].length - m[1].length }), true); const x = out[out.length - 1]; if (x && x.text === m[1]) x.sound = "too"; });
     each(/\btoo (?:much|many)\b(?= [a-z]+)/gi, m => put("too", m, true));
     each(new RegExp(`\\btoo (?!much\\b|many\\b|${NOT_ADJ}\\b)[a-z-]+\\b`, "gi"), m => put("too", m, true));
     each(new RegExp(`\\b(?!(?:not|have|has|had|is|are|get|there|be|and|with|eat|find)\\b)[a-z-]+ enough\\b(?=\\s+(?:to|for|that)\\b|\\s*[.,!?]|\\s*$)`, "gi"), m => put("enough", m, true));
@@ -6961,6 +7064,7 @@ mediabunny/dist/modules/src/index.js:
   function findVocab(text) {
     const out = [];
     VOCAB.forEach(([name, th, rx]) => { for (const m of text.matchAll(rx)) out.push({ name, th, text: m[0], start: m.index, end: m.index + m[0].length }); });
+    for (const m of text.matchAll(/\blocal residences?\b/gi)) out.push({ name: "local residents", th: "คนท้องถิ่น", text: m[0], start: m.index, end: m.index + m[0].length, sound: true }); // the same sound as "residents"
     return out.sort((a, b) => a.start - b.start);
   }
 
@@ -7306,6 +7410,8 @@ mediabunny/dist/modules/src/index.js:
       intro: has("A") || /\b(?:talk about|today|my hometown)\b/i.test(transcript),
       b1: has("1") || has("2"), b2: has("3") || has("4"), b3: has("5") || has("6"), end: closing
     };
+    const loose = findParts(transcript, job, job ? job.topic.id : 0); // other wording that belongs to the part counts too
+    Object.keys(parts).forEach(k => { if (!parts[k] && loose[k] && loose[k].s !== "none") parts[k] = true; });
     const lowText = transcript.toLowerCase();
     const links = ["first", "next", "also", "then", "for example", "however", "because", "but", "so", "in addition", "overall", "finally"]
       .filter(w => new RegExp(`\\b${w}\\b`).test(lowText));
@@ -7378,6 +7484,124 @@ mediabunny/dist/modules/src/index.js:
     selectJob(bestVersion(found));
     jobNotice = `ตรวจพบว่าคุณพูดเรื่อง <strong>${esc(TOPICS[found - 1].title)}</strong>${job ? ` ไม่ใช่ ${esc(job.topic.title)} ที่เลือกไว้ จึงเปลี่ยนให้` : ""} — ถ้าไม่ใช่ เลือกหัวข้อที่ถูกต้องได้ตรงนี้`;
   }
+  // ===== CHECKLIST FILLED IN FROM WHAT WAS SAID =====
+  // Key "gram.<id>", "voc.<name>", "secs.<part>". What the app heard (auto) and what a person decided (hand) are kept apart:
+  // new text only changes auto, and the person's decision always wins.
+  // Related words per topic and part: [phrases that are enough alone, words of which a few together are enough]
+  const GO = "cars?|bus(?:es)?|motorbikes?|motorcycles?|songthaews?|song ?ta[eo]w|taxis?|grab|trains?|bicycles?|bikes?|tuk ?tuks?|vans?|boats?|planes?";
+  const NICE = "friendly|kind|nice|helpful|generous|polite|warm|welcoming|cheerful|honest|lovely|hospitable|easy-?going";
+  const PART_WORDS = {
+    intro: ["talk about|tell you about|telling you about|introduce|present about|presentation|my (?:hometown|home town|city|town|province|village)|my name is|i(?:'m| am| come) from|i (?:live|was born) in", "hi|hello|good (?:morning|afternoon|evening)|today|welcome|city|province|hometown|everyone"],
+    end: ["finally|in conclusion|to sum up|to conclude|in summary|in short|lastly|overall|thank you|thanks|that's (?:all|it)|that is (?:all|it)|good ?bye|bye(?: bye)?|if you (?:visit|come|have|want|like|go)|(?:i )?hope (?:you|to|that)|don't miss|worth (?:visiting|it)|you(?:'ll| will) (?:love|like|enjoy)|you should (?:visit|come|go)|see you|come (?:and|to) (?:visit|see)", "love|visit|come|definitely|recommend|enjoy|beautiful|great"],
+    1: {
+      b1: ["(?:famous|popular|favou?rite|special|signature|traditional|local|well-known|must-try|delicious|best) (?:thai |isan |northern |local )?(?:foods?|dish(?:es)?|menus?|desserts?|drinks?|snacks?)|made (?:from|of|with)|tastes?", "som ?tum|some tum|som tam|papaya salad|khao soi|cow soy|khao piak|pad thai|larb|laab|grilled (?:chicken|fish|pork)|sticky rice|noodles?|soup|curry|sausages?|rice|pork|beef|chicken|fish|seafood|spicy|sweet|sour|salty|creamy|delicious|tasty|yummy|crispy|flavou?rs?|ingredients?|coffee|tea|juice|coconut|dessert"],
+      b2: ["recommend(?:ed)?|(?:night|morning|local|fresh) market|street food|food (?:stalls?|court|shops?)|(?:go|going|went|eat|eating) (?:to|at) (?:the |a |an )?(?:[a-z]+ ){0,3}(?:market|restaurant|shop|stall|caf[eé]|mall|store)|you (?:should|must|can) (?:try|go|eat|visit)", "restaurants?|shops?|markets?|stalls?|caf[eé]s?|near|next to|prices?|cheap|affordable|expensive|baht|open|crowded|parking|walking street|place"],
+      b3: ["(?:eat|eating|share|sharing|dinner|lunch|breakfast|meals?)(?: [a-z]+){0,3} (?:together|with (?:my |our |their )?(?:family|friends|neighbou?rs|hands?|others))|(?:dining|eating|food) culture|late at night|sit on the (?:floor|mat)|share (?:food|dishes|meals?)", "share|sharing|together|family|friends?|culture|tradition|usually|hands?|spoon|breakfast|lunch|dinner|party|celebrate|laugh|neighbou?rs?"]
+    },
+    2: {
+      b1: ["landmarks?|(?:famous|important|popular|beautiful|historical?|main|old) (?:places?|temples?|attractions?|sites?|buildings?)|wat [a-z]+|phra [a-z]+|doi [a-z]+|built in|(?:known|famous) for|long history", "temples?|pagodas?|museum|monument|statue|shrine|palace|history|ancient|buddha|mountains?|waterfall|national park|church|bridge|tower|cave|rock|naga|visitors|tourists?|photos?|old"],
+      b2: ["hang(?:ing)? out|(?:city|public|national) park|walking street|shopping (?:mall|center|centre)|department store|spend (?:my |our |their )?(?:free )?time|meet (?:my |our |their )?friends|free time", "parks?|lakes?|river(?:side)?|mall|caf[eé]s?|coffee shop|restaurant|beach|garden|zoo|market|cinema|relax(?:ing)?|exercise|jog(?:ging)?|run(?:ning)?|walk(?:ing)?|picnic|cycling|swim(?:ming)?|shopping|play|sports?|families|kids"],
+      b3: [`atmosphere|(?:get|go|travel|come)(?: there| here)? by|best time|by (?:${GO})|fresh air|feels? (?:so |very |really )?(?:calm|peaceful|quiet|relax(?:ed|ing)|good|happy|lively|safe|fresh)`, `peaceful|quiet|calm|relaxing|lively|busy|cool|cold|hot|windy|weather|view|${GO}|minutes|far|drive|ride|evening|morning|sunset|wind`]
+    },
+    3: {
+      b1: ["wake up|get up|go to (?:work|school|university|class|the market|bed)|(?:start|begin)s? (?:work|school|class|the day|their day|my day)|every (?:day|morning|evening)|daily (?:life|routines?)|in the (?:morning|evening|afternoon)|way of life|life (?:here |in [a-z]+(?: [a-z]+)? )?is", "morning|evening|night|work|school|breakfast|dinner|market|busy|simple|slow|relaxed|peaceful|routine|exercise|o'clock|weekends?"],
+      b2: [`get around|public transport(?:ation)?|by (?:${GO})|(?:ride|rides|riding|drive|drives|driving|take|takes|use|uses) (?:a |an |the |my |their |our )?(?:${GO})|traffic (?:jams?|congestion)|rush hour`, `${GO}|traffic|roads?|drive|ride|convenient|cheap|fast|airport|station|parking|transport`],
+      b3: ["songkran|lo[iy] krathong|yi peng|phi ta khon|(?:silk|candle|rocket|water|lantern|food) festival|celebrate[sd]?|traditions?|traditional|help(?:s|ing)? each other|make merit|every year", "festivals?|culture|temple|monks?|community|neighbou?rs?|together|family|new year|parade|dance|dancing|music|activities|wear|share|warm|friendly"]
+    },
+    4: {
+      b1: [`(?:people|locals|they|residents|everyone|neighbou?rs)(?: here| in [a-z]+(?: [a-z]+)?)? (?:are|is) (?:so |very |really |always )?(?:${NICE})|treat each other|help(?:s|ing)? each other|(?:friendly|kind|nice|helpful|generous) people|(?:greet|welcome)s? (?:visitors|tourists|everyone|people|you)`, `${NICE}|smil(?:e|es|ing)|greet|welcome|share|family|neighbou?rs?|talk|funny`],
+      b2: ["work(?:s|ing)? (?:in|as|at|on|for|hard)|cost of living|main (?:jobs?|occupations?)|(?:most|many) people (?:work|are (?:farmers|teachers|workers|sellers|students))|(?:small|family|local) business(?:es)?", "farmers?|farming|farms?|teachers?|officers?|factory|factories|business(?:es)?|tourism|jobs?|salary|income|money|rent|cheap|expensive|affordable|earn|sell|sellers?|company|government|rice fields?|education"],
+      b3: ["i(?:'m| am| feel)(?: always)? (?:so |very |really )?(?:proud|happy|safe|lucky|comfortable|relaxed|good|glad)|proud of|(?:city|town|hometown|it|province) (?:is|has|have) (?:growing|changing|changed|developing|developed|grown|growing fast|modern)|i (?:really )?(?:love|like|enjoy) (?:living|my (?:hometown|city|home)|it here|this (?:city|town|place))|urban development|new (?:buildings?|roads?|malls?|condos?|parks?)", "proud|happy|safe|comfortable|chang(?:e|es|ed|ing)|growing|modern|develop(?:s|ed|ing|ment)?|buildings?|roads?|future|better|before|in the past|feel|feels"]
+    }
+  };
+  // What the listener often writes instead of a target word (sound), and what people say instead of it (like). Neither is counted by itself
+  const VOCAB_NEAR = {
+    "quality of life": ["quality of (?:live|lives|leaf|lie|lights?|like|lice)|qualities of life|equality of life", "standard of living|living standards?|life quality|(?:good|better) life"],
+    "local residents": ["local (?:presidents?|residential|resistance|resistant|recipients?)|(?:loco|low call|locals) residents?", "locals|local people|villagers|townspeople|residents"],
+    "traffic congestion": ["traffic (?:conjunction|congestions|questions?|suggestions?|concession|confession|digestion|congest|congested)", "traffic jams?|heavy traffic|bad traffic|too much traffic|congested|a lot of (?:traffic|cars)"],
+    "parking space": ["(?:packing|barking|park in|parking) (?:space|spaces|base|pace|spice|spa[iy]n?|face)", "parking (?:lots?|areas?|spots?|places?)|car parks?|(?:place|places|where|space) to park"],
+    "urban development": ["(?:urban|herbal|turban|urbane|earth than|open) (?:developments?|develop|developing|developed|devolvement)", "city development|developing city|(?:city|town) is (?:growing|developing)|new buildings"],
+    "public transport": ["(?:public|publish|republic|publics) (?:transports|transfer|transportations|transform|transported|trans sport|transporter|sport)", "city bus(?:es)?|(?:take|use) (?:the |a )?(?:bus(?:es)?|songthaews?|trains?)"],
+    "air pollution": ["(?:air|hair|ear) (?:pollutions?|polution|solutions?|populations?|pollutant|evolution|polluted)", "pollution|pm ?2(?:\\.| point )?5|smog|dust|dirty air|bad air|polluted"]
+  };
+
+  const cutAround = (text, start, end) => { // the words themselves with a little of what stands around them
+    const before = text.slice(0, start).trim().split(/\s+/).filter(Boolean), after = text.slice(end).trim().split(/\s+/).filter(Boolean), n = tokenize(text.slice(start, end)).length > 4 ? 2 : 4;
+    return [(before.length > n ? "…" : "") + before.slice(-n).join(" "), text.slice(start, end).trim(), after.slice(0, n).join(" ") + (after.length > n ? "…" : "")];
+  };
+  function wordsFound(text, list) {
+    const out = new Map();
+    for (const m of text.matchAll(new RegExp(`\\b(?:${list})s?(?![a-z])`, "gi"))) { const k = low(m[0]).replace(/\s+/g, " "); if (!out.has(k)) out.set(k, m.index); }
+    return out;
+  }
+  // Which parts of the talk are there. "right": the usual sentences; "near": other wording that belongs to that part
+  function findParts(text, job, topicId) {
+    const topic = topicId || (job && job.topic.id), out = {};
+    if (!topic || !text.trim()) return out;
+    const j = job && job.topic.id === topic ? job : blankJob(topic), points = {};
+    findPoints(text, j, "").forEach(h => (points[h.slot] = points[h.slot] || []).push(text.slice(h.start, h.end).trim()));
+    const spans = splitTalk(text, j), ends = [...text.matchAll(/\S+/g)].map(m => m.index), first = text.slice(0, ends[45] ?? text.length), last = text.slice(ends.length > 45 ? ends[ends.length - 45] : 0);
+    FLOW_SECTIONS.forEach(({ key }, i) => {
+      const area = key === "intro" ? first : key === "end" ? last : text, [strong, weak] = (key[0] === "b" ? PART_WORDS[topic] : PART_WORDS)[key];
+      const s = [...wordsFound(area, strong).keys()], w = [...wordsFound(area, weak).keys()].filter(x => !s.some(y => y.includes(x)));
+      const own = spans[i].to > spans[i].from ? text.slice(spans[i].from, spans[i].to) : "", ownWeak = [...wordsFound(own, weak).keys()];
+      const slots = { intro: ["A"], b1: ["1", "2"], b2: ["3", "4"], b3: ["5", "6"], end: [] }[key], said = slots.flatMap(k => (points[k] || []).slice(0, 1)).map(x => x.split(/\s+/).slice(0, 9).join(" ").replace(/\s+(?:thank you|thanks|finally|and)\b.*$/i, (m) => /^\s+and\b/i.test(m) ? m : ""));
+      const exact = said.length > 0 || (key === "intro" && /\b(?:talk about|today|my hometown)\b/i.test(first)) || (key === "end" && /\b(?:finally|in conclusion|to sum up|in short|in summary|to conclude|thank you|thanks for)\b/i.test(text));
+      const st = exact ? "right" : s.length || w.length >= 3 || ownWeak.length >= 2 ? "near" : "none";
+      const show = [...said, ...s, ...ownWeak, ...w].filter((x, n, a) => a.findIndex(y => low(y).includes(low(x))) === n || a.every((y, k) => k === n || !low(y).includes(low(x)))).filter((x, n, a) => a.findIndex(y => low(y) === low(x)) === n);
+      out[key] = { s: st, w: show.slice(0, 6) };
+    });
+    return out;
+  }
+  function autoMarks(text, topicId) {
+    const out = {}, put = (k, v) => { out[k] = v; };
+    const byG = {};
+    findGrammar(text).forEach(g => (byG[g.g] = byG[g.g] || []).push(g));
+    Object.entries(byG).forEach(([g, list]) => { // one right use is enough; the evidence shows that one first
+      const ok = list.filter(x => x.ok), use = ok.length ? ok : list;
+      put(`gram.${g}`, { s: ok.length ? "right" : "wrong", e: use.slice(0, 2).map(x => cutAround(text, x.start, x.end)), ...(ok.length ? {} : { tip: use[0].tip }), ...(ok.length && ok.length < list.length ? { also: (({ text: t, tip }) => [t, tip])(list.find(x => !x.ok)) } : {}), ...(use[0].sound ? { sound: use[0].sound } : {}) });
+    });
+    const byV = {};
+    findVocab(text).forEach(v => (byV[v.name] = byV[v.name] || []).push(v));
+    VOCAB.forEach(([name]) => {
+      if (byV[name]) { const exact = byV[name].filter(v => !v.sound), use = exact.length ? exact : byV[name]; put(`voc.${name}`, { s: "right", e: use.slice(0, 2).map(v => cutAround(text, v.start, v.end)), ...(use[0].sound ? { sound: name } : {}) }); return; }
+      const [sound, like] = VOCAB_NEAR[name].map(rx => [...wordsFound(text, rx).keys()]);
+      if (sound.length) put(`voc.${name}`, { s: "none", near: sound[0], how: "sound" });
+      else if (like.length) put(`voc.${name}`, { s: "none", near: like.sort((a, b) => b.length - a.length)[0], how: "like" });
+    });
+    Object.entries(findParts(text, null, topicId)).forEach(([k, v]) => put(`secs.${k}`, v));
+    return out;
+  }
+
+  // s: "right" | "near" | "wrong" | "none" | "" (nothing heard yet)
+  function markOf(f, k) {
+    const a = f.auto && f.auto[k] || null, h = f.hand && f.hand[k] || null;
+    return { s: h ? h.s : a && (a.s !== "none" || f.seen) ? a.s : f.seen ? "none" : "", hand: h, auto: a };
+  }
+  const usedMark = (m) => m.s === "right" || m.s === "wrong" || m.s === "near";
+  const MARK_KEYS = { gram: Object.keys(GRAMMAR), voc: VOCAB.map(v => v[0]), secs: FLOW_SECTIONS.map(s => s.key) };
+  // The lists that the scores table, CSV and older files know
+  function syncForm(f) {
+    for (const [list, use] of [["gram", "gramUse"], ["voc", "vocUse"]]) {
+      const all = MARK_KEYS[list].map(x => [x, markOf(f, `${list}.${x}`)]).filter(x => usedMark(x[1]));
+      f[list] = all.map(x => x[0]);
+      f[use] = f.hand[use] || (all.some(x => x[1].s !== "wrong") ? "right" : all.length ? "wrong" : f.seen ? "none" : "");
+    }
+    f.secs = MARK_KEYS.secs.filter(k => ["right", "near"].includes(markOf(f, `secs.${k}`).s));
+  }
+  // Reads the talk again when its text or topic changed. final: the person has finished, so what is missing is really missing
+  function fillMarks(p, final) {
+    const f = p.form, text = saidText(p), key = `${p.topic}|${final ? 1 : 0}|${text}`;
+    if (!f || !f.hand || f.autoKey === key) return false;
+    f.autoKey = key;
+    f.seen = Boolean(final && text && p.topic);
+    f.auto = text && p.topic ? autoMarks(text, p.topic) : null;
+    syncForm(f);
+    return true;
+  }
+  const markName = (k) => { const [list, ...r] = k.split("."), x = r.join("."); return list === "gram" ? GRAMMAR[x].name : list === "secs" ? FLOW_SECTIONS.find(s => s.key === x).title : x; };
+  // The spoken words that prove it, as plain text
+  const markSaid = (m) => m.hand && m.hand.t ? m.hand.t : m.auto && m.auto.e ? m.auto.e.map(e => e[1]).join(" / ") : m.auto && m.auto.w ? m.auto.w.join(", ") : "";
 
   // What the learner said, in their own words. It is never marked down for differing from a script.
   function renderStructure(ctx, review) {
@@ -7784,7 +8008,8 @@ mediabunny/dist/modules/src/index.js:
     eval: [
       { id: "mode", at: "#evModeSeg", tag: "เลือก 1 แบบ", title: "ใครเป็นผู้ประเมิน", text: "ตนเอง: ทำที่บ้าน · เพื่อน: จับคู่ในห้อง · ผู้สอน: สอบหน้าห้อง ใช้ Rubric เดียวกัน" },
       { id: "setup", at: () => ({ teacher: "#evSetup", peer: "#evPeerCard", self: "#evSelfCard" })[ev.mode], tag: "เริ่มตรงนี้", title: () => ({ teacher: "เพิ่มห้องและเลือกโฟลเดอร์", peer: "กรอกชื่อคนพูดและผู้ประเมิน", self: "ไปหน้าซ้อมพูด" })[ev.mode], text: () => ({ teacher: "กด “เพิ่มห้องใหม่” แล้ววางรายชื่อจาก Excel จากนั้นเลือกโฟลเดอร์ ทำครั้งเดียวต่อห้อง", peer: "ใช้เครื่องของคนพูด ผลจะได้อยู่คู่กับที่ประเมินตนเองไว้", self: "กดปุ่มนี้เพื่อไปอัดและให้คะแนนตัวเอง" })[ev.mode] },
-      { id: "draw", at: () => ev.mode === "teacher" ? "#evTopic" : "#btnEvDraw", tag: () => ev.mode === "teacher" ? "เลือกหัวข้อ" : "สุ่มหัวข้อ", title: () => ev.mode === "teacher" ? "เลือกคนสอบ แล้วเลือกหัวข้อที่สุ่มได้" : "สุ่ม แล้วให้เตรียมตัว 30 วินาที", text: () => ev.mode === "teacher" ? "พิมพ์เลขที่แล้วกด Enter หรือเปิดรายชื่อ เลือกหัวข้อแล้วกด “เริ่มพูด” ได้เลย ปุ่มจับเวลาเตรียมใช้เมื่อต้องการ" : "ครบเวลาแล้วกด “เริ่มพูด” พูดจบกด “พูดจบ”", quiet: true, ready: () => ev.mode !== "self" },
+      { id: "draw", at: () => ev.mode === "teacher" ? "#evTopic" : "#btnEvDraw", tag: () => ev.mode === "teacher" ? "เลือกหัวข้อ" : "สุ่มหัวข้อ", title: () => ev.mode === "teacher" ? "เลือกคนสอบ แล้วเลือกหัวข้อที่สุ่มได้" : "สุ่ม แล้วให้เตรียมตัว 30 วินาที", text: () => ev.mode === "teacher" ? "กด 🔍 เลือกคน แล้วพิมพ์เลขที่ จากนั้นแตะหัวข้อ ปุ่ม “เตรียม 30 วิ” ใช้เมื่อต้องการ" : "เวลาเตรียมจะเริ่มนับทันที", quiet: true, ready: () => ev.mode !== "self", done: () => ev.mode !== "self" && Boolean(ev.topicId) },
+      { id: "talk", at: () => ev.phase === "speak" ? "#btnEvStop" : "#btnEvSpeak", tag: () => ev.phase === "speak" ? "พูดจบแล้วกด" : "เริ่มพูด", title: () => ev.phase === "speak" ? "กำลังพูด ให้คะแนนไปพร้อมกันได้" : "กดปุ่มใหญ่ใต้วิดีโอ", text: "ปุ่มอยู่ที่เดิมตลอด เริ่มพูด → พูดจบ → บันทึก ใช้ปุ่ม Space แทนได้", quiet: true, ready: () => ev.mode !== "self", done: () => ev.phase === "score", good: "พูดจบแล้ว" },
       { id: "score", at: "#evSheet", tag: "ให้คะแนน", title: "ให้คะแนนไประหว่างฟังได้", text: "พิมพ์ตัวเลขแล้วกด Enter ไปช่องถัดไป หรือกด + − หรือแตะระดับ ใส่ได้ทีละ 0.5", quiet: true, ready: () => ev.mode !== "self" },
       { id: "save", at: "#btnEvSave", tag: "บันทึก", title: "บันทึก แล้วเรียกคนต่อไปได้เลย", text: "คลิปบันทึกเองอยู่เบื้องหลัง ดูแถบ “พับจอได้” ก่อนย้ายห้อง", quiet: true, ready: () => ev.mode !== "self" },
       { id: "queue", at: "#evQueueCard", tag: "ทำหลังสอบ", title: "ทำ captions และอนุมัติ", text: "ว่างแล้วกด “ทำ captions ที่ค้างทั้งหมด” เสร็จแล้วตรวจและกดอนุมัติ วิดีโอจะลงโฟลเดอร์เอง", ready: () => ev.mode === "teacher", nextLabel: "กลับไปขั้นแรก ↻", restart: "mode" }
@@ -7831,7 +8056,7 @@ mediabunny/dist/modules/src/index.js:
     ["#rubricHeading", "ให้คะแนนตัวเอง", "4 ด้าน รวม 10 คะแนน ให้ได้ทีละ 0.5", ["กดแถบนี้เพื่อเปิดหรือพับ", "กดชื่อหัวข้อเพื่ออ่านเกณฑ์", "แตะข้อที่ตรงที่สุด กด + − หรือพิมพ์ตัวเลขในช่องได้เลย", "กด “บันทึกลงเครื่อง”"], "เปลี่ยนคะแนนได้ตลอดก่อนบันทึก เครื่องหมาย – แปลว่ายังไม่ได้ให้ ไม่ใช่ 0"],
     ["#diffTitle", "เทียบคำต่อคำ", "เทียบสิ่งที่พูดกับบท หรือกับประโยคที่น่าจะถูก", ["ดูคำที่ถูกไฮไลต์", "กดฟังประโยคที่แนะนำ แล้วลองพูดตาม", "ถ้าตรงกับที่ตั้งใจพูด กดใช้เป็น captions ได้"], "เป็นคำแนะนำจากกฎในเครื่อง อาจพลาดได้ ไม่ต้องใช้ทุกข้อ"],
     ["#evHeading", "ประเมิน 3 แบบ", "Rubric เดียวกัน ต่างกันที่ผู้ประเมิน", ["ตนเอง: อัดและให้คะแนนในหน้าซ้อมพูด", "เพื่อน: กรอกชื่อ แล้วสุ่ม จับเวลา และให้คะแนน", "ผู้สอน: ใส่รายชื่อทั้งห้อง แล้วสอบต่อเนื่องทีละคน"], "ข้อมูลอยู่เฉพาะเครื่องที่กด ใครก็เลือกโหมดผู้สอนได้ คะแนนทางการจึงควรยึดไฟล์จากเครื่องอาจารย์"],
-    ["#evSheetHeading", "ใบให้คะแนน", "ตามใบ Rubric & Checklist ของ Unit 7", ["พิมพ์คะแนนแล้วกด Enter ไปช่องถัดไป หรือกด + − หรือแตะระดับ", "ติ๊ก Grammar และ Vocabulary ที่ได้ยิน", "กด “บันทึก & คนถัดไป”"], "แก้คะแนนได้ตลอด ถ้าแก้หลังอนุมัติ ต้องกดอนุมัติใหม่"],
+    ["#evSheetHeading", "ใบให้คะแนน", "ตามใบ Rubric & Checklist ของ Unit 7", ["พิมพ์คะแนนแล้วกด Enter ไปช่องถัดไป หรือกด + −", "แตะชื่อด้านเพื่ออ่านเกณฑ์", "Checklist ขึ้นเองตามที่ได้ยิน แตะแถวเพื่อแก้"], "แก้คะแนนได้ตลอด ถ้าแก้หลังอนุมัติ ต้องกดอนุมัติใหม่"],
     ["#evResultsHeading", "ผลลัพธ์หลังพูด", "ผลตรวจชุดเดียวกับหน้าซ้อมพูด", ["กด “พูดจบ” แล้วผลจะขึ้นในไม่กี่วินาที", "แก้ข้อความที่ฟังผิดได้ ผลจะเปลี่ยนตาม", "เลือกบทที่ใช้เทียบ หรือวางบทของนักศึกษา", "กด “เปิดใบรายงานผล” เพื่อบันทึกเป็น PDF"], "ถ้าเน็ตหลุดระหว่างสอบ ผลจะขึ้นเองหลังทำ captions การฟังสดอาจผิดได้ ใช้ประกอบการให้คะแนนเท่านั้น"],
     ["#evQueueHeading", "รายชื่อและคิว captions", "ดูว่าใครสอบแล้ว และวิดีโอถึงขั้นไหน", ["แตะชื่อเพื่อเปิดใบคะแนน", "กด “ทำ captions ที่ค้างทั้งหมด” เมื่อว่าง", "กด ▶ ดู เพื่อตรวจหรือแก้ captions", "กดอนุมัติ วิดีโอจะลงโฟลเดอร์"], "พับจอได้เมื่อแถบบอกว่าพับได้ งานค้างกด “ทำต่อ” ทีหลัง"],
     ["#flowTitle", "โครงสร้างของสิ่งที่พูด", "แยกคำพูดของคุณเป็น INTRO → ① → ② → ③ → CONCLUSION", ["กด “จุดที่ดี” และ “จุดที่ควรเพิ่ม” เพื่อเปิดอ่าน", "ช่องที่ยังไม่ได้พูดคือสิ่งที่ลองเพิ่มรอบหน้า"], "ถ้าหัวข้อที่ใช้เทียบไม่ตรง เปลี่ยนได้ที่มุมขวาบนของการ์ด"]
@@ -8022,9 +8247,10 @@ mediabunny/dist/modules/src/index.js:
   });
 
   // --- drawing ---
+  const evalWide = () => state.tab === "eval" && innerWidth > 980; // the scoring page needs its whole height; help is under the ⋯ button there
   function drawGuide() {
     const on = guide.mode === "on";
-    $("guideFab").style.display = guide.mode === "off" ? "" : "none";
+    $("guideFab").style.display = guide.mode === "off" && !evalWide() ? "" : "none";
     $("guideBar").style.display = on ? "" : "none";
     if (on) {
       const s = stepNow(), list = stepsNow(), i = guide.at[state.tab];
@@ -8051,7 +8277,7 @@ mediabunny/dist/modules/src/index.js:
         if (again && !again.disabled) again.focus({ preventScroll: true });
       }
     }
-    document.documentElement.style.setProperty("--guide-h", `${on ? $("guideBar").offsetHeight : guide.mode === "off" ? 52 : 0}px`);
+    document.documentElement.style.setProperty("--guide-h", `${on ? $("guideBar").offsetHeight : guide.mode === "off" && !evalWide() ? 52 : 0}px`);
   }
   $("guideInner").addEventListener("click", (e) => {
     const b = e.target.closest("[data-g]");
@@ -8316,7 +8542,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
 .pill i,.slot i{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--f);color:#fff;font-style:normal;font-size:12px;font-weight:700;margin-right:5px}
 .sA{--f:#1D4ED8;--g:#DBEAFE;--d:#93C5FD}.s1{--f:#4338CA;--g:#E0E7FF;--d:#A5B4FC}.s2{--f:#6D28D9;--g:#EDE9FE;--d:#C4B5FD}.s3{--f:#0F766E;--g:#CCFBF1;--d:#5EEAD4}.s4{--f:#0E7490;--g:#CFFAFE;--d:#67E8F9}.s5{--f:#047857;--g:#D1FAE5;--d:#6EE7B7}.s6{--f:#7E22CE;--g:#F3E8FF;--d:#D8B4FE}.s7{--f:#B45309;--g:#FEF3C7;--d:#FCD34D}.s8{--f:#C2410C;--g:#FFEDD5;--d:#FDBA74}
 .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.slot{border:1px solid var(--line);border-radius:11px;padding:7px 11px;font-size:13.5px;break-inside:avoid}.slot .en{color:var(--f);font-weight:700;overflow-wrap:anywhere}
-.tag{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;background:#ECFDF5;color:#047857;white-space:nowrap}.tag.no{background:#FFF1F2;color:#BE123C}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;background:#ECFDF5;color:#047857;white-space:nowrap}.tag.no{background:#FFF1F2;color:#BE123C}.tag.mid{background:#FFEDD5;color:#9A3412}
+.use{border-left:4px solid #10B981;padding:2px 0 2px 9px;margin:6px 0;font-size:13.5px;break-inside:avoid}.use.bad{border-color:#E11D48}.use .q{color:var(--soft)}.use .q b{background:#D1FAE5;color:#065F46;border-radius:4px;padding:0 4px}.use.bad .q b{background:#FFE4E6;color:#9F1239}.use small{color:var(--soft);display:block}
 .w{line-height:2.05}.w span{border-radius:5px;padding:1px 5px}.w .ok{background:#ECFDF5;color:#065F46}.w .miss{background:#FFE4E6;color:#BE123C;text-decoration:line-through}.w .extra{background:#FEF3C7;color:#92400E;font-weight:700}
 .tok-ok{background:#D1FAE5;border-radius:5px;padding:1px 4px;font-weight:700;color:#065F46}.tok-miss{background:#FFE4E6;border-radius:5px;padding:1px 4px;color:#BE123C;text-decoration:line-through}
 .para{margin:0 0 8px}.para b{color:var(--c);margin-right:5px}
@@ -8335,14 +8562,22 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     const over = sec > MAX_SEC, when = !sec ? "" : sec < MIN_SEC ? "ไม่ถึง 1 นาที" : over ? "เกิน 1:30 · ขึ้นอยู่กับการพิจารณาของอาจารย์" : "ตามเกณฑ์ 1–1.5 นาที";
     const has = Boolean(r && r.hyp.length), review = has ? reviewTalk(r.ctx) : null;
     const line = [who.no && `เลขที่ ${who.no}`, who.sid, who.sec && `Sec. ${who.sec}`].filter(Boolean).map(esc).join(" · ");
-    const targets = (title, list, use) => `<div class="box"><h3>★ ${title} ${use ? `<span class="tag ${use === "right" ? "" : "no"}">${useName(use)}</span>` : ""}</h3>${list.length ? list.map(x => `<span class="chip on en">${esc(x)}</span>`).join("") : `<span class="note">ไม่ได้บันทึก</span>`}</div>`;
+    // Each target with the words that were heard. Older records only have the names
+    const targets = (title, list, use, kind) => {
+      const marks = form.hand && (form.auto || Object.keys(form.hand).length) ? MARK_KEYS[kind].map(x => [`${kind}.${x}`, markOf(form, `${kind}.${x}`)]) : null, used = marks ? marks.filter(x => usedMark(x[1])) : [];
+      const near = marks && !used.some(x => x[1].s === "right") ? marks.filter(x => !x[1].hand && x[1].auto && x[1].auto.near) : [];
+      const proof = (m) => m.hand && m.hand.t ? `<b>${esc(m.hand.t)}</b>` : m.auto && m.auto.e ? m.auto.e.map(e => `${esc(e[0])} <b>${esc(e[1])}</b> ${esc(e[2])}`).join("<br>") : "";
+      return `<div class="box"><h3>★ ${title} ${use ? `<span class="tag ${use === "right" ? "" : use === "wrong" ? "no" : "mid"}">${useName(use)}</span>` : ""}</h3>${used.length ? used.map(([k, m]) => `<div class="use ${m.s === "wrong" ? "bad" : ""}"><span class="en">${m.s === "wrong" ? "✗" : "✓"} <b>${esc(markName(k))}</b></span>${proof(m) ? `<div class="en q">${proof(m)}</div>` : ""}${m.s === "wrong" && m.auto && m.auto.tip ? `<small>${esc(m.auto.tip)}</small>` : ""}</div>`).join("")
+        : !marks && list.length ? list.map(x => `<span class="chip on en">${esc(x)}</span>`).join("") : `<span class="note">${use === "none" ? "ไม่พบในสิ่งที่พูด" : "ไม่ได้บันทึก"}</span>`}${near.map(([k, m]) => `<div class="note">≈ ได้ยิน <span class="en">“${esc(m.auto.near)}”</span> · คำที่กำหนดคือ <b class="en">${esc(markName(k))}</b></div>`).join("")}</div>`;
+    };
+    const secMark = (k) => form.hand && form.seen ? markOf(form, `secs.${k}`) : null;
     let html = `<article class="person" id="${anchor || "p"}">
       <div class="top"><div><div class="kick en">Unit 7 Speaking Quiz · My Hometown</div><h1>${esc(who.name || "ไม่ระบุชื่อ")}</h1><p>${line}</p>
         <p>${topic ? `${topic.icon} <b class="en">Topic ${topic.id}: ${esc(topic.title)}</b>` : ""}${sec ? ` · ⏱ <b>${formatTime(sec)}</b> ${when}` : ""}</p>
         <p>ประเมินโดย${mode}${by ? `: ${esc(by)}` : ""}${date ? ` · 🗓 สอบ ${esc(date)}` : ""}${status ? ` · ${esc(status)}` : ""}</p></div>
         <div class="score"><small>คะแนนรวม</small><b>${formFull(form) ? formSum(form) : "–"}</b><small>${formFull(form) ? "จาก 10" : "ให้คะแนนยังไม่ครบ"}</small></div></div>
       <div class="crit">${RUBRIC_CRITERIA.map(c => { const v = form[c.id], none = v === null || v === undefined, o = c.opts.find(x => x.pt === v); return `<div><div class="h"><span>${c.name}</span><span>${none ? "–" : v} / ${c.max}</span></div><div class="meter"><i style="width:${none ? 0 : v / c.max * 100}%"></i></div><p>${o ? esc(o.desc) : "ยังไม่ให้คะแนน"}</p></div>`; }).join("")}</div>
-      <div class="two">${targets("Grammar Target", form.gram.map(g => GRAMMAR[g].name), form.gramUse)}${targets("Vocabulary Target", form.voc, form.vocUse)}</div>`;
+      <div class="two">${targets("Grammar Target", form.gram.map(g => GRAMMAR[g].name), form.gramUse, "gram")}${targets("Vocabulary Target", form.voc, form.vocUse, "voc")}</div>`;
     const words = [["👍 จุดที่ดี (ผู้ประเมิน)", form.good], ["🔧 ควรปรับ (ผู้ประเมิน)", form.fix], ["📝 โน้ตผู้ประเมิน", showNote ? form.note : ""]].filter(x => x[1]);
     if (form.del.length) words.push(["Delivery & Pronunciation ที่ควรระวัง", form.del.map(d => DELIVERY.find(x => x[0] === d)[1]).join(" · ")]);
     if (words.length) html += `<div class="two">${words.map(([h, t]) => `<div class="box"><h3>${h}</h3><p class="note">${esc(t).replace(/\n/g, "<br>")}</p></div>`).join("")}</div>`;
@@ -8350,7 +8585,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     html += `<div class="two"><div class="box good"><h3>👍 จุดที่ดี</h3>${li(review.good.map(g => `<li>${esc(g)}</li>`))}</div>
       <div class="box fix"><h3>🔧 จุดที่ควรเพิ่มหรือปรับ</h3>${li(review.fix.map(f => `<li>${esc(f.text.replace(/ ใต้ประวัติการซ้อม/, " ท้ายรายงาน"))}${f.say && !f.say.includes(BLANK) ? `<span class="en">เช่น ${esc(f.say)}</span>` : ""}</li>`))}</div></div>
       <div class="detail"><h2>โครงสร้างที่พูด</h2>
-      ${FLOW_SECTIONS.map((s, i) => `<div class="sec ${s.key}"><div class="t"><span><b>${s.title}</b> ${esc(topic ? topic.secs[s.key] : "")}</span><span class="tag ${review.parts[s.key] ? "" : "no"}">${review.parts[s.key] ? "✓ มีแล้ว" : "✕ ควรเพิ่ม"}</span></div><div class="en">${review.doc[i].pieces.map(p => p.slot ? `<span class="pill s${p.slot}"><i>${p.slot}</i>${esc(p.text.trim())}</span>${/\s$/.test(p.text) ? " " : ""}` : esc(p.text)).join("") || `<span class="note">ยังไม่พบส่วนนี้ในสิ่งที่พูด</span>`}</div></div>`).join("")}
+      ${FLOW_SECTIONS.map((s, i) => { const m = secMark(s.key), ok = m ? ["right", "near"].includes(m.s) : review.parts[s.key], near = m && m.s === "near"; return `<div class="sec ${s.key}"><div class="t"><span><b>${s.title}</b> ${esc(topic ? topic.secs[s.key] : "")}</span><span class="tag ${ok ? "" : "no"}">${near ? "≈ ใกล้เคียง นับให้" : ok ? "✓ มีแล้ว" : "✕ ควรเพิ่ม"}</span></div>${near && m.auto.w.length ? `<div class="note">คำที่เกี่ยวข้องที่พบ: <span class="en">${esc(m.auto.w.join(", "))}</span></div>` : ""}<div class="en">${review.doc[i].pieces.map(p => p.slot ? `<span class="pill s${p.slot}"><i>${p.slot}</i>${esc(p.text.trim())}</span>${/\s$/.test(p.text) ? " " : ""}` : esc(p.text)).join("") || `<span class="note">${ok ? "พูดปนอยู่ในส่วนอื่น" : "ยังไม่พบส่วนนี้ในสิ่งที่พูด"}</span>`}</div></div>`; }).join("")}
       <h2>พูดครบทุกช่องไหม (${review.found} / 9)</h2>
       <div class="slots">${SLOTS.map(x => slotInfo(r.ctx.job, x.key)).map(s => { const p = review.points[s.key]; return `<div class="slot s${s.key}"><i>${s.key}</i>${esc(s.desc)} <span class="tag ${p ? "" : "no"}">${p ? "✓" : "ควรเพิ่ม"}</span>${p ? `<div class="en">${esc([...new Set(p.map(x => x.toLowerCase()))].join(" / "))}</div>` : ""}</div>`; }).join("")}</div>
       <h2>ผลตรวจเบื้องต้นอัตโนมัติ (ไม่ใช้ AI)</h2>
@@ -8396,7 +8631,10 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   };
   Object.assign(ev, (({ mode, roomId }) => ({ mode: mode || "teacher", roomId: roomId || "" }))(readJson(EV_SET, {})));
   ev.rooms.forEach(r => r.students.forEach(s => { if (s.cap && s.cap.st === "working") s.cap.st = "queued"; }));
-  const evSaveSet = () => { try { localStorage.setItem(EV_SET, JSON.stringify({ mode: ev.mode, roomId: ev.roomId, video: $("evOptVideo").checked, live: $("evOptLive").checked, note: $("evOptNote").checked, bg: $("evOptBg").checked, chime: $("evOptChime").checked })); } catch (e) {} };
+  const evSaveSet = () => { try { localStorage.setItem(EV_SET, JSON.stringify({ mode: ev.mode, roomId: ev.roomId, video: $("evOptVideo").checked, live: $("evOptLive").checked, note: $("evOptNote").checked, after: evAfter(), chime: $("evOptChime").checked })); } catch (e) {} };
+  // What happens after "พูดจบ": auto = made and filed at once, wait = made at once and filed after approval, later = only when asked
+  const evAfter = () => (document.querySelector('[name="evAfter"]:checked') || {}).value || "wait";
+  const evNowOn = () => evAfter() !== "later";
   let evStoreWarned = false;
   function evSaveRooms() {
     try { localStorage.setItem(EV_ROOMS, JSON.stringify(ev.rooms)); }
@@ -8453,13 +8691,22 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   }
 
   // --- score form ---
-  const emptyForm = () => ({ fluency: null, accuracy: null, pronunciation: null, content: null, secs: [], gram: [], gramUse: "", voc: [], vocUse: "", del: [], note: "", good: "", fix: "" });
+  const emptyForm = () => ({ fluency: null, accuracy: null, pronunciation: null, content: null, secs: [], gram: [], gramUse: "", voc: [], vocUse: "", del: [], note: "", good: "", fix: "", hand: {}, auto: null, seen: false, autoKey: "" });
   // Sheets saved by the first version kept Content in two parts
   function upgradeForm(f) {
     const g = Object.assign(emptyForm(), f);
     if (f && ("ctopic" in f || "off" in f)) {
       g.content = f.off ? 0 : f.ctopic !== null && f.ctopic !== undefined && f.ctime !== null && f.ctime !== undefined ? f.ctopic + f.ctime : null;
       delete g.ctopic; delete g.ctime; delete g.off;
+    }
+    if (f && !f.hand) { // ticks set before v9 count as decided by a person
+      g.hand = {};
+      const was = (s) => s === "wrong" ? "wrong" : "right";
+      g.gram.forEach(x => { g.hand[`gram.${x}`] = { s: was(g.gramUse) }; });
+      g.voc.forEach(x => { g.hand[`voc.${x}`] = { s: was(g.vocUse) }; });
+      g.secs.forEach(x => { g.hand[`secs.${x}`] = { s: "right" }; });
+      if (g.gramUse) g.hand.gramUse = g.gramUse;
+      if (g.vocUse) g.hand.vocUse = g.vocUse;
     }
     return g;
   }
@@ -8508,7 +8755,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     if (!s.raw || !s.raw.clean || !s.time || !s.cap || s.cap.st !== "ready" || !s.cap.band || s.cap.band === JSON.stringify(evBandOf(s))) return;
     evRequeue(s);
     showToast(`ชื่อหรือหัวข้อบนวิดีโอของ ${s.name} เปลี่ยน ใส่คิวทำคลิปใหม่แล้ว`);
-    if ($("evOptBg").checked) setTimeout(evRun, 0); else paintEvResume();
+    if (evNowOn()) setTimeout(evRun, 0); else paintEvResume();
   }
   function evKeep(s) { // save without asking for approval again
     if (s.id[0] === "p") return;
@@ -8516,6 +8763,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     evDirty.add(s.id);
     evSaveRooms();
     evCsvSoon();
+    evAutoSoon();
   }
 
   const evRubric = {
@@ -8532,22 +8780,71 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
       : ev.sec > MAX_SEC ? `⏱ พูด ${formatTime(ev.sec)} เกิน 1:30 · ส่วนเวลาของ Content ขึ้นอยู่กับการพิจารณาของอาจารย์`
       : ev.sec < MIN_SEC ? `⏱ พูด ${formatTime(ev.sec)} ไม่ถึง 1 นาที · ส่วนเวลาได้ 0.5 ดังนั้น Content ได้ไม่เกิน 1.5` : `⏱ พูด ${formatTime(ev.sec)} ตามเกณฑ์ · ส่วนเวลาได้ 1 อีก 1 มาจากเนื้อหาที่ครบ`;
   }
+  // --- checklist: green = used, red = used but probably wrong, orange = not used, each with the words that were heard ---
+  function evCheckHtml(p, t) {
+    const f = p.form, waiting = !f.seen, canPlay = ev.mode === "teacher" && p.raw && p.raw.where !== "download" && p.cap && p.cap.cues && ev.phase !== "speak";
+    const part = (k) => { const s = FLOW_SECTIONS.find(x => x.key === k); return `${s.title}${t && k[0] === "b" ? ` ${esc(t.secs[k].split(" · ")[0])}` : ""}`; };
+    const block = (list, choices) => {
+      const rows = [], chips = [], hints = [];
+      MARK_KEYS[list].forEach(x => {
+        const k = `${list}.${x}`, m = markOf(f, k), name = list === "secs" ? part(x) : esc(markName(k)), a = m.auto, heard = a && (a.e || (a.w && a.w.length));
+        if (!usedMark(m)) {
+          const cut = m.hand && a && usedMark({ s: a.s });
+          chips.push(`<button type="button" class="ev-chip ${m.s === "none" ? "no" : ""}" data-m="${esc(k)}" data-s="${cut ? "" : "right"}" title="${cut ? "กลับไปใช้ที่ระบบตรวจ" : "แตะถ้าได้ยินว่าใช้"}">${name}${cut ? " ↺" : ""}</button>`);
+          if (!m.hand && a && a.near) hints.push(`<div class="mk-n">${a.how === "sound" ? `🔎 ได้ยินเป็น <span class="en">“${esc(a.near)}”</span> อาจเป็น <b class="en">${name}</b> ถ้าฟังแล้วใช่ แตะคำนั้นด้านบน` : `≈ พูดว่า <span class="en">“${esc(a.near)}”</span> ความหมายใกล้ <b class="en">${name}</b> แต่ยังไม่นับ เพราะต้องใช้คำที่กำหนด`}</div>`);
+          else if (!m.hand && list === "secs" && heard) hints.push(`<div class="mk-n">${name}: ได้ยินแค่ <span class="en">${esc(a.w.join(", "))}</span></div>`);
+          return;
+        }
+        const cls = m.s === "wrong" ? "bad" : m.s === "near" ? "near" : "", same = !m.hand || (a && a.s === m.s);
+        const proof = m.hand && m.hand.t ? `<mark>${esc(m.hand.t)}</mark>` : a && a.e ? a.e.map(e => `${esc(e[0])} <mark>${esc(e[1])}</mark> ${esc(e[2])}`).join("<br>") : heard ? a.w.map(w => `<mark class="w">${esc(w)}</mark>`).join(" ") : "";
+        const note = [m.s === "near" ? "≈ ใช้คำอื่นที่ตรงกับส่วนนี้ ระบบนับให้" : "", m.s === "wrong" && a && a.tip ? `✎ ${esc(a.tip)}` : "", a && a.also && m.s === "right" ? `อีกที่น่าจะผิด <span class="en">“${esc(a.also[0])}”</span> ${esc(a.also[1])}` : "", a && a.sound && m.s === "right" ? `🔎 ระบบเขียนตามเสียง นับเป็น <b class="en">${esc(a.sound)}</b> ให้` : "",
+          same ? "" : `👩‍🏫 ${ev.mode === "peer" ? "เพื่อน" : "อาจารย์"}แก้${a && usedMark({ s: a.s }) ? ` (ระบบตรวจว่า${a.s === "wrong" ? "ผิด" : "ถูก"})` : ""}`].filter(Boolean).join(" · ");
+        const open = ev.mkOpen === k, always = m.s === "wrong" || m.s === "near" || !same || (a && a.also);
+        const line = m.hand && m.hand.t ? `<mark>${esc(m.hand.t)}</mark>` : a && a.e ? `${esc(a.e[0][0])} <mark>${esc(a.e[0][1])}</mark> ${esc(a.e[0][2])}` : proof;
+        rows.push(`<div class="mk ${cls}" data-k="${esc(k)}"><button type="button" class="mk-h" data-mo="${esc(k)}" aria-expanded="${open}"><b>${m.s === "wrong" ? "✗" : m.s === "near" ? "≈" : "✓"} ${name}</b><span class="mk-e en">${open ? "" : line}</span><i aria-hidden="true">${open ? "▴" : "▾"}</i></button>
+          ${open && proof ? `<div class="mk-e en">${proof}</div>` : ""}${note && (open || always) ? `<div class="mk-n">${note}</div>` : ""}
+          ${open ? `<div class="mk-b">${choices.map(([v, n]) => `<button type="button" data-m="${esc(k)}" data-s="${v}" aria-pressed="${m.s === v || (v === "right" && m.s === "near")}">${n}</button>`).join("")}${canPlay && a && a.e ? `<button type="button" class="mk-l" data-hear="${esc(a.e[0][1])}">▶ ฟังจุดนี้</button>` : ""}${same ? "" : `<button type="button" class="mk-l" data-m="${esc(k)}" data-s="">↺ ตามระบบ</button>`}</div>` : ""}
+          ${open && m.hand && !(a && a.e) && list !== "secs" ? `<input type="text" class="en" data-said="${esc(k)}" value="${esc(m.hand.t || "")}" placeholder="พิมพ์คำที่ได้ยินเป็นหลักฐาน (ไม่ใส่ก็ได้)" aria-label="คำที่ได้ยิน">` : ""}</div>`);
+      });
+      return rows.join("") + (chips.length ? `<div class="ev-chips">${chips.join("")}</div>` : "") + hints.join("");
+    };
+    const use = (key) => `<div class="ev-use">${USES.map(([v, n]) => `<button type="button" class="ev-chip ${f[key] === v ? `on ${v === "wrong" ? "bad" : v}` : ""}" data-u="${key}" data-v="${v}" aria-pressed="${f[key] === v}">${n}</button>`).join("")}</div>`;
+    const three = [["right", "ถูก"], ["wrong", "ผิด"], ["none", "ไม่ได้ใช้"]];
+    return `<div class="mk-n">${ev.phase === "speak" ? "🎧 กำลังฟัง รายการที่ได้ยินจะขึ้นเองระหว่างพูด" : waiting ? p.time ? "⏳ ยังไม่มีข้อความ รายการจะขึ้นสีเองเมื่อถอดเสียงเสร็จ หรือแตะเองได้เลย" : "รายการจะขึ้นสีเองตามที่ได้ยิน แตะแก้ได้ตลอด" : "🟢 ใช้ · 🔴 ใช้แต่น่าจะผิด · 🟠 ไม่ได้ใช้ · แตะแถวเพื่อแก้ (คะแนนไม่เปลี่ยนเอง)"}</div>
+        ${block("secs", [["right", "มี"], ["none", "ไม่มี"]])}
+        <div class="ev-sub">★ Grammar Target ที่ได้ยิน <small class="b-hint">ใช้ถูก 1 อย่างก็พอ</small></div>${block("gram", three)}${use("gramUse")}
+        <div class="ev-sub">★ Vocabulary Target ที่ได้ยิน <small class="b-hint">ใช้ถูก 1 คำก็พอ</small></div>${block("voc", three)}${use("vocUse")}`;
+  }
+  function evPaintCheck() {
+    const p = evPerson(), box = $("evCheck");
+    if (!p || !box || (document.activeElement && box.contains(document.activeElement) && document.activeElement.tagName === "INPUT")) return;
+    box.innerHTML = evCheckHtml(p, evTopicNow());
+    paintEvHints(p.form);
+  }
+  // Plays the clip from the caption line in which these words were spoken
+  async function evHear(p, words) {
+    const list = p.cap.cues.flatMap(c => { const w = tokenize(c.text); return w.map((x, i) => ({ x, t: c.start + (c.end - c.start) * i / w.length })); }), want = tokenize(words);
+    const at = list.findIndex((_, i) => want.length && want.every((w, k) => list[i + k] && list[i + k].x === w));
+    await evOpenReview(p);
+    if (ev.review !== p) return;
+    const v = $("evReviewVideo");
+    if (at < 0) showToast("หาจุดนี้ในคลิปไม่พบ เปิดคลิปให้ฟังตั้งแต่ต้น");
+    if (v.readyState < 1) await new Promise(ok => { v.addEventListener("loadedmetadata", ok, { once: true }); setTimeout(ok, 4000); });
+    v.currentTime = at < 0 ? 0 : Math.max(0, list[at].t - 1.2);
+    v.play().catch(() => {});
+  }
   function renderEvSheet() {
     const p = evPerson(), f = p ? p.form : null, t = evTopicNow();
+    if (p) fillMarks(p, ev.phase !== "speak");
     if (!f) { $("evSheet").innerHTML = `<div class="status-note">เพิ่มห้องและรายชื่อก่อน แล้วใบให้คะแนนจะขึ้นที่นี่</div>`; paintEvTotal(); return; }
     const chip = (list, key, val, label) => `<button type="button" class="ev-chip ${list.includes(val) ? "on" : ""}" data-l="${key}" data-v="${esc(val)}" aria-pressed="${list.includes(val)}">${list.includes(val) ? "✓ " : ""}${label}</button>`;
-    const use = (key) => `<div class="ev-use">${USES.map(([v, n]) => `<button type="button" class="ev-chip ${f[key] === v ? "on" : ""}" data-u="${key}" data-v="${v}" aria-pressed="${f[key] === v}">${n}</button>`).join("")}</div>`;
     $("evSheet").innerHTML = `
-      <button type="button" class="btn btn-sm rubric-all" data-all>${ev.allOpen ? "▴ พับเกณฑ์ทั้งหมด" : "▾ เปิดเกณฑ์ทั้งหมด"}</button>
-      <div class="rubric-fold" style="padding:10px 12px 2px;">${rubricHtml(evRubric)}</div>
+      <button type="button" class="btn btn-sm rubric-all" data-all>${ev.allOpen ? "ปิดเกณฑ์ ▴" : "อ่านเกณฑ์ทั้งหมด ▾"}</button>
+      <div class="rubric-fold ev-scores ${ev.allOpen || ev.critOpen ? "reading" : ""}">${rubricHtml(evRubric)}</div>
       <div class="b-err" id="evTarget" style="margin-bottom:6px;"></div>
-      <div class="status-note" id="evTimeHint" style="margin:0 0 10px;"></div>
+      <div class="mk-n" id="evTimeHint" style="margin:0 0 8px;"></div>
       <details class="ev-more" ${ev.moreOpen === false ? "" : "open"}><summary>Checklist ${t ? `· ${t.id}. ${esc(t.title)}` : ""}</summary>
-        <div class="ev-chips">${FLOW_SECTIONS.map(s => chip(f.secs, "secs", s.key, `${s.title}${t && s.key[0] === "b" ? ` ${esc(t.secs[s.key].split(" · ")[0])}` : ""}`)).join("")}</div>
-        <div class="ev-sub">★ Grammar Target ที่ได้ยิน</div>
-        <div class="ev-chips">${Object.entries(GRAMMAR).map(([k, g]) => chip(f.gram, "gram", k, esc(g.name))).join("")}</div>${use("gramUse")}
-        <div class="ev-sub">★ Vocabulary Target ที่ได้ยิน</div>
-        <div class="ev-chips">${VOCAB.map(([n]) => chip(f.voc, "voc", n, n)).join("")}</div>${use("vocUse")}
+        <div id="evCheck">${evCheckHtml(p, t)}</div>
         <div class="ev-sub">Delivery &amp; Pronunciation</div>
         <div class="ev-chips">${DELIVERY.map(([k, n]) => chip(f.del, "del", k, n)).join("")}</div>
       </details>
@@ -8558,27 +8855,43 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     paintRubric($("evSheet"), evRubric);
     paintEvTotal();
   }
+  function evPaintSave(n) {
+    const wait = Date.now() - (ev.stopAt || 0) < 1000, room = evRoom(), i = ev.mode === "teacher" && room ? evWaiting(ev.at + 1) : -1;
+    $("evSaveText").textContent = ev.mode === "peer" ? "💾 บันทึกผลเพื่อนประเมิน" : i < 0 || i === ev.at ? "💾 บันทึก" : "💾 บันทึก & คนถัดไป";
+    $("evSaveSub").textContent = n < 4 ? `ให้คะแนนแล้ว ${n} / 4` : i >= 0 && i !== ev.at ? `${room.students[i].no ? room.students[i].no + ". " : ""}${room.students[i].name}` : "";
+    $("btnEvSave").disabled = ev.phase === "speak" || !evPerson() || wait;
+  }
   function paintEvTotal() {
     const p = evPerson(), f = p && p.form;
     const n = f ? formScores(f).filter(x => x !== null && x !== undefined).length : 0;
     paintEvHints(f);
     $("evTotal").textContent = n ? formSum(f) : "–";
     $("evMissing").textContent = !f ? "" : n < 4 ? `ให้แล้ว ${n} / 4 ด้าน` : "ให้ครบแล้ว ✓";
-    $("btnEvSave").textContent = ev.mode === "peer" ? "💾 บันทึกผลเพื่อนประเมิน" : "💾 บันทึก & คนถัดไป";
+    evPaintSave(n);
   }
   $("evSheet").addEventListener("click", (e) => {
     const b = e.target.closest("button"), p = evPerson();
     if (!b || !p) return;
     const f = p.form, d = b.dataset;
     if (d.all !== undefined) { ev.allOpen = !ev.allOpen; ev.critOpen = ""; renderEvSheet(); return; }
-    if (d.l) { f[d.l] = f[d.l].includes(d.v) ? f[d.l].filter(x => x !== d.v) : [...f[d.l], d.v]; if (d.l === "gram" && !f.gramUse && f.gram.length) f.gramUse = "right"; if (d.l === "voc" && !f.vocUse && f.voc.length) f.vocUse = "right"; }
-    else if (d.u) f[d.u] = f[d.u] === d.v ? "" : d.v;
+    if (d.hear !== undefined) { evHear(p, d.hear); return; }
+    if (d.mo) { ev.mkOpen = ev.mkOpen === d.mo ? "" : d.mo; if (document.activeElement) document.activeElement.blur(); evPaintCheck(); const again = [...$("evCheck").querySelectorAll("[data-mo]")].find(x => x.dataset.mo === d.mo); if (again) again.focus({ preventScroll: true }); return; }
+    if (d.m) {
+      const had = f.hand[d.m] || {};
+      if (!d.s) delete f.hand[d.m]; else f.hand[d.m] = { s: d.s, ...(had.t ? { t: had.t } : {}) };
+      if (d.m.startsWith("gram.")) delete f.hand.gramUse; else if (d.m.startsWith("voc.")) delete f.hand.vocUse; // the summary follows the items again
+      syncForm(f);
+      ev.mkOpen = usedMark(markOf(f, d.m)) ? d.m : "";
+    }
+    else if (d.l) f[d.l] = f[d.l].includes(d.v) ? f[d.l].filter(x => x !== d.v) : [...f[d.l], d.v];
+    else if (d.u) { if (f.hand[d.u] === d.v) delete f.hand[d.u]; else f.hand[d.u] = d.v; syncForm(f); }
     else return; // score buttons are handled by the shared sheet
     evTouched(p);
     renderEvSheet();
     renderEvTable();
   });
   bindRubric($("evSheet"), evRubric);
+  $("evSheet").addEventListener("input", (e) => { const p = evPerson(), k = e.target.dataset.said; if (p && k && p.form.hand[k]) { p.form.hand[k].t = e.target.value.trim(); evTouched(p); } });
   $("evSheet").addEventListener("input", (e) => { const p = evPerson(); if (p && e.target.dataset.t) { p.form[e.target.dataset.t] = e.target.value; evTouched(p); } });
   $("evSheet").addEventListener("toggle", (e) => { if (e.target.matches(".ev-more")) ev.moreOpen = e.target.open; }, true);
 
@@ -8593,7 +8906,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     $("evQueueCard").style.display = teacher ? "" : "none";
     if (!teacher) $("evReview").style.display = "none";
     $("evNav").style.display = teacher ? "" : "none";
-    $("btnEvCam").style.display = teacher ? "" : "none";
+    $("btnEvCam").style.display = $("btnEvAbsent").style.display = $("btnEvTestTop").style.display = teacher ? "" : "none";
+    if (teacher && !ev.setupSeen) { ev.setupSeen = true; $("evSetup").open = !(evRoom() && (ev.rootOk || !canFolder)); } // nothing left to prepare: one line is enough
     renderEvRooms();
     renderEvStage();
     renderEvSheet();
@@ -8609,7 +8923,9 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     sel.value = ev.roomId;
     const room = evRoom();
     $("btnEvEditRoom").disabled = $("btnEvDelRoom").disabled = !room;
-    $("evSetupState").textContent = room ? `· ${room.name} ${room.students.length} คน` : "· เริ่มจากเพิ่มห้อง";
+    $("evSetupState").textContent = room ? `${room.name} · ${room.students.length} คน` : "เตรียมห้องสอบ เริ่มจากเพิ่มห้อง";
+    $("evSumFolder").textContent = !canFolder ? "📁 เก็บในเบราว์เซอร์" : ev.rootOk ? `📁 ${ev.root.name}${room ? ` › ${room.folder}` : ""} ✓` : ev.root ? "⚠️ ต้องกดอนุญาตโฟลเดอร์" : "⚠️ ยังไม่ได้เลือกโฟลเดอร์";
+    evPaintAfter();
     $("btnEvFolder").disabled = !canFolder;
     $("btnEvRestore").disabled = !canFolder;
     $("evFolderState").textContent = !canFolder ? "เบราว์เซอร์นี้บันทึกลงโฟลเดอร์เองไม่ได้ คลิปจะเก็บไว้ในเบราว์เซอร์ก่อน แล้วกดดาวน์โหลดทีละคลิป (แนะนำ Chrome หรือ Edge บนคอม)"
@@ -8617,32 +8933,48 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     $("btnEvFolder").textContent = ev.root && !ev.rootOk ? "📁 อนุญาตโฟลเดอร์เดิม" : ev.rootOk ? "📁 เปลี่ยนโฟลเดอร์" : "📁 เลือกโฟลเดอร์เก็บงาน";
     paintEvResume();
   }
+  const evPaintAfter = () => { $("evSumAfter").textContent = `หลังพูดจบ: ${{ auto: "ทำให้เสร็จเลย", wait: "ทำเลย รอฉันอนุมัติ", later: "เก็บไว้ทำทีหลัง" }[evAfter()]}`; };
   function renderEvStage() {
     const p = evPerson(), who = evWhoNow(), t = evTopicNow(), room = evRoom();
     $("evWho").textContent = ev.mode === "peer" ? who.name || "กรอกชื่อคนพูดด้านบน" : p ? `${p.no ? p.no + ". " : ""}${p.name}` : "ยังไม่มีรายชื่อ";
     $("evWhoSub").textContent = ev.mode === "peer" ? [who.sid, who.sec && `Sec. ${who.sec}`].filter(Boolean).join(" · ") : p ? [p.sid, p.sec && `Sec. ${p.sec}`, `คนที่ ${ev.at + 1} / ${room.students.length}`].filter(Boolean).join(" · ") : "";
-    if (ev.mode === "teacher") $("evTopic").innerHTML = `<div class="ev-topic-pick" role="group" aria-label="หัวข้อที่นักศึกษาสุ่มได้"><span class="b-hint">${p && p.absent ? "บันทึกว่าขาดสอบ" : "เลือกหัวข้อที่นักศึกษาสุ่มได้"}</span>${TOPICS.map(x => `<button type="button" data-topic-pick="${x.id}" class="${x.id === ev.topicId ? "on" : ""}" aria-pressed="${x.id === ev.topicId}" ${!p || p.absent || ev.phase === "speak" ? "disabled" : ""}><span>${x.icon}</span><span><b>${x.id}. ${esc(x.title)}</b><small>${esc(x.thai)}</small></span></button>`).join("")}</div>`;
-    else $("evTopic").innerHTML = t ? `<span class="dc-icon">${t.icon}</span> <strong class="en">Topic ${t.id}: ${esc(t.title)}</strong><span>${esc(t.thai)}</span>` : `<span class="b-hint">${p && p.absent ? "บันทึกว่าขาดสอบ" : "ยังไม่ได้สุ่มหัวข้อ"}</span>`;
+    const early = !["speak", "score"].includes(ev.phase); // before speaking
+    if (ev.mode === "teacher") $("evTopic").innerHTML = p && p.absent ? `<span class="b-hint">บันทึกว่าขาดสอบ กด ⋯ เพื่อให้กลับมาสอบ</span>` : `<div class="ev-topic-pick" role="group" aria-label="หัวข้อที่นักศึกษาสุ่มได้">${TOPICS.map(x => `<button type="button" data-topic-pick="${x.id}" class="${x.id === ev.topicId ? "on" : ""}" aria-pressed="${x.id === ev.topicId}" title="${esc(x.title)} · ${esc(x.thai)}" ${!p || ev.phase === "speak" ? "disabled" : ""}><span>${x.icon}</span><b>${x.id}. ${esc(x.title)}</b></button>`).join("")}</div>`;
+    else $("evTopic").innerHTML = t ? `<span class="dc-icon">${t.icon}</span> <strong class="en">Topic ${t.id}: ${esc(t.title)}</strong><span>${esc(t.thai)}</span>` : `<span class="b-hint">ยังไม่ได้สุ่มหัวข้อ</span>`;
+    $("evTopic").style.display = early || (ev.topicEdit && ev.phase === "score") ? "" : "none";
+    $("evTopic").classList.toggle("bare", ev.mode === "teacher" && !(p && p.absent));
+    $("evTag").style.display = !early && t ? "" : "none";
+    $("evTag").textContent = t ? `${t.icon} ${t.id}. ${t.title}` : "";
+    $("evTag").disabled = ev.mode !== "teacher" || ev.phase !== "score";
     const busy = Boolean(ev.phase === "speak"), locked = !p || p.absent;
     const teacher = ev.mode === "teacher";
-    $("btnEvDraw").textContent = teacher ? "⏱ จับเวลาเตรียม 30 วิ" : "🎲 สุ่มหัวข้อ + เตรียม 30 วิ";
-    $("btnEvDraw").className = `btn ${teacher ? "" : "btn-primary"}`;
+    const drawFirst = !teacher && !ev.topicId, show = (id, on) => { $(id).style.display = on ? "" : "none"; };
+    $("btnEvDraw").textContent = teacher ? "⏱ เตรียม 30 วิ" : "🎲 สุ่มหัวข้อ + เตรียม 30 วิ";
+    $("btnEvDraw").className = `btn ${drawFirst ? "st-main go" : ""}`;
     $("btnEvDraw").disabled = locked || busy || (teacher ? !ev.topicId || ev.phase === "score" : Boolean(ev.topicId));
-    $("evPick").style.display = teacher && room ? "" : "none";
+    show("btnEvDraw", early && (teacher || drawFirst));
+    show("btnEvSpeak", early && !drawFirst); show("btnEvStop", busy); show("btnEvSave", ev.phase === "score"); show("btnEvRedo", ev.phase === "score");
+    $("evSpeakSub").textContent = !p ? "เพิ่มห้องและรายชื่อก่อน" : p.absent ? "ขาดสอบ" : !ev.topicId ? "เลือกหัวข้อก่อน" : onPhone ? "" : "หรือกด Space";
+    if (busy || !teacher) ev.listOpen = false;
+    if (busy) evMenuOpen(false);
+    $("evPick").style.display = teacher && room && ev.listOpen ? "" : "none";
     $("evSearch").disabled = $("btnEvList").disabled = busy;
+    $("btnEvMore").disabled = busy;
     $("btnEvSpeak").disabled = locked || busy || !ev.topicId || ev.phase === "score";
     $("btnEvStop").disabled = !busy;
-    $("btnEvRedo").disabled = locked || busy || !ev.topicId;
+    $("btnEvRedo").disabled = $("btnEvRestart").disabled = locked || busy || !ev.topicId;
     $("btnEvPrev").disabled = busy || ev.at <= 0;
     $("btnEvNext").disabled = busy || !room || ev.at >= room.students.length - 1;
     $("btnEvAbsent").disabled = busy || !p || Boolean(p.time);
-    $("btnEvAbsent").textContent = p && p.absent ? "กลับมาสอบ" : "ขาดสอบ";
-    $("btnEvSave").disabled = busy || !p;
+    $("btnEvAbsent").textContent = p && p.absent ? "✓ กลับมาสอบ" : "🚫 ขาดสอบ";
+    paintEvTotal();
     $("evRoomSelect").disabled = busy;
     document.querySelectorAll("[data-ev-mode]").forEach(b => { b.disabled = busy; });
     $("btnEvCam").textContent = ev.stream ? "📷 ปิดกล้อง" : "📷 เปิดกล้อง";
     $("btnEvCam").disabled = busy;
-    $("evCamWrap").style.display = ev.stream && ev.mode === "teacher" ? "" : "none";
+    const cam = Boolean(ev.stream && teacher);
+    $("evCamWrap").classList.toggle("nocam", !cam);
+    $("evNoCam").innerHTML = cam ? "" : teacher ? `<span>${$("evOptVideo").checked ? "กล้องจะเปิดเองเมื่อกดเริ่มพูด" : "ปิดการอัดวิดีโอไว้ในการตั้งค่า"}</span>${busy ? "" : `<button type="button" class="btn btn-sm" data-cam-on>📷 เปิดกล้องดูก่อน</button>`}` : "";
     $("evBand").innerHTML = bandHtml(bandInfo(t, who));
     paintEvClock();
     renderEvUpNext();
@@ -8653,6 +8985,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
       speak: [formatTime(ev.sec), ev.sec > MAX_SEC ? `เกินเวลา ${ev.sec - MAX_SEC} วิ` : ev.sec >= WARN_SEC ? `เหลือ ${MAX_SEC - ev.sec} วิ` : "กำลังพูด"] }[ev.phase];
     $("evClock").textContent = txt[0];
     $("evPhase").textContent = txt[1];
+    $("evCamWrap").dataset.phase = ev.phase;
+    $("evBar").style.width = `${["speak", "score"].includes(ev.phase) ? Math.min(100, ev.sec / 110 * 100) : 0}%`;
     $("evClock").className = ev.phase === "speak" ? (ev.sec >= WARN_SEC ? "late" : "live") : ev.phase === "prep" ? "prep" : "";
     const hit = !["speak", "score"].includes(ev.phase) || !ev.sec ? "" : ev.sec < MIN_SEC ? "short" : ev.sec <= MAX_SEC ? "target" : "long";
     $("evBracket").querySelectorAll(".bracket-step").forEach(el => {
@@ -8660,7 +8994,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
       if (el.dataset.br === hit) el.classList.add({ short: "hit-short", target: "hit-ok", long: "hit-long" }[hit]);
     });
     $("evRecBadge").classList.toggle("recording", Boolean(ev.recording));
-    $("evRecText").textContent = ev.recording ? `REC ${formatTime(ev.sec)}` : "PREVIEW";
+    $("evRecText").textContent = ev.recording ? "REC" : "PREVIEW";
   }
   const evChime = (n) => { if ($("evOptChime").checked) beep(n); };
   function evTick() {
@@ -8705,8 +9039,10 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     if (p.raw && !p.raw.clean && !confirm("คลิปที่อัดไว้ฝังชื่อหัวข้อเดิมไปแล้ว เปลี่ยนได้เฉพาะในใบคะแนนและ CSV ต้องการเปลี่ยนไหมครับ?")) return;
     ev.topicId = p.topic = id;
     if (ev.phase === "idle") ev.phase = "ready";
+    ev.topicEdit = false;
     evTouched(p);
     renderEvStage(); renderEvSheet(); renderEvTable(); evShowResults();
+    evIntoView();
   });
 
   // --- find a student: type a number, ID or name, or open the list ---
@@ -8725,9 +9061,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     }).filter(x => x.rank < 9).sort((a, b) => a.rank - b.rank || a.i - b.i);
   }
   function renderEvList() {
-    const box = $("evList"), open = Boolean(ev.listOpen);
-    box.style.display = open ? "" : "none";
-    $("btnEvList").textContent = open ? "▴ ปิดรายชื่อ" : "▾ รายชื่อ";
+    const box = $("evList"), open = Boolean(ev.listOpen) && ev.mode === "teacher" && Boolean(evRoom());
+    $("evPick").style.display = open ? "" : "none";
     $("btnEvList").setAttribute("aria-expanded", open);
     $("evSearch").setAttribute("aria-expanded", open);
     if (!open) return;
@@ -8744,10 +9079,23 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     evLoad(i);
     renderEvList();
   }
-  $("btnEvList").addEventListener("click", () => { ev.listOpen = !ev.listOpen; if (ev.listOpen) $("evSearch").value = ""; renderEvList(); });
-  $("evSearch").addEventListener("input", () => { evHitAt = 0; ev.listOpen = Boolean($("evSearch").value.trim()); renderEvList(); });
+  $("btnEvList").addEventListener("click", () => { ev.listOpen = !ev.listOpen; evMenuOpen(false); if (ev.listOpen) $("evSearch").value = ""; renderEvList(); if (ev.listOpen) $("evSearch").focus({ preventScroll: true }); });
+  $("evSearch").addEventListener("input", () => { evHitAt = 0; ev.listOpen = true; renderEvList(); });
+  function evMenuOpen(on) { $("evMenu").style.display = on ? "" : "none"; $("btnEvMore").setAttribute("aria-expanded", Boolean(on)); }
+  $("btnEvMore").addEventListener("click", () => { const on = $("evMenu").style.display === "none"; ev.listOpen = false; renderEvList(); evMenuOpen(on); });
+  $("evMenu").addEventListener("click", (e) => { if (e.target.closest("button")) evMenuOpen(false); });
+  document.addEventListener("pointerdown", (e) => { // a tap elsewhere closes what is open
+    if (!(e.target instanceof Element) || e.target.closest(".st-pop, #btnEvList, #btnEvMore")) return;
+    if (ev.listOpen) { ev.listOpen = false; renderEvList(); }
+    evMenuOpen(false);
+  });
+  $("evMenu").addEventListener("keydown", (e) => { if (e.key === "Escape") { evMenuOpen(false); $("btnEvMore").focus(); } });
+  $("btnEvHelp").addEventListener("click", () => openWelcome());
+  $("evTag").addEventListener("click", () => { ev.topicEdit = !ev.topicEdit; renderEvStage(); });
+  $("evCamWrap").addEventListener("click", (e) => { if (e.target.closest("[data-cam-on]")) $("btnEvCam").click(); });
+  $("btnEvTestTop").addEventListener("click", () => $("btnEvTest").click());
   $("evSearch").addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { $("evSearch").value = ""; ev.listOpen = false; renderEvList(); return; }
+    if (e.key === "Escape") { $("evSearch").value = ""; ev.listOpen = false; renderEvList(); $("btnEvList").focus({ preventScroll: true }); return; }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!ev.listOpen) ev.listOpen = true; else evHitAt = Math.max(0, Math.min(evHits.length - 1, evHitAt + (e.key === "ArrowDown" ? 1 : -1))); renderEvList(); return; }
     if (e.key !== "Enter") return;
     e.preventDefault();
@@ -8774,7 +9122,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     ev.stream = null;
     $("evCam").srcObject = null;
   }
-  $("btnEvCam").addEventListener("click", async () => { if (ev.stream) evCloseCam(); else await evOpenCam(); renderEvStage(); });
+  $("btnEvCam").addEventListener("click", async () => { if (ev.stream) evCloseCam(); else await evOpenCam(); renderEvStage(); evIntoView(); });
 
   $("btnEvSpeak").addEventListener("click", async () => {
     const p = evPerson(), room = evRoom();
@@ -8801,11 +9149,32 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
       ev.listen.release = () => { if (ownMic) ownMic.getTracks().forEach(t => t.stop()); };
       $("evLive").textContent = "";
       ev.recording = take;
-      ev.phase = "speak"; ev.from = Date.now(); ev.sec = 0; ev.warned = 0;
+      ev.phase = "speak"; ev.from = Date.now(); ev.sec = 0; ev.warned = 0; ev.topicEdit = false; ev.mkOpen = "";
       if (ev.control) ev.control.hold("exam"); // making videos always waits for the person speaking
       if (navigator.wakeLock && !ev.lock) navigator.wakeLock.request("screen").then(l => { ev.lock = l; l.addEventListener("release", () => { ev.lock = null; }); }).catch(() => {});
-      renderEvStage(); paintEvSafe();
+      renderEvStage(); renderEvSheet(); paintEvSafe(); evShowResults(); evIntoView();
     } finally { ev.starting = false; }
+  });
+  // The stage is made to fit the window; this brings it there when its main button is out of sight
+  function evIntoView() {
+    const main = [...$("evStage").querySelectorAll(".st-main")].find(b => b.offsetParent), r = $("evStage").getBoundingClientRect(), bar = $("guideBar").offsetHeight || 0;
+    if (!main || (r.top >= 76 && main.getBoundingClientRect().bottom <= innerHeight - bar)) return;
+    window.scrollTo({ top: Math.max(0, r.top + scrollY - 84), behavior: "auto" });
+  }
+  // A mouse click leaves no button behind that the space bar would press again
+  $("evWork").addEventListener("click", (e) => { const b = e.detail && e.target instanceof Element && e.target.closest("button"); if (b && document.activeElement === b) b.blur(); });
+  // Space starts and ends the talk. Never while typing, on a button, with something open, or on another page
+  document.addEventListener("keydown", (e) => {
+    if (e.code !== "Space" || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || state.tab !== "eval" || ev.mode === "self") return;
+    const t = e.target instanceof Element ? e.target : document.body, speaking = ev.phase === "speak", scoreBox = speaking && t.matches(".rubric-input");
+    if (!scoreBox && t.closest("input, textarea, select, button, a, summary, video, audio, [contenteditable], [role=dialog]")) return;
+    if (ev.listOpen || $("evMenu").style.display !== "none" || $("guideSheet").offsetParent || getComputedStyle($("guideSheet")).display !== "none") return;
+    if (Date.now() - (ev.stopAt || 0) < 1000) { e.preventDefault(); return; }
+    const b = $(speaking ? "btnEvStop" : "btnEvSpeak");
+    if (b.disabled || !b.offsetParent) return;
+    e.preventDefault();
+    if (e.repeat || (speaking && Date.now() - ev.from < 1000)) return; // a key held down does not end the talk it has just started
+    b.click();
   });
 
   $("btnEvStop").addEventListener("click", () => {
@@ -8813,6 +9182,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     const p = evPerson();
     ev.sec = Math.max(1, Math.round((Date.now() - ev.from) / 1000));
     ev.phase = "score";
+    ev.stopAt = Date.now(); // a second press right after "พูดจบ" must not save and move on
+    setTimeout(paintEvTotal, 1050);
     p.time = ev.sec; p.from = ev.from;
     p.date = new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
     const take = ev.recording;
@@ -8820,9 +9191,11 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     if (take) take.stop();
     const heard = ev.listen;
     ev.listen = null;
+    if (heard) p.live = heard.text(); // what was heard so far is shown right now; the last words follow
     if (heard) heard.stop(() => {
       heard.release();
       if (ev.listening === p) ev.listening = null;
+      fillMarks(p, true);
       if (p.id[0] !== "p") evKeep(p);
       if (evPerson() === p) { $("evLive").textContent = ""; evShowResults(); }
     });
@@ -8878,7 +9251,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     evSaveRooms(); evCsvSoon(); paintEvResume();
     const health = await clipHealth(blob);
     if (health && health.bad && s.raw && s.raw.name === name) { s.raw.warn = health.bad; evSaveRooms(); showToast(`คลิปของ ${s.name}: ${health.bad} ควรเปิดดูก่อน`); }
-    if ($("evOptBg").checked && where !== "download") evRun();
+    if (evNowOn() && where !== "download") { ev.hot = s.id; evRun(); }
+    evAutoSoon();
   }
   async function evRawFile(room, s) {
     if (!s.raw) return null;
@@ -8890,6 +9264,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   function evLoad(i) { // show student i exactly as they were left
     const room = evRoom();
     ev.at = room ? Math.max(0, Math.min(room.students.length - 1, i)) : 0;
+    ev.topicEdit = false; ev.mkOpen = ""; ev.critOpen = "";
     const p = evPerson();
     ev.topicId = p ? p.topic || 0 : 0;
     ev.sec = p ? p.time || 0 : 0;
@@ -8909,16 +9284,16 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     return -1;
   };
   function renderEvUpNext() {
-    const box = $("evUpNext"), room = evRoom(), i = ev.mode === "teacher" && ["speak", "score"].includes(ev.phase) ? evWaiting(ev.at + 1) : -1;
+    const box = $("evUpNext"), room = evRoom(), i = ev.mode === "teacher" && ev.phase === "score" ? evWaiting(ev.at + 1) : -1;
     if (i < 0 || i === ev.at) { box.innerHTML = ""; return; }
     const s = room.students[i];
     if (ev.up && ev.up.id === s.id) {
       const t = TOPICS[s.topic - 1];
       box.innerHTML = `<strong>คนถัดไป: ${esc(s.no)} ${esc(s.name)}</strong> ${t.icon} <span class="en">Topic ${t.id}: ${esc(t.title)}</span> · ${ev.up.rang ? "✅ เตรียมครบ 30 วินาทีแล้ว" : `เตรียมตัว <span id="evUpClock">${formatTime(Math.ceil((ev.up.until - Date.now()) / 1000))}</span>`}`;
-    } else if (ev.phase === "score") {
-      box.innerHTML = `<div class="ev-up"><span>คนถัดไป: <strong>${esc(s.no)} ${esc(s.name)}</strong><br><small>เลือกหัวข้อที่สุ่มได้ แล้วเวลาเตรียม 30 วิจะเริ่มเลย</small></span><span class="ev-up-btns">${TOPICS.map(t => `<button type="button" class="btn btn-sm" data-up="${t.id}" title="${esc(t.title)}" aria-label="หัวข้อ ${t.id} ${esc(t.title)}">${t.icon} ${t.id}</button>`).join("")}</span></div>`;
+    } else {
+      box.innerHTML = `<div class="ev-up"><span>คนถัดไป: <strong>${esc(s.no)} ${esc(s.name)}</strong><br><small>แตะหัวข้อที่สุ่มได้ เวลาเตรียม 30 วิเริ่มเลย</small></span><span class="ev-up-btns">${TOPICS.map(t => `<button type="button" class="btn btn-sm" data-up="${t.id}" title="${esc(t.title)}" aria-label="หัวข้อ ${t.id} ${esc(t.title)}">${t.icon} ${t.id}</button>`).join("")}</span></div>`;
       box.querySelectorAll("[data-up]").forEach(b => b.addEventListener("click", () => { s.topic = Number(b.dataset.up); ev.up = { id: s.id, until: Date.now() + PREP_SEC * 1000, rang: false }; evSaveRooms(); renderEvUpNext(); }));
-    } else box.innerHTML = `<span class="b-hint">คนถัดไป: ${esc(s.no)} ${esc(s.name)}</span>`;
+    }
   }
   $("btnEvPrev").addEventListener("click", () => evLoad(ev.at - 1));
   $("btnEvNext").addEventListener("click", () => evLoad(ev.at + 1));
@@ -8930,6 +9305,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     const n = p.absent ? evWaiting(ev.at + 1) : -1;
     evLoad(n >= 0 ? n : ev.at);
   });
+  $("btnEvRestart").addEventListener("click", () => $("btnEvRedo").click());
   $("btnEvRedo").addEventListener("click", () => {
     const p = evPerson();
     if (p.time && !confirm(`เริ่ม ${evWhoNow().name || "คนนี้"} ใหม่ คะแนนและหัวข้อเดิมจะถูกล้าง (คลิปต้นฉบับที่บันทึกแล้วยังอยู่ในโฟลเดอร์) ต้องการทำต่อไหมครับ?`)) return;
@@ -8942,7 +9318,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   });
   $("btnEvSave").addEventListener("click", () => {
     const p = evPerson();
-    if (!p || ev.phase === "speak") return;
+    if (!p || ev.phase === "speak" || Date.now() - (ev.stopAt || 0) < 1000) return;
     if (!p.time) { showToast(ev.mode === "peer" ? "ให้เพื่อนพูดและจับเวลาก่อนครับ" : "คนนี้ยังไม่ได้พูด ถ้าไม่มาให้กด “ขาดสอบ”"); return; }
     if (ev.mode === "peer") {
       const who = evPeerWho();
@@ -8957,7 +9333,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     if (!formFull(p.form) && !confirm("ให้คะแนนยังไม่ครบ ระบบจะเก็บไว้เป็น “คะแนนไม่ครบ” แล้วกลับมาเติมทีหลังได้ ไปคนถัดไปเลยไหมครับ?")) return;
     evSaveRooms(); evWriteCsv();
     const n = evWaiting(ev.at + 1);
-    if (n >= 0) { evLoad(n); showToast(`บันทึกแล้ว ถัดไป: ${evPerson().name}`); }
+    if (n >= 0) { evLoad(n); evIntoView(); showToast(`บันทึกแล้ว ถัดไป: ${evPerson().name}`); }
     else { renderEv(); showToast("ครบทุกคนในห้องนี้แล้ว 🎉"); }
   });
   $("btnEvCopy").addEventListener("click", () => {
@@ -8965,12 +9341,13 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     if (!p || !p.time) { showToast("ยังไม่มีผลให้คัดลอก"); return; }
     copyText(evText(evWhoNow(), p, ev.mode === "peer" ? `เพื่อน: ${$("evPeerName").value.trim()}` : `ผู้สอน: ${(evRoom() || {}).teacher || "-"}`), "คัดลอกผลแล้ว ส่งต่อทาง LINE ได้เลย");
   });
+  const evProof = (f, list) => MARK_KEYS[list].map(x => [`${list}.${x}`, markOf(f, `${list}.${x}`)]).filter(x => usedMark(x[1])).map(([k, m]) => { const said = markSaid(m); return `${markName(k)}${m.s === "wrong" ? " (น่าจะผิด)" : ""}${said ? ` “${said}”` : ""}`; }).join(", ");
   function evText(who, p, by) {
     const f = p.form, t = TOPICS[p.topic - 1];
     return [`ผลประเมิน Unit 7: My Hometown`, [who.no && `เลขที่ ${who.no}`, who.sid, who.name, who.sec && `Sec. ${who.sec}`].filter(Boolean).join(" · "),
       `หัวข้อ: ${t ? `${t.id}. ${t.title}` : "-"} · เวลา ${formatTime(p.time)}${p.time > MAX_SEC ? " (เกิน 1:30 อาจารย์พิจารณา)" : ""}`,
       `คะแนน ${formFull(f) ? formSum(f) : "ยังไม่ครบ"} / 10`, `Fluency ${f.fluency ?? "-"}/3 · Accuracy ${f.accuracy ?? "-"}/3 · Pronunciation ${f.pronunciation ?? "-"}/2 · Content ${f.content ?? "-"}/2`,
-      `Grammar: ${f.gram.map(g => GRAMMAR[g].name).join(", ") || "-"} ${useName(f.gramUse)}`, `Vocabulary: ${f.voc.join(", ") || "-"} ${useName(f.vocUse)}`,
+      `Grammar: ${evProof(f, "gram") || "-"} ${useName(f.gramUse)}`, `Vocabulary: ${evProof(f, "voc") || "-"} ${useName(f.vocUse)}`,
       f.del.length ? `ควรระวัง: ${f.del.map(d => DELIVERY.find(x => x[0] === d)[1]).join(", ")}` : "", f.good && `จุดที่ดี: ${f.good}`, f.fix && `ควรปรับ: ${f.fix}`, f.note && `โน้ต: ${f.note}`, by].filter(Boolean).join("\n");
   }
 
@@ -8979,10 +9356,10 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   const refSnapshot = (p) => { const x = refFor(p, true); return !x.against ? { k: "none" } : x.against.kind === "app" ? { k: "job", id: x.job.id, text: x.against.text } : { k: "text", text: x.against.text }; };
   const csvCell = (s) => { let v = String(s ?? "").replace(/\r?\n/g, " "); if (/^[=+\-@\t]/.test(v) && !/^-?\d+(\.\d+)?$/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
   const csvText = (rows) => "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\r\n");
-  const evState = (s) => s.absent ? "ขาดสอบ" : !s.time ? "ยังไม่สอบ" : !formFull(s.form) ? "คะแนนไม่ครบ" : s.approved ? "อนุมัติแล้ว" : "รออนุมัติ";
+  const evState = (s) => s.absent ? "ขาดสอบ" : !s.time ? "ยังไม่สอบ" : !formFull(s.form) ? "คะแนนไม่ครบ" : s.approved ? s.okBy === "auto" ? "อนุมัติแล้ว (อัตโนมัติ)" : "อนุมัติแล้ว" : "รออนุมัติ";
   function evCsv(room) {
-    return csvText([["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "Topic", "เวลา", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "รวม (10)", "Grammar ที่ใช้", "การใช้ Grammar", "Vocabulary ที่ใช้", "การใช้ Vocabulary", "Checklist", "Delivery", "โน้ต", "ผู้สอน", "วันเวลา", "สถานะ", "ไฟล์วิดีโอ", "จำนวนคำ (อัตโนมัติ)", "คำ/นาที (อัตโนมัติ)", "ประเด็นที่พบ (อัตโนมัติ)", "วันที่สอบ", "เวลาสอบ (เริ่ม-จบ)", "อนุมัติเมื่อ"],
-      ...room.students.map(s => { const f = s.form, t = TOPICS[s.topic - 1]; return [s.no, s.sid, s.name, s.sec, t && s.time ? `${t.id}. ${t.title}` : "", s.time ? formatTime(s.time) : "", f.fluency, f.accuracy, f.pronunciation, f.content, formFull(f) ? formSum(f) : "", f.gram.map(g => GRAMMAR[g].name).join(" / "), useName(f.gramUse), f.voc.join(" / "), useName(f.vocUse), f.secs.map(k => FLOW_SECTIONS.find(x => x.key === k).title).join(" "), f.del.map(d => DELIVERY.find(x => x[0] === d)[1]).join(" / "), f.note, room.teacher, s.date || "", evState(s), s.doneFile || (s.cap && s.cap.file) || (s.raw ? s.raw.where === "folder" ? `${RAW_DIR}/${s.raw.name}` : `${s.raw.name} (${s.raw.where === "browser" ? "ยังอยู่ในเบราว์เซอร์" : "ดาวน์โหลดแล้ว"})` : ""), ...evAutoCount(s), ...(s.time ? [examWhen(s).day, examWhen(s).clock] : ["", ""]), okText(s)]; })]);
+    return csvText([["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "Topic", "เวลา", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "รวม (10)", "Grammar ที่ใช้", "การใช้ Grammar", "Vocabulary ที่ใช้", "การใช้ Vocabulary", "Checklist", "Delivery", "โน้ต", "ผู้สอน", "วันเวลา", "สถานะ", "ไฟล์วิดีโอ", "จำนวนคำ (อัตโนมัติ)", "คำ/นาที (อัตโนมัติ)", "ประเด็นที่พบ (อัตโนมัติ)", "วันที่สอบ", "เวลาสอบ (เริ่ม-จบ)", "อนุมัติเมื่อ", "หลักฐาน Grammar", "หลักฐาน Vocabulary", "คำที่พบในแต่ละส่วน"],
+      ...room.students.map(s => { if (s.time) fillMarks(s, true); const f = s.form, t = TOPICS[s.topic - 1]; return [s.no, s.sid, s.name, s.sec, t && s.time ? `${t.id}. ${t.title}` : "", s.time ? formatTime(s.time) : "", f.fluency, f.accuracy, f.pronunciation, f.content, formFull(f) ? formSum(f) : "", f.gram.map(g => GRAMMAR[g].name).join(" / "), useName(f.gramUse), f.voc.join(" / "), useName(f.vocUse), f.secs.map(k => FLOW_SECTIONS.find(x => x.key === k).title).join(" "), f.del.map(d => DELIVERY.find(x => x[0] === d)[1]).join(" / "), f.note, room.teacher, s.date || "", evState(s), s.doneFile || (s.cap && s.cap.file) || (s.raw ? s.raw.where === "folder" ? `${RAW_DIR}/${s.raw.name}` : `${s.raw.name} (${s.raw.where === "browser" ? "ยังอยู่ในเบราว์เซอร์" : "ดาวน์โหลดแล้ว"})` : ""), ...evAutoCount(s), ...(s.time ? [examWhen(s).day, examWhen(s).clock] : ["", ""]), okText(s), ...(s.time ? [evProof(f, "gram"), evProof(f, "voc"), evProof(f, "secs")] : ["", "", ""])]; })]);
   }
   function evCsvSoon() { clearTimeout(ev.csvTimer); ev.csvTimer = setTimeout(evWriteCsv, 1500); }
   let csvChain = Promise.resolve();
@@ -9062,7 +9439,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     let lock = null;
     if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request("screen").then(l => { if (ev.runToken === me && ev.running) lock = l; else l.release(); }).catch(() => {});
     try {
-      for (let next = evQueued()[0]; next && !ev.interrupted && ev.runToken === me; next = evQueued()[0]) {
+      const first = () => { const q = evQueued(); return q.find(([, s]) => s.id === ev.hot) || q[0]; }; // the person who has just finished comes first
+      for (let next = first(); next && !ev.interrupted && ev.runToken === me; next = first()) {
         const [room, s] = next;
         const step = (text) => { if (ev.working && ev.working.id === s.id && ev.working.text === text) return; ev.working = { id: s.id, text }; renderEvTable(); paintEvSafe(); };
         const cap = s.cap, live = () => ev.runToken === me && !ev.interrupted && s.cap === cap && cap.st === "working"; // a redo or an edit makes this run stale
@@ -9110,6 +9488,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
                   cues = captionsFromSound(words, rms, duration, evWording(s, words), probe.videoHeight > probe.videoWidth ? 46 : 72, !s.edit) || [];
                   s.asr = cues.map(c => c.text).join(" ").trim();
                   if (s.pauses === null || s.pauses === undefined) s.pauses = countLongPauses(rms);
+                  fillMarks(s, true);
                   evDirty.add(s.id);
                   if (evPerson() === s) evShowResults();
                 } else cues = retimeCues(cues, words, rms, duration) || cues;
@@ -9166,9 +9545,9 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
       if (lock) lock.release().catch(() => {});
       if (ev.runToken === me) { // not after a newer run took over
         ev.running = false; ev.working = null; ev.control = null; ev.exact = false;
-        if (ev.asr) { ev.asr.terminate(); ev.asr = null; }
+        if (ev.asr && !(evNowOn() && (navigator.hardwareConcurrency || 4) >= 8)) { ev.asr.terminate(); ev.asr = null; } // a bigger computer keeps the listener ready for the next student
       }
-      renderEvTable(); paintEvSafe(); paintEvResume();
+      renderEvTable(); paintEvSafe(); paintEvResume(); evAutoSoon();
     }
   }
   $("btnEvRun").addEventListener("click", evContinue);
@@ -9179,7 +9558,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   }
   function paintEvResume() {
     const n = evQueued().length, box = $("evResume");
-    const show = n > 0 && !ev.running;
+    const show = n > 0 && !ev.running && ev.mode === "teacher";
     box.style.display = show ? "" : "none";
     if (!show) return;
     box.innerHTML = `<span>${ev.interrupted ? "⏸ เครื่องพักไประหว่างทำงาน " : ""}มี captions ค้าง <strong>${n} คลิป</strong> ใน ${new Set(evQueued().map(x => x[0].id)).size} ห้อง${ev.queueNote ? ` · ${esc(ev.queueNote)}` : ""} ${ev.pace || !newMaker() ? ` · ใช้เวลาราว ${Math.max(1, Math.round(evQueued().reduce((a, [, s]) => a + (s.time || 80), 0) * (newMaker() ? ev.pace : 1) / 60))} นาที` : ""}</span> <button type="button" class="btn btn-sm btn-primary" id="btnEvResume">▶ ทำต่อ</button>`;
@@ -9198,26 +9577,50 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
 
   // --- approval ---
   const evCanApprove = (s) => !s.absent && s.time > 0 && formFull(s.form) && !s.approved && (!s.raw || s.raw.where === "download" || (s.cap && s.cap.st === "ready"));
-  async function evApprove(s) {
-    const room = ev.rooms.find(r => r.students.includes(s));
-    if (!evCanApprove(s)) return false;
-    if (s.cap && s.cap.st === "ready" && !s.doneFile) {
-      const name = `${fullClipName(s, TOPICS[s.topic - 1]) || s.id}.${s.cap.ext || "mp4"}`, waiting = s.cap.file;
-      if ((waiting || canFolder) && ev.root && !ev.rootOk) { showToast("กรุณากด “อนุญาตโฟลเดอร์เดิม” ก่อนครับ"); return false; }
-      let blob = null;
-      if (waiting) try { const f = await evReadPath(room, waiting); blob = new Blob([await f.arrayBuffer()], { type: f.type || "video/mp4" }); } catch (e) { console.warn("waiting file", e.message); }
-      else blob = await idb.get("final:" + s.id);
-      if (!blob) { s.cap.st = "queued"; s.cap.file = ""; evSaveRooms(); showToast("ไม่พบวิดีโอที่ทำไว้ ใส่คิวให้ใหม่แล้ว"); return false; }
-      if (ev.rootOk) {
-        try { await evWrite(room, OK_DIR, name, blob); } catch (e) { console.error(e); showToast("เขียนลงโฟลเดอร์ไม่สำเร็จ ลองอีกครั้ง"); return false; }
-        s.doneFile = `${OK_DIR}/${name}`;
-        if (waiting) { await evRemove(room, waiting); s.cap.file = ""; } else await idb.del("final:" + s.id).catch(() => {});
-      } else { downloadBlob(blob, name); s.doneFile = name; }
-    }
-    s.approved = true; s.okAt = Date.now();
+  async function evFile(room, s) { // the finished video goes to its place
+    if (!s.cap || s.cap.st !== "ready" || s.doneFile) return true;
+    const name = `${fullClipName(s, TOPICS[s.topic - 1]) || s.id}.${s.cap.ext || "mp4"}`, cap = s.cap, waiting = cap.file;
+    if ((waiting || canFolder) && ev.root && !ev.rootOk) { showToast("กรุณากด “อนุญาตโฟลเดอร์เดิม” ก่อนครับ"); return false; }
+    let blob = null;
+    if (waiting) try { const f = await evReadPath(room, waiting); blob = new Blob([await f.arrayBuffer()], { type: f.type || "video/mp4" }); } catch (e) { console.warn("waiting file", e.message); }
+    else blob = await idb.get("final:" + s.id);
+    if (s.cap !== cap || cap.st !== "ready") return false; // changed meanwhile
+    if (!blob) { cap.st = "queued"; cap.file = ""; evSaveRooms(); showToast("ไม่พบวิดีโอที่ทำไว้ ใส่คิวให้ใหม่แล้ว"); return false; }
+    if (ev.rootOk) {
+      try { await evWrite(room, OK_DIR, name, blob); } catch (e) { console.error(e); showToast("เขียนลงโฟลเดอร์ไม่สำเร็จ ลองอีกครั้ง"); return false; }
+      if (s.cap !== cap || cap.st !== "ready") { s.prevFile = `${OK_DIR}/${name}`; return false; }
+      s.doneFile = `${OK_DIR}/${name}`;
+      if (waiting) { await evRemove(room, waiting); cap.file = ""; } else await idb.del("final:" + s.id).catch(() => {});
+    } else { downloadBlob(blob, name); s.doneFile = name; }
     return true;
   }
-  async function evApproveMany(list) {
+  async function evApprove(s, auto) {
+    const room = ev.rooms.find(r => r.students.includes(s));
+    if (!evCanApprove(s) || !await evFile(room, s)) return false;
+    s.approved = true; s.okAt = Date.now(); s.okBy = auto ? "auto" : "";
+    return true;
+  }
+  // "ทำให้เสร็จเลย": files every finished video, and approves it once its scores are complete. Clips with a problem wait for a person
+  const evHeld = (s) => Boolean(s.raw && (s.raw.warn || (s.cap && s.cap.st === "ready" && (!s.cap.cues || !s.cap.cues.length))));
+  let okChain = Promise.resolve(), autoTimer = null;
+  function evAutoSoon() { if (evAfter() !== "auto") return; clearTimeout(autoTimer); autoTimer = setTimeout(() => { okChain = okChain.then(evAutoApprove).catch(e => console.error(e)); }, 1500); }
+  async function evAutoApprove() {
+    if (ev.root && !ev.rootOk) return; // needs a click of the teacher; the resume line asks for it
+    const names = [];
+    for (const room of ev.rooms) for (const s of room.students) {
+      if (evAfter() !== "auto") return;
+      if (s.approved || s.absent || !s.time || evHeld(s)) continue;
+      const file = s.cap && s.cap.st === "ready" && !s.doneFile;
+      if (!file && !evCanApprove(s)) continue;
+      await evCalm();
+      const ok = evCanApprove(s) ? await evApprove(s, true) : await evFile(room, s);
+      if (ok) { evDirty.add(s.id); if (file) names.push(s.name); }
+    }
+    if (names.length) showToast(`เก็บวิดีโอลง${ev.rootOk ? "โฟลเดอร์" : "เครื่อง"}แล้ว: ${names.slice(0, 2).join(", ")}${names.length > 2 ? ` และอีก ${names.length - 2} คน` : ""}`);
+    evSaveRooms(); evCsvSoon(); renderEvTable(); renderEvCompare();
+  }
+  function evApproveMany(list) { const run = okChain.then(() => evApproveNow(list)); okChain = run.catch(() => {}); return run; }
+  async function evApproveNow(list) {
     if (list.length && !ev.rootOk && ev.root) { await evFolderReady(true); renderEvRooms(); }
     let n = 0;
     for (const s of list) { if (await evApprove(s)) { n++; evDirty.add(s.id); } else if (ev.root && !ev.rootOk) break; }
@@ -9239,7 +9642,8 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     if (s.raw.where === "download") return "ดาวน์โหลดต้นฉบับแล้ว";
     const st = s.cap ? s.cap.st : "none";
     if (st === "working") return `⚙️ ${esc(ev.working && ev.working.id === s.id ? ev.working.text : "กำลังทำ")}`;
-    const note = [s.raw.warn && `⚠️ ${s.raw.warn}`, st === "ready" && s.cap.how === "old" && "ทำด้วยวิธีสำรอง", st === "ready" && s.cap.rough && s.cap.cues && s.cap.cues.length && "เวลา captions เป็นค่าประมาณ"].filter(Boolean).map(x => `<div class="b-hint">${esc(x)}</div>`).join("");
+    if (st === "ready" && s.doneFile) return `🟢 เก็บวิดีโอแล้ว<div class="b-hint">${formFull(s.form) ? "รออนุมัติ" : "รอให้คะแนนครบ"}</div>`;
+    const note = [s.raw.warn && `⚠️ ${s.raw.warn}`, st === "ready" && s.cap.how === "old" && "ทำด้วยวิธีสำรอง", st === "ready" && evAfter() === "auto" && evHeld(s) && "ควรเปิดดูก่อน จึงไม่อนุมัติให้เอง", st === "ready" && s.cap.rough && s.cap.cues && s.cap.cues.length && "เวลา captions เป็นค่าประมาณ"].filter(Boolean).map(x => `<div class="b-hint">${esc(x)}</div>`).join("");
     return { queued: "⏳ รอทำ captions", ready: "🟡 รออนุมัติ" + note, error: `⚠️ ${esc((s.cap || {}).msg || "ผิดพลาด")}`, none: "–" }[st];
   }
   function renderEvTable() {
@@ -9254,14 +9658,14 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
         <td>${s.topic && s.time ? s.topic : ""}</td><td>${s.time ? formatTime(s.time) : ""}</td><td class="ev-when">${s.time ? `${esc(examWhen(s).day)}<br>${esc(examWhen(s).clock)}` : ""}</td>
         <td>${s.absent ? "ขาดสอบ" : formFull(s.form) ? `<strong>${formSum(s.form)}</strong>` : s.time ? "ไม่ครบ" : ""}</td>
         <td>${evVideoCell(s)}</td>
-        <td class="ev-acts">${s.time ? `<button type="button" class="speed-pill" data-rep="${i}">📄 รายงาน</button>` : ""}${s.raw && s.raw.where !== "download" ? `<button type="button" class="speed-pill" data-see="${i}">▶ ดู</button>` : ""}${s.cap && s.cap.st === "error" ? `<button type="button" class="speed-pill" data-again="${i}">↻ ลองใหม่</button>` : ""}${s.raw && s.raw.where === "browser" ? `<button type="button" class="speed-pill" data-raw="${i}">⬇ ต้นฉบับ</button>` : ""}${evCanApprove(s) ? `<button type="button" class="speed-pill ok" data-ok="${i}">✅ อนุมัติ</button>` : s.approved ? `<span class="ev-okat">✓ อนุมัติแล้ว${okText(s) ? `<br>${okText(s)}` : ""}</span>` : ""}</td>
+        <td class="ev-acts">${s.time ? `<button type="button" class="speed-pill" data-rep="${i}">📄 รายงาน</button>` : ""}${s.raw && s.raw.where !== "download" ? `<button type="button" class="speed-pill" data-see="${i}">▶ ดู</button>` : ""}${s.cap && s.cap.st === "error" ? `<button type="button" class="speed-pill" data-again="${i}">↻ ลองใหม่</button>` : ""}${s.raw && s.raw.where === "browser" ? `<button type="button" class="speed-pill" data-raw="${i}">⬇ ต้นฉบับ</button>` : ""}${evCanApprove(s) ? `<button type="button" class="speed-pill ok" data-ok="${i}">✅ อนุมัติ</button>` : s.approved ? `<span class="ev-okat">✓ อนุมัติ${s.okBy === "auto" ? "อัตโนมัติ" : "แล้ว"}${okText(s) ? `<br>${okText(s)}` : ""}</span>` : ""}</td>
       </tr>`).join("")}</tbody>`;
   }
   $("evTable").addEventListener("click", async (e) => {
     const b = e.target.closest("button"), room = evRoom();
     if (!b || !room) return;
     const d = b.dataset;
-    if (d.go !== undefined) { if (ev.phase === "speak") { showToast("รอให้คนนี้พูดจบก่อนครับ"); return; } evLoad(Number(d.go)); $("evWork").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (d.go !== undefined) { if (ev.phase === "speak") { showToast("รอให้คนนี้พูดจบก่อนครับ"); return; } evLoad(Number(d.go)); window.scrollTo({ top: Math.max(0, $("evStage").getBoundingClientRect().top + scrollY - 84), behavior: "smooth" }); }
     if (d.see !== undefined) evOpenReview(room.students[d.see]);
     if (d.again !== undefined) { room.students[d.again].cap.st = "queued"; evSaveRooms(); renderEvTable(); evContinue(); }
     if (d.raw !== undefined) { const s = room.students[d.raw], f = await evRawFile(room, s).catch(() => null); f ? downloadBlob(f, s.raw.name) : showToast("ไม่พบไฟล์"); }
@@ -9313,6 +9717,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     s.cap.moved = true;
     evRequeue(s);
     s.asr = s.cap.cues.map(c => c.text).join(" ").trim(); s.edit = "";
+    fillMarks(s, true); if (evPerson() === s) evPaintCheck();
     evDirty.add(s.id); evShowResults();
     evSaveRooms(); evCsvSoon(); evCloseReview(); renderEvTable(); paintEvResume();
     showToast("ใส่คิวทำใหม่แล้ว");
@@ -9406,7 +9811,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
         await idb.put("root", ev.root).catch(e => console.error(e));
       }
       ev.rooms.forEach(r => r.students.forEach(s => { if (s.time) evDirty.add(s.id); }));
-      evWriteCsv();
+      evWriteCsv(); evAutoSoon();
     } catch (e) { if (e.name !== "AbortError") { console.error(e); showToast("เปิดโฟลเดอร์นี้ไม่ได้ ลองเลือกโฟลเดอร์อื่น"); } }
     renderEvRooms();
   });
@@ -9426,8 +9831,18 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     evSaveRooms(); renderEv();
     showToast(n ? `กู้คืนได้ ${n} ห้อง` : "ไม่พบห้องที่ยังไม่มีในเครื่องนี้");
   });
-  ["evOptVideo", "evOptLive", "evOptBg", "evOptChime"].forEach(id => $(id).addEventListener("change", () => { evSaveSet(); if (id === "evOptBg" && $(id).checked && evQueued().length) evContinue(); }));
-  (() => { const s = readJson(EV_SET, {}); if ("video" in s) $("evOptVideo").checked = s.video; if ("note" in s) $("evOptNote").checked = s.note; if ("live" in s) $("evOptLive").checked = s.live; if ("bg" in s) $("evOptBg").checked = s.bg; if ("chime" in s) $("evOptChime").checked = s.chime; })();
+  ["evOptVideo", "evOptLive", "evOptChime"].forEach(id => $(id).addEventListener("change", () => { evSaveSet(); if (id === "evOptVideo") renderEvStage(); }));
+  let evAfterWas = "wait";
+  const evSetAfter = (v) => { evAfterWas = v; document.querySelectorAll('[name="evAfter"]').forEach(x => { x.checked = x.value === v; }); };
+  $("evAfterBox").addEventListener("change", () => {
+    const v = evAfter(), n = ev.rooms.reduce((a, r) => a + r.students.filter(s => evCanApprove(s) && !evHeld(s)).length, 0);
+    if (v === "auto" && n && !confirm(`มี ${n} คนที่รออนุมัติอยู่ ถ้าเปิดแบบอัตโนมัติ ระบบจะอนุมัติให้ทั้งหมดเลย ตกลงไหมครับ?`)) { evSetAfter(evAfterWas); return; }
+    evAfterWas = v;
+    evSaveSet(); evPaintAfter(); renderEvTable();
+    if (v !== "later" && evQueued().length) evContinue();
+    evAutoSoon();
+  });
+  (() => { const s = readJson(EV_SET, {}); if ("video" in s) $("evOptVideo").checked = s.video; if ("note" in s) $("evOptNote").checked = s.note; if ("live" in s) $("evOptLive").checked = s.live; evSetAfter(["auto", "wait", "later"].includes(s.after) ? s.after : "wait"); if ("chime" in s) $("evOptChime").checked = s.chime; })();
 
   // --- getting ready ---
   $("btnEvOffline").addEventListener("click", async () => {
@@ -9616,7 +10031,9 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   function evShowResults() {
     if (state.tab !== "eval" || ev.mode === "self") return;
     const p = evPerson(), text = p ? saidText(p) : "";
+    if (p && fillMarks(p, ev.phase !== "speak")) evPaintCheck();
     $("evResults").style.display = p ? "" : "none";
+    $("evResults").classList.toggle("idle", !p || !p.time || ev.phase === "speak"); // one line until there is something to show
     if (!p) return;
     coachChoice.clear();
     if (document.activeElement !== $("evText")) $("evText").value = text;
@@ -9626,9 +10043,9 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
     $("evRef").value = ref.k === "job" ? String(ref.id) : ref.k;
     $("evRefText").style.display = ref.k === "text" ? "" : "none";
     if (document.activeElement !== $("evRefText")) $("evRefText").value = ref.text || "";
-    $("evTextSrc").textContent = !p.time ? "ผลจะขึ้นที่นี่หลังกด “พูดจบ”"
+    $("evTextSrc").textContent = !p.time || ev.phase === "speak" ? "ผลจะขึ้นที่นี่หลังกด “พูดจบ”"
       : ev.listening === p ? "กำลังเก็บคำพูดช่วงท้าย..."
-      : p.edit ? "ข้อความที่แก้แล้ว" : p.asr ? "จากการถอดเสียงคลิป" : p.live ? `จากการฟังสด${p.raw ? " · จะละเอียดขึ้นหลังทำ captions" : ""}`
+      : p.edit ? "ข้อความที่แก้แล้ว" : p.asr ? "จากการถอดเสียงคลิป" : p.live ? `จากการฟังสด${p.raw ? " · เวลาของคำจะแม่นขึ้นหลังทำ captions" : ""}`
       : `${p.liveErr ? `${p.liveErr} · ` : ""}${p.raw ? "ผลจะขึ้นเองหลังทำ captions หรือพิมพ์ข้อความเองได้" : "ยังไม่มีข้อความ พิมพ์หรือวางสิ่งที่พูดได้"}`;
     const cues = p.cap && p.cap.cues;
     $("btnEvUseCaps").style.display = cues && cues.length && text && !sameWords(text, cues.map(c => c.text).join(" ")) ? "" : "none";
@@ -9658,11 +10075,12 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   $("btnEvAutoTick").addEventListener("click", () => {
     const p = evPerson();
     if (!p || !shownResult) return;
-    const r = shownResult, rv = reviewTalk(r.ctx), g = findGrammar(r.ctx.transcript), ok = g.filter(x => x.ok), f = p.form;
-    f.secs = FLOW_SECTIONS.filter(s => rv.parts[s.key]).map(s => s.key);
-    f.gram = [...new Set((ok.length ? ok : g).map(x => x.g))]; f.gramUse = ok.length ? "right" : g.length ? "wrong" : "none";
-    f.voc = [...new Set(findVocab(r.ctx.transcript).map(v => v.name))]; f.vocUse = f.voc.length ? "right" : "none";
+    const r = shownResult, f = p.form;
+    if (Object.keys(f.hand).length && !confirm("รายการที่แก้ไว้เองจะกลับไปเป็นตามที่ระบบได้ยิน ต้องการทำต่อไหมครับ?")) return;
+    f.hand = {}; f.autoKey = "";
+    fillMarks(p, true);
     f.del = f.del.filter(d => d === "reading" || d === "endings").concat(r.fillers.length >= 3 ? ["fillers"] : [], (p.pauses || 0) >= 3 ? ["pauses"] : []);
+    ev.moreOpen = true;
     evTouched(p); renderEvSheet(); renderEvTable();
     showToast("ติ๊กให้ตามที่ระบบตรวจพบแล้ว กรุณาตรวจทานอีกครั้ง คะแนนยังไม่เปลี่ยน");
   });
@@ -9680,7 +10098,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   // Live listening gives a result seconds after the last word. The browser's own service does it, so it needs the internet.
   function evListen(p, stream) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let on = true, fatal = !SR || !$("evOptLive").checked, ended = fatal, last = null, rec = null, tail = "", closed = false, count = 0, quiet = 0, ctx = null, stopMeter = null, then = null;
+    let on = true, fatal = !SR || !$("evOptLive").checked, ended = fatal, last = null, rec = null, tail = "", closed = false, markTimer = null, count = 0, quiet = 0, ctx = null, stopMeter = null, then = null;
     const parts = [];
     p.live = ""; p.liveErr = !SR ? "เบราว์เซอร์นี้ฟังสดไม่ได้" : "";
     const text = () => [...parts, tail.trim()].filter(Boolean).join(" ");
@@ -9728,6 +10146,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
             if (prev && said.toLowerCase().startsWith(prev.toLowerCase())) parts[parts.length - 1] = said; else parts.push(said);
           }
           if (evPerson() === p) $("evLive").textContent = text().split(" ").slice(-14).join(" ");
+          if (!markTimer) markTimer = setTimeout(() => { markTimer = null; if (closed || !on) return; p.live = text(); if (fillMarks(p, false) && evPerson() === p) evPaintCheck(); }, 900);
         };
         rec.onerror = (e) => {
           if (["not-allowed", "service-not-allowed", "audio-capture"].includes(e.error)) { fatal = true; p.liveErr = "เบราว์เซอร์ไม่อนุญาตให้ฟังสด"; }
@@ -9738,12 +10157,13 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
       } catch (e) { console.error(e); fatal = ended = true; }
     };
     if (!fatal) begin();
-    return { stop: (done) => { on = false; then = done; if (ended || !rec) { finish(); return; } last = setTimeout(finish, 2500); try { rec.stop(); } catch (e) { finish(); } }, now: finish };
+    return { text, stop: (done) => { on = false; then = done; if (ended || !rec) { finish(); return; } last = setTimeout(finish, 2500); try { rec.stop(); } catch (e) { finish(); } }, now: finish };
   }
 
   // --- report of one person ---
   const thaiNow = () => new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
   function personPart(p, who, mode, by, status, anchor) {
+    if (p.time) fillMarks(p, true);
     const text = saidText(p);
     return personReport({ who, by, mode: MODE_NAME[mode], topic: TOPICS[p.topic - 1], sec: p.time || 0, date: whenText(p), status, form: p.form, heard: heardOfPerson(p), anchor,
       showNote: mode !== "teacher" || $("evOptNote").checked, result: text && p.topic ? measure(measureInput(p, mode === "peer")) : null });
@@ -9753,6 +10173,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   const partMemo = new Map();
   const partKey = (s, room) => JSON.stringify([s.no, s.sid, s.name, s.sec, s.topic, s.time, s.date, s.from, s.okAt, s.form, s.live, s.asr, s.edit, s.pauses, s.ref, evState(s), room.teacher, $("evOptNote").checked]);
   function teacherPart(s, room) {
+    if (s.time) fillMarks(s, true);
     const key = partKey(s, room), old = partMemo.get(s.id);
     if (old && old.key === key) return old.html;
     const html = personPart(s, s, "teacher", room.teacher || "", `${evState(s)}${okText(s) ? ` ${okText(s)}` : ""}`, s.id);
@@ -9790,7 +10211,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   $("evOptNote").addEventListener("change", () => { evSaveSet(); ev.rooms.forEach(r => r.students.forEach(s => { if (s.time) evDirty.add(s.id); })); evWriteCsv(); });
   function selfForm() {
     const qc = (k) => document.querySelector(`[data-qc="${k}"]`).checked, said = spokenText(), g = findGrammar(said), v = [...new Set(findVocab(said).map(x => x.name))], ok = g.filter(x => x.ok);
-    return Object.assign(emptyForm(), { ...state.rubric, gram: [...new Set(ok.map(x => x.g))], gramUse: ok.length ? "right" : g.length ? "wrong" : "none", voc: v, vocUse: v.length ? "right" : "none",
+    return Object.assign(emptyForm(), { ...state.rubric, auto: said && shownJob ? autoMarks(said, shownJob.topic.id) : null, seen: Boolean(said), gram: [...new Set(ok.map(x => x.g))], gramUse: ok.length ? "right" : g.length ? "wrong" : "none", voc: v, vocUse: v.length ? "right" : "none",
       secs: [...(qc("s_intro") ? ["intro"] : []), ...(qc("s_body") ? ["b1", "b2", "b3"] : []), ...(qc("s_end") ? ["end"] : [])],
       del: [["fillers", "fillers"], ["pauses", "pauses"], ["reading", "reading"], ["endings", "stress"]].filter(x => qc(x[1])).map(x => x[0]), note: $("selfNoteInput").value.trim() });
   }
@@ -9873,7 +10294,7 @@ ul{margin:3px 0 0;padding-left:19px}li{margin-bottom:4px;break-inside:avoid}li .
   if (!guide.mode) openWelcome();
   guideTick();
   setInterval(guideTick, 400);
-  evFolderReady(false).then(() => { renderEvRooms(); evWriteCsv(); setTimeout(rescueLook, 1200); });
+  evFolderReady(false).then(() => { renderEvRooms(); evWriteCsv(); evAutoSoon(); setTimeout(rescueLook, 1200); });
   (() => { const i = evWaiting(0); evLoad(i < 0 ? 0 : i); })();
 })();
 </script>
